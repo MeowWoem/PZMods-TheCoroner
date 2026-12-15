@@ -69,6 +69,16 @@ C.XP_BRAIN = 6;
 C.BRAIN_ITEM = "TCA.Organ_brain";
 C.CAP_ITEM = "TCA.SkullCap";
 C.HEAD_PARTS = { "Head" };
+C.HEAD_LOCATIONS = {
+    ItemBodyLocation.HAT,
+    ItemBodyLocation.FULL_HAT,
+    ItemBodyLocation.FULL_SUIT_HEAD,
+    ItemBodyLocation.FULL_SUIT_HEAD_SCBA,
+    ItemBodyLocation.JACKET_HAT,
+    ItemBodyLocation.JACKET_HAT_BULKY,
+    ItemBodyLocation.SWEATER_HAT,
+    ItemBodyLocation.MASK_FULL,
+};
 C.MAX_PATH_LENGTH = 10000;
 
 C.KEYS = { "TCA_C_step", "TCA_C_seg", "TCA_C_prog", "TCA_C_paths", "TCA_C_acc", "TCA_C_accN", "TCA_C_front", "TCA_C_rear", "TCA_C_tears", "TCA_C_saw", "TCA_C_attach", "TCA_C_dmg", "TCA_C_cuts", "TCA_C_edge", "TCA_C_blade" };
@@ -260,8 +270,31 @@ function C.getMissingToolKey(stage)
     return "Tooltip_TCA_NeedScalpel";
 end
 
+function C.isHeadLocation(location)
+    for _, wanted in ipairs(C.HEAD_LOCATIONS) do
+        if location == wanted then
+            return true;
+        end
+    end
+    return false;
+end
+
 function C.getBlockingClothing(body)
-    return TCA.Autopsy.getBlockingClothing(body, C.HEAD_PARTS);
+    local covering = TCA.Autopsy.getBlockingClothing(body, C.HEAD_PARTS);
+    if covering then
+        return covering;
+    end
+    local worn = body:getWornItems();
+    if not worn then
+        return nil;
+    end
+    for i = 0, worn:size() - 1 do
+        local item = worn:getItemByIndex(i);
+        if item and (C.isHeadLocation(worn:getLocation(item)) or TCA.Compat.WAFB.isWig(item)) and not TCA.Wounds.shouldKeepWornItem(item) then
+            return item;
+        end
+    end
+    return nil;
 end
 
 local function getActiveZVV()

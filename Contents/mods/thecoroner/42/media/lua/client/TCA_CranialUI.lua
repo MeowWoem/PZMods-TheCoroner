@@ -232,7 +232,7 @@ function TCA_CranialUI:createBodyModel()
     if not body or not TCA_BodyRenderer.USE_MODEL then
         return;
     end
-    local desc = TCA_BodyRenderer.buildDescFromBody(body);
+    local desc = TCA_BodyRenderer.buildDescFromBody(body, true);
     local model = TCA_BodyRenderer.createModel(self, self.viewX, self.viewY, self.viewW, self.viewH);
     model.forwardTo = self;
     model.frozen = true;

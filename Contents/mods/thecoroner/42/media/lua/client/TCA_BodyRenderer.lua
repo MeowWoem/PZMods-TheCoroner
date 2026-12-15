@@ -154,7 +154,7 @@ end
 
 R.USE_MODEL = true;
 
-function R.copyKeptWornItems(body, desc)
+function R.copyKeptWornItems(body, desc, keepAll)
     if not TCA or not TCA.Wounds or not TCA.Wounds.shouldKeepWornItem or not body.getWornItems then
         return;
     end
@@ -164,7 +164,7 @@ function R.copyKeptWornItems(body, desc)
     end
     for i = 0, worn:size() - 1 do
         local item = worn:getItemByIndex(i);
-        if item and TCA.Wounds.shouldKeepWornItem(item) then
+        if item and (keepAll or TCA.Wounds.shouldKeepWornItem(item)) then
             local location = worn:getLocation(item);
             if location then
                 desc:setWornItem(location, item);
@@ -173,7 +173,7 @@ function R.copyKeptWornItems(body, desc)
     end
 end
 
-function R.buildDescFromBody(body)
+function R.buildDescFromBody(body, keepClothes)
     local desc = SurvivorFactory.CreateSurvivor();
     desc:setFemale(body:isFemale());
     desc:getWornItems():clear();
@@ -181,7 +181,7 @@ function R.buildDescFromBody(body)
     local hv = desc:getHumanVisual();
     hv:copyFrom(src);
     hv:setSkinTextureName(src:getSkinTexture());
-    R.copyKeptWornItems(body, desc);
+    R.copyKeptWornItems(body, desc, keepClothes);
     return desc;
 end
 
