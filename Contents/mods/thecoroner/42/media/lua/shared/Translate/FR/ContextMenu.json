@@ -4,6 +4,7 @@
     "ContextMenu_TCA_Autopsy": "Pratiquer une autopsie",
     "ContextMenu_TCA_DebugReset": "Réinitialiser l'autopsie",
     "ContextMenu_TCA_DebugReference": "Image de référence 1:1",
+    "ContextMenu_TCA_DebugHeadReference": "Gabarits de la tête (crâne)",
     "ContextMenu_TCA_DebugCannibal": "Stats cachées (cannibalisme)",
     "ContextMenu_TCA_DebugCannibalOf": "Stats cachées : %1",
     "ContextMenu_TCA_DebugGiveOrgan": "Donner un organe",

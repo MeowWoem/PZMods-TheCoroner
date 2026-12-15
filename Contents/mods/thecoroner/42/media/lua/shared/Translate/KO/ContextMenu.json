@@ -4,6 +4,7 @@
     "ContextMenu_TCA_Autopsy": "부검하기",
     "ContextMenu_TCA_DebugReset": "부검 초기화",
     "ContextMenu_TCA_DebugReference": "1:1 참고 이미지",
+    "ContextMenu_TCA_DebugHeadReference": "머리 템플릿 (두개골)",
     "ContextMenu_TCA_DebugCannibal": "숨겨진 수치 (식인)",
     "ContextMenu_TCA_DebugCannibalOf": "숨겨진 수치: %1",
     "ContextMenu_TCA_DebugGiveOrgan": "장기 지급",

@@ -10,6 +10,7 @@ require "TimedActions/TCA_BloodTypeAction";
 require "TCA_BloodType";
 require "TCA_AutopsyUI";
 require "TCA_ReferenceUI";
+require "TCA_HeadReferenceUI";
 require "TCA_CannibalDebugUI";
 require "TCA_Exam";
 require "TCA_Wounds";
@@ -538,6 +539,10 @@ function TCA_Client.onDebugReference(playerObj, tableObj)
     TCA_ReferenceUI.open(tableObj);
 end
 
+function TCA_Client.onDebugHeadReference(playerObj, tableObj)
+    TCA_HeadReferenceUI.open(tableObj);
+end
+
 function TCA_Client.isDebug()
     return TCA.DEBUG or isDebugEnabled();
 end
@@ -795,6 +800,7 @@ function TCA_Client.onFillWorldObjectContextMenu(player, context, worldobjects, 
 
     if debugMode then
         TCA_Client.getDebugMenu(sub):addOption(getText("ContextMenu_TCA_DebugReference"), playerObj, TCA_Client.onDebugReference, tableObj);
+        TCA_Client.getDebugMenu(sub):addOption(getText("ContextMenu_TCA_DebugHeadReference"), playerObj, TCA_Client.onDebugHeadReference, tableObj);
     end
 
 end
