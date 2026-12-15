@@ -19,6 +19,18 @@ H.MAX_BOX = 400;
 H.WAIT_FRAMES = 8;
 H.AFTER_FRAMES = 4;
 H.RECT_FILE = "TCA_head_templates.txt";
+
+-- 42.23: getFileReader/getFileWriter are deprecated in favour of the per-mod
+-- storage (Zomboid/mod_storage/thecoroner). Its reader still finds files the
+-- old API wrote in Zomboid/Lua.
+local function getStorage()
+    local ok, storage = pcall(getModStorage);
+    if ok then
+        return storage;
+    end
+    return nil;
+end
+
 H.FILE_PREFIX = "TCA_head_";
 H.POSE_AUTOPSY = "tca_autopsypose";
 H.POSE_TOP = "tca_headtoppose";
@@ -342,7 +354,8 @@ function H:startExport(indices)
     self.exportPhase = "wait";
     self.exportFrames = H.WAIT_FRAMES;
     self.message = getText("IGUI_TCA_HeadRefExporting");
-    local writer = getFileWriter(H.RECT_FILE, true, false);
+    local storage = getStorage();
+    local writer = storage and storage:writer(H.RECT_FILE);
     if writer then
         writer:close();
     end
@@ -369,7 +382,8 @@ function H:onExportAll()
 end
 
 function H:writeRect(name)
-    local writer = getFileWriter(H.RECT_FILE, true, true);
+    local storage = getStorage();
+    local writer = storage and storage:appender(H.RECT_FILE);
     if not writer then
         return;
     end

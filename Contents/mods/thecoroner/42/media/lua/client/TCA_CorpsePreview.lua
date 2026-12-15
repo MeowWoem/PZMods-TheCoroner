@@ -46,7 +46,9 @@ end
 P.lastSeen = 0;
 
 function P.isHumanCorpse(item)
-    return item ~= nil and instanceof(item, "InventoryItem") and item:isHumanCorpse() and item:getByteData() ~= nil;
+    -- getByteData() is hidden from Lua since 42.23; loadCorpseFromByteData
+    -- builds a default body when the item has none yet.
+    return item ~= nil and instanceof(item, "InventoryItem") and item:isHumanCorpse();
 end
 
 function P.buildDesc(item)

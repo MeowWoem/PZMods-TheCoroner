@@ -53,7 +53,7 @@
     "IGUI_TCA_HeadRefExport": "Export this view",
     "IGUI_TCA_HeadRefExportAll": "Export all %1 views",
     "IGUI_TCA_HeadRefExporting": "Exporting...",
-    "IGUI_TCA_HeadRefExported": "%1 image(s) in Zomboid/Screenshots, frames in Zomboid/Lua/%2",
+    "IGUI_TCA_HeadRefExported": "%1 image(s) in Zomboid/Screenshots, frames in Zomboid/mod_storage/thecoroner/%2",
     "IGUI_TCA_HeadRefExportFailed": "Capture failed: take a screenshot manually",
     "IGUI_TCA_AutopsyTitleChest": "Autopsy - opening the chest",
     "IGUI_TCA_InstrOpen": "Grip the incision edge with forceps and pull gently outward.",

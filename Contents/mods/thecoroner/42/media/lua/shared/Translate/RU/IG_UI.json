@@ -53,7 +53,7 @@
     "IGUI_TCA_HeadRefExport": "Экспорт вида",
     "IGUI_TCA_HeadRefExportAll": "Экспорт всех видов (%1)",
     "IGUI_TCA_HeadRefExporting": "Экспорт...",
-    "IGUI_TCA_HeadRefExported": "Изображений: %1 в Zomboid/Screenshots, рамки в Zomboid/Lua/%2",
+    "IGUI_TCA_HeadRefExported": "Изображений: %1 в Zomboid/Screenshots, рамки в Zomboid/mod_storage/thecoroner/%2",
     "IGUI_TCA_HeadRefExportFailed": "Снимок не удался: сделайте скриншот вручную",
     "IGUI_TCA_AutopsyTitleChest": "Вскрытие - вскрытие грудной клетки",
     "IGUI_TCA_InstrOpen": "Захватите край разреза щипцами и осторожно тяните наружу.",

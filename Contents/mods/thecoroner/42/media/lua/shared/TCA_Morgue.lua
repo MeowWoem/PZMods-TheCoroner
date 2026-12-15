@@ -135,13 +135,37 @@ function TCA.Morgue.turnOnAtSpawn(obj)
     end
 end
 
+-- 42.23 hides InventoryItem:getByteData() from Lua (@HiddenFromLua).
+-- When an item has no body data, loadCorpseFromByteData builds a default body
+-- on the spot, whose death time is the current world age. A real corpse that
+-- simply lacks a TCA record died earlier: it only gets its death time recorded
+-- and keeps its clothes and inventory.
+TCA.Morgue.FRESH_BODY_HOURS = 0.05;
+
+function TCA.Morgue.isUnprepared(item)
+    if not item or not item:isHumanCorpse() then
+        return false;
+    end
+    local body = item:loadCorpseFromByteData(nil);
+    if not body or TCA.DeathTime.has(body) then
+        return false;
+    end
+    local age = TCA.DeathTime.now() - body:getDeathTime();
+    if age >= 0 and age < TCA.Morgue.FRESH_BODY_HOURS then
+        return true;
+    end
+    TCA.DeathTime.ensure(body);
+    item:storeInByteData(body);
+    return false;
+end
+
 function TCA.Morgue.fixUnpreparedCorpses(obj)
     local fixed = false;
     for i = 0, obj:getContainerCount() - 1 do
         local items = obj:getContainerByIndex(i):getItems();
         for j = 0, items:size() - 1 do
             local item = items:get(j);
-            if item:isHumanCorpse() and item:getByteData() == nil then
+            if TCA.Morgue.isUnprepared(item) then
                 TCA.Morgue.prepareCorpse(item);
                 fixed = true;
             end

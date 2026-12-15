@@ -53,7 +53,7 @@
     "IGUI_TCA_HeadRefExport": "Exporter cette vue",
     "IGUI_TCA_HeadRefExportAll": "Exporter les %1 vues",
     "IGUI_TCA_HeadRefExporting": "Export en cours...",
-    "IGUI_TCA_HeadRefExported": "%1 image(s) dans Zomboid/Screenshots, cadres dans Zomboid/Lua/%2",
+    "IGUI_TCA_HeadRefExported": "%1 image(s) dans Zomboid/Screenshots, cadres dans Zomboid/mod_storage/thecoroner/%2",
     "IGUI_TCA_HeadRefExportFailed": "Capture impossible : fais une capture d'écran à la main",
     "IGUI_TCA_AutopsyTitleChest": "Autopsie - ouverture du thorax",
     "IGUI_TCA_InstrOpen": "Pince le bord de l'incision et tire doucement vers l'extérieur.",

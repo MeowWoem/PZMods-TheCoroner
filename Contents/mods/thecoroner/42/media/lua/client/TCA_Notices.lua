@@ -6,6 +6,18 @@ TCA.Notices = TCA.Notices or {};
 local N = TCA.Notices;
 
 N.FILE = "TheCoroner_notices.txt";
+
+-- 42.23: getFileReader/getFileWriter are deprecated in favour of the per-mod
+-- storage (Zomboid/mod_storage/thecoroner). Its reader still finds files the
+-- old API wrote in Zomboid/Lua.
+local function getStorage()
+    local ok, storage = pcall(getModStorage);
+    if ok then
+        return storage;
+    end
+    return nil;
+end
+
 N.WIDTH = 640;
 N.HEIGHT = 200;
 
@@ -27,7 +39,8 @@ N.LIST = {
 
 function N.readShown()
     local shown = {};
-    local reader = getFileReader(N.FILE, true);
+    local storage = getStorage();
+    local reader = storage and storage:reader(N.FILE);
     if not reader then
         return shown;
     end
@@ -41,7 +54,8 @@ function N.readShown()
 end
 
 function N.writeShown(shown)
-    local writer = getFileWriter(N.FILE, true, false);
+    local storage = getStorage();
+    local writer = storage and storage:writer(N.FILE);
     if not writer then
         return;
     end
