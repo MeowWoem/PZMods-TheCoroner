@@ -16,6 +16,49 @@ TCA_CranialUI.VIEW = { x1 = -50, y1 = 146, x2 = 50, y2 = 276 };
 TCA_CranialUI.FLAP_TRAVEL = 48;
 TCA_CranialUI.FLAP_GRAB_X = 23;
 TCA_CranialUI.FOLD_PX = 8;
+TCA_CranialUI.FOLD_FADE_FROM = 0.88;
+TCA_CranialUI.FOLD_FADE_TO = 0.96;
+TCA_CranialUI.FLAP_OUTLINE_STEP = 3;
+TCA_CranialUI.FLAP_OUTLINE = {
+    left = {
+        { x1 = -23.6, x2 = 23.6 },
+        { x1 = -23.4, x2 = 23.4 },
+        { x1 = -23.2, x2 = 23.1 },
+        { x1 = -22.6, x2 = 22.5 },
+        { x1 = -21.8, x2 = 21.7 },
+        { x1 = -20.7, x2 = 20.6 },
+        { x1 = -19.2, x2 = 19.1 },
+        { x1 = -18.8, x2 = 18.7 },
+        { x1 = -20.0, x2 = 19.9 },
+        { x1 = -22.4, x2 = 22.1 },
+        { x1 = -22.0, x2 = 21.6 },
+        { x1 = -21.1, x2 = 21.1 },
+        { x1 = -20.5, x2 = 19.3 },
+        { x1 = -19.2, x2 = 18.7 },
+        { x1 = -18.2, x2 = 17.3 },
+        { x1 = -16.5, x2 = 15.6 },
+        { x1 = -16.5, x2 = 15.6 },
+    },
+    right = {
+        { x1 = -23.6, x2 = 23.6 },
+        { x1 = -23.4, x2 = 23.4 },
+        { x1 = -23.2, x2 = 23.1 },
+        { x1 = -22.6, x2 = 22.5 },
+        { x1 = -21.8, x2 = 21.8 },
+        { x1 = -20.7, x2 = 20.7 },
+        { x1 = -19.2, x2 = 19.1 },
+        { x1 = -18.6, x2 = 18.6 },
+        { x1 = -19.7, x2 = 20.0 },
+        { x1 = -22.0, x2 = 22.3 },
+        { x1 = -22.2, x2 = 21.1 },
+        { x1 = -21.9, x2 = 20.5 },
+        { x1 = -21.1, x2 = 19.3 },
+        { x1 = -19.9, x2 = 18.2 },
+        { x1 = -18.5, x2 = 17.5 },
+        { x1 = -16.8, x2 = 14.1 },
+        { x1 = -16.8, x2 = 14.1 },
+    },
+};
 
 TCA_CranialUI.SAW_STROKE_WARN = 24;
 TCA_CranialUI.SAW_STROKE_SLIP = 36;
@@ -818,34 +861,45 @@ function TCA_CranialUI:drawLayers()
     end
 end
 
+function TCA_CranialUI:getFlapOutline(side, offset)
+    local outline = TCA_CranialUI.FLAP_OUTLINE[side];
+    local pos = math.max(0, offset) / TCA_CranialUI.FLAP_OUTLINE_STEP;
+    local index = math.min(math.floor(pos) + 1, #outline - 1);
+    local t = math.min(pos - index + 1, 1);
+    local a = outline[index];
+    local b = outline[index + 1];
+    return a.x1 + (b.x1 - a.x1) * t, a.x2 + (b.x2 - a.x2) * t;
+end
+
 function TCA_CranialUI:drawFlapFold(side, progress)
     if progress <= 0 or progress >= TCA.Cranial.OPEN_DONE then
         return;
     end
-    local C = TCA.Cranial;
     local dir = 1;
     if side == "right" then
         dir = -1;
     end
     local offset = TCA_CranialUI.FLAP_TRAVEL * progress;
-    local ratio = offset / C.HEAD.ry;
-    local half = C.HEAD.rx * math.sqrt(math.max(0.16, 1 - ratio * ratio));
+    local x, xEnd = self:getFlapOutline(side, offset);
+    local fade = clamp01((TCA_CranialUI.FOLD_FADE_TO - progress) / (TCA_CranialUI.FOLD_FADE_TO - TCA_CranialUI.FOLD_FADE_FROM));
+    if fade <= 0 then
+        return;
+    end
     local sy = self:getEdgeScreenY(side);
     local g = self.g;
     local w = TCA_CranialUI.FOLD_PX * g;
-    local x = -half;
-    while x < half do
-        local x2 = math.min(x + 3, half);
+    while x < xEnd do
+        local x2 = math.min(x + 3, xEnd);
         local sxa = self:toScreen(x, 0);
         local sxb = self:toScreen(x2, 0);
         local ya = sy + self:getFoldWobble(x * 2) * 2 * g;
         local yb = sy + self:getFoldWobble(x2 * 2) * 2 * g;
         for i = 1, 3 do
             local off = -dir * i * 2 * g;
-            self:thickLineScreen(sxa, ya + off, sxb, yb + off, 2 * g, FOLD_SHADOW, 0.32 / i);
+            self:thickLineScreen(sxa, ya + off, sxb, yb + off, 2 * g, FOLD_SHADOW, 0.32 * fade / i);
         end
-        self:thickLineScreen(sxa, ya + dir * w * 0.5, sxb, yb + dir * w * 0.5, w, FOLD_SKIN, 0.95);
-        self:thickLineScreen(sxa, ya + dir * w, sxb, yb + dir * w, 1.5 * g, FOLD_SHADOW, 0.4);
+        self:thickLineScreen(sxa, ya + dir * w * 0.5, sxb, yb + dir * w * 0.5, w, FOLD_SKIN, 0.95 * fade);
+        self:thickLineScreen(sxa, ya + dir * w, sxb, yb + dir * w, 1.5 * g, FOLD_SHADOW, 0.4 * fade);
         x = x2;
     end
 end
