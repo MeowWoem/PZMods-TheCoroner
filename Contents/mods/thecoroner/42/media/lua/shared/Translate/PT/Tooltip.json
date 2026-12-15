@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "O cérebro deste cadáver já foi retirado.",
     "Tooltip_TCA_MustUncoverHead": "Descobre primeiro a cabeça (ainda tem vestido: %1).",
     "Tooltip_TCA_NeedSkullSaw": "Requer uma serra de ossos ou outra serra.",
-    "Tooltip_TCA_SkullCap": "Topo de um crânio, serrado durante uma autópsia craniana."
+    "Tooltip_TCA_SkullCap": "Topo de um crânio, serrado durante uma autópsia craniana.",
+    "Tooltip_TCA_MustShaveHead": "Primeiro é preciso rapar a cabeça.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "Primeiro é preciso rapar a cabeça, com uma gilete, uma navalha ou uma tesoura de tosquia (ver «%1»).",
+    "Tooltip_TCA_NeedRazor": "Requer uma gilete, uma navalha ou uma tesoura de tosquia elétrica carregada."
 }

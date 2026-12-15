@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "Мозг этого трупа уже извлечён.",
     "Tooltip_TCA_MustUncoverHead": "Сначала освободите голову (ещё надето: %1).",
     "Tooltip_TCA_NeedSkullSaw": "Нужна костная или любая другая пила.",
-    "Tooltip_TCA_SkullCap": "Верхняя часть черепа, спиленная при вскрытии."
+    "Tooltip_TCA_SkullCap": "Верхняя часть черепа, спиленная при вскрытии.",
+    "Tooltip_TCA_MustShaveHead": "Сначала нужно побрить голову.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "Сначала нужно побрить голову бритвой или ножницами для стрижки овец (см. «%1»).",
+    "Tooltip_TCA_NeedRazor": "Нужна бритва или заряженные электрические ножницы для стрижки овец."
 }

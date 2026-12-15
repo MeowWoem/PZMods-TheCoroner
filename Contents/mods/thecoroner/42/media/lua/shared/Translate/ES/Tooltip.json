@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "El cerebro de este cadáver ya ha sido extraído.",
     "Tooltip_TCA_MustUncoverHead": "Primero descubre la cabeza (todavía lleva: %1).",
     "Tooltip_TCA_NeedSkullSaw": "Requiere una sierra para hueso u otra sierra.",
-    "Tooltip_TCA_SkullCap": "Parte superior de un cráneo, serrada durante una autopsia craneal."
+    "Tooltip_TCA_SkullCap": "Parte superior de un cráneo, serrada durante una autopsia craneal.",
+    "Tooltip_TCA_MustShaveHead": "Primero hay que rapar la cabeza.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "Primero hay que rapar la cabeza, con una maquinilla, una navaja o unas tijeras de esquilar (ver «%1»).",
+    "Tooltip_TCA_NeedRazor": "Requiere una maquinilla, una navaja de afeitar o unas tijeras eléctricas de esquilar cargadas."
 }

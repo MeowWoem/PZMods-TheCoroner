@@ -12,7 +12,7 @@ function TCA_CranialAction:isValid()
         return false;
     end
     local C = TCA.Cranial;
-    if C.getBlockingClothing(body) or C.isBrainTakenElsewhere(body) then
+    if C.getBlockingClothing(body) or TCA.Shave.hasHair(body) or C.isBrainTakenElsewhere(body) then
         return false;
     end
     if TCA.isTooDark(self.character) then

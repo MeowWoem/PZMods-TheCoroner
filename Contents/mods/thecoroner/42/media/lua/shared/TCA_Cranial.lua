@@ -2,6 +2,7 @@ require "TCA_Shared";
 require "TCA_Autopsy";
 require "TCA_Wounds";
 require "TCA_Sandbox";
+require "TCA_Shave";
 require "TimedActions/TCA_AutopsyResultAction";
 
 TCA.Cranial = TCA.Cranial or {};
@@ -447,7 +448,7 @@ end
 function C.applyResult(character, tableObject, r)
     local A = TCA.Autopsy;
     local body = TCA.findBodyOnTable(tableObject);
-    if not body or not r or C.getBlockingClothing(body) or C.isBrainTakenElsewhere(body) then
+    if not body or not r or C.getBlockingClothing(body) or TCA.Shave.hasHair(body) or C.isBrainTakenElsewhere(body) then
         return false;
     end
     local md = body:getModData();

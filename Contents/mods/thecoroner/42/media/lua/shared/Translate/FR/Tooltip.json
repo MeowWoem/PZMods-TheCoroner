@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "Le cerveau de ce cadavre a déjà été prélevé.",
     "Tooltip_TCA_MustUncoverHead": "Découvre d'abord la tête (porte encore : %1).",
     "Tooltip_TCA_NeedSkullSaw": "Nécessite une scie à os ou une autre scie.",
-    "Tooltip_TCA_SkullCap": "Sommet d'un crâne, scié lors d'une autopsie crânienne."
+    "Tooltip_TCA_SkullCap": "Sommet d'un crâne, scié lors d'une autopsie crânienne.",
+    "Tooltip_TCA_MustShaveHead": "La tête doit d'abord être rasée.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "La tête doit d'abord être rasée, au rasoir ou à la tondeuse (voir « %1 »).",
+    "Tooltip_TCA_NeedRazor": "Nécessite un rasoir ou une tondeuse électrique chargée."
 }

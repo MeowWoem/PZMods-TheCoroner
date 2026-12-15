@@ -12,6 +12,8 @@ require "TCA_AutopsyUI";
 require "TCA_Cranial";
 require "TCA_CranialUI";
 require "TimedActions/TCA_CranialAction";
+require "TCA_Shave";
+require "TimedActions/TCA_ShaveHeadAction";
 require "TCA_ReferenceUI";
 require "TCA_HeadReferenceUI";
 require "TCA_CannibalDebugUI";
@@ -236,6 +238,17 @@ function TCA_Client.onBloodType(playerObj, body)
     end
 end
 
+function TCA_Client.onShaveHead(playerObj, body)
+    if not body or not body:getSquare() then
+        return;
+    end
+    local tool = TCA.Shave.findTool(playerObj);
+    if tool and luautils.walkAdj(playerObj, body:getSquare(), false) then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, tool);
+        ISTimedActionQueue.add(TCA_ShaveHeadAction:new(playerObj, body:getX(), body:getY(), body:getZ()));
+    end
+end
+
 function TCA_Client.debugWounds(playerObj, body, op, kind, part)
     if not body then
         return;
@@ -417,6 +430,28 @@ function TCA_Client.addBloodTypeOption(context, playerObj, body)
     end
 end
 
+function TCA_Client.addShaveOption(context, playerObj, body)
+    if not TCA.Shave.isOwnSystemActive() or not TCA.Shave.hasHair(body) then
+        return;
+    end
+    local option = TCA_Client.addBodyOption(context, body, getText("ContextMenu_TCA_ShaveHead"), playerObj, TCA_Client.onShaveHead, body);
+    local clothing = TCA.Cranial.getBlockingClothing(body);
+    if clothing then
+        addTooltip(option, getText("Tooltip_TCA_MustUncoverHead", clothing:getDisplayName()));
+    elseif not TCA.Shave.findTool(playerObj) then
+        addTooltip(option, getText("Tooltip_TCA_NeedRazor"));
+    elseif TCA.isTooDark(playerObj) then
+        addTooltip(option, getText("Tooltip_TCA_TooDark"));
+    end
+end
+
+function TCA_Client.addFloorBodyOptions(context, playerObj, body, debugMode)
+    TCA_Client.addExamOptions(context, playerObj, body, debugMode);
+    if TCA.Shave.findTool(playerObj) then
+        TCA_Client.addShaveOption(context, playerObj, body);
+    end
+end
+
 function TCA_Client.addExamOptions(context, playerObj, body, debugMode)
     local exam = TCA_Client.addBodyOption(context, body, getText("ContextMenu_TCA_Exam"), playerObj, TCA_Client.onExam, body);
     if TCA.isTooDark(playerObj) then
@@ -515,7 +550,7 @@ function TCA_Client.onFillFloorBodyMenu(player, context, worldobjects, test)
     local sub = TCA_Client.getSubMenu(context);
     local debugMode = TCA_Client.isDebug();
     if #bodies == 1 then
-        TCA_Client.addExamOptions(sub, playerObj, bodies[1], debugMode);
+        TCA_Client.addFloorBodyOptions(sub, playerObj, bodies[1], debugMode);
         return;
     end
     for i = 1, #bodies do
@@ -523,7 +558,7 @@ function TCA_Client.onFillFloorBodyMenu(player, context, worldobjects, test)
         ISWorldObjectContextMenu.initWorldItemHighlightOption(option, bodies[i]);
         local choice = ISContextMenu:getNew(sub);
         sub:addSubMenu(option, choice);
-        TCA_Client.addExamOptions(choice, playerObj, bodies[i], debugMode);
+        TCA_Client.addFloorBodyOptions(choice, playerObj, bodies[i], debugMode);
     end
 end
 
@@ -586,6 +621,8 @@ function TCA_Client.onServerCommand(module, command, args)
         TCA.Autopsy.showXpHalo(getPlayer(), args.xp);
     elseif command == "bloodType" and args and args.group then
         TCA.BloodType.showResult(getPlayer(), args.group);
+    elseif command == "headShaved" and args then
+        TCA.Shave.onHeadShaved(args);
     elseif command == "bullets" and args and args.count then
         TCA.Wounds.showBulletHalo(getPlayer(), tonumber(args.count) or 1);
     elseif command == "causeResult" and args then
@@ -783,6 +820,8 @@ function TCA_Client.addCranialOption(context, playerObj, tableObj, body)
         addTooltip(option, getText("Tooltip_TCA_BrainAlreadyTaken"));
     elseif clothing then
         addTooltip(option, getText("Tooltip_TCA_MustUncoverHead", clothing:getDisplayName()));
+    elseif TCA.Shave.hasHair(body) then
+        addTooltip(option, TCA.Shave.getMustShaveText());
     elseif not C.hasToolForStage(playerObj, stage) then
         addTooltip(option, getText(C.getMissingToolKey(stage)));
     elseif TCA.isTooDark(playerObj) then
@@ -843,6 +882,7 @@ function TCA_Client.onFillWorldObjectContextMenu(player, context, worldobjects, 
             addTooltip(autopsy, getText("Tooltip_TCA_TooDark"));
         end
         TCA_Client.addCranialOption(sub, playerObj, tableObj, body);
+        TCA_Client.addShaveOption(sub, playerObj, body);
         sub:addOption(getText("ContextMenu_TCA_RemoveFromTable"), playerObj, TCA_Client.onRemoveFromTable, tableObj);
         TCA_Client.addExamOptions(sub, playerObj, body, debugMode);
         if debugMode then

@@ -233,9 +233,6 @@ function TCA_CranialUI:createBodyModel()
         return;
     end
     local desc = TCA_BodyRenderer.buildDescFromBody(body);
-    local visual = desc:getHumanVisual();
-    visual:setHairModel("Bald");
-    visual:setBeardModel("");
     local model = TCA_BodyRenderer.createModel(self, self.viewX, self.viewY, self.viewW, self.viewH);
     model.forwardTo = self;
     model.frozen = true;

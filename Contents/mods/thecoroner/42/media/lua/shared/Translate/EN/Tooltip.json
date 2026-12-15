@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "The brain of this corpse has already been collected.",
     "Tooltip_TCA_MustUncoverHead": "Uncover the head first (still wearing: %1).",
     "Tooltip_TCA_NeedSkullSaw": "Requires a bone saw or any other saw.",
-    "Tooltip_TCA_SkullCap": "Top of a skull, sawn off during a cranial autopsy."
+    "Tooltip_TCA_SkullCap": "Top of a skull, sawn off during a cranial autopsy.",
+    "Tooltip_TCA_MustShaveHead": "The head must be shaved first.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "The head must be shaved first, with a razor or shears (see \"%1\").",
+    "Tooltip_TCA_NeedRazor": "Requires a razor or charged electric shears."
 }

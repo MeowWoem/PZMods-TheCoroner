@@ -33,5 +33,6 @@
     "ContextMenu_TCA_ZVVBlood": "Recolher amostras de sangue",
     "ContextMenu_TCA_ZVVParts": "Recolher uma parte",
     "ContextMenu_TCA_Debug": "[DEBUG]",
-    "ContextMenu_TCA_CranialAutopsy": "Fazer uma autópsia craniana"
+    "ContextMenu_TCA_CranialAutopsy": "Fazer uma autópsia craniana",
+    "ContextMenu_TCA_ShaveHead": "Rapar a cabeça"
 }

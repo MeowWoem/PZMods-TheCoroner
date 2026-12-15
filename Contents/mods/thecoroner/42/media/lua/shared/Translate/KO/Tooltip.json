@@ -39,5 +39,8 @@
     "Tooltip_TCA_BrainAlreadyTaken": "이 시체의 뇌는 이미 채취되었습니다.",
     "Tooltip_TCA_MustUncoverHead": "먼저 머리를 드러내세요 (아직 착용 중: %1).",
     "Tooltip_TCA_NeedSkullSaw": "뼈톱이나 다른 톱이 필요합니다.",
-    "Tooltip_TCA_SkullCap": "두개골 부검 중 톱으로 잘라낸 두개골 윗부분."
+    "Tooltip_TCA_SkullCap": "두개골 부검 중 톱으로 잘라낸 두개골 윗부분.",
+    "Tooltip_TCA_MustShaveHead": "먼저 머리를 밀어야 합니다.",
+    "Tooltip_TCA_MustShaveHeadWAFB": "먼저 면도기나 양털 가위로 머리를 밀어야 합니다 ('%1' 참조).",
+    "Tooltip_TCA_NeedRazor": "면도기나 충전된 전기 양털 가위가 필요합니다."
 }
