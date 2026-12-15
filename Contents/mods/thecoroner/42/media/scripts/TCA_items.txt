@@ -418,6 +418,47 @@ module TCA
         OnEat = TCA_OrganFood.onEat,
     }
 
+    item Organ_brain
+    {
+        DisplayName = Brain,
+        DisplayCategory = Food,
+        ItemType = base:food,
+        Weight = 1.4,
+        Icon = BrainLarge,
+        WorldStaticModel = Base.AnimalBrain,
+        Tooltip = Tooltip_TCA_Organ,
+        BadCold = true,
+        BadInMicrowave = true,
+        DangerousUncooked = true,
+        GoodHot = true,
+        IsCookable = true,
+        MinutesToCook = 50,
+        MinutesToBurn = 70,
+        DaysFresh = 2,
+        DaysTotallyRotten = 4,
+        HungerChange = -35.0,
+        Calories = 200.0,
+        Carbohydrates = 0.0,
+        Lipids = 8.0,
+        Proteins = 30.0,
+        FoodType = Meat,
+        EvolvedRecipe = Stew:15;Soup:15;Stir fry:15;AddBaitToChum:20,
+        FishingLure = true,
+        CookingSound = FryingFood,
+        OnEat = TCA_OrganFood.onEat,
+    }
+
+    item SkullCap
+    {
+        DisplayName = Skull cap,
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.3,
+        Icon = Skull_Hominid_Fragment,
+        WorldStaticModel = Base.Hominid_Skull_Fragment,
+        Tooltip = Tooltip_TCA_SkullCap,
+    }
+
     item ChestPlate
     {
         DisplayName = Chest plate,

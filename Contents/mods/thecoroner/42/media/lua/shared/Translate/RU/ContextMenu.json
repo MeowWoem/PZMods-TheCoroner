@@ -32,5 +32,6 @@
     "ContextMenu_TCA_ZVV": "Zombie Virus Vaccine",
     "ContextMenu_TCA_ZVVBlood": "Взять образцы крови",
     "ContextMenu_TCA_ZVVParts": "Взять часть тела",
-    "ContextMenu_TCA_Debug": "[ОТЛАДКА]"
+    "ContextMenu_TCA_Debug": "[ОТЛАДКА]",
+    "ContextMenu_TCA_CranialAutopsy": "Провести вскрытие черепа"
 }

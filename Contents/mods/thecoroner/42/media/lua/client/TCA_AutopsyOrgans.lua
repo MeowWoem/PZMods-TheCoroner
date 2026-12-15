@@ -511,8 +511,12 @@ function TCA_AutopsyUI:getOrganTooltipLines(organ)
     return lines;
 end
 
+function TCA_AutopsyUI:isOrganStage()
+    return self.stage == "organs";
+end
+
 function TCA_AutopsyUI:drawOrganTooltip()
-    if self.stage ~= "organs" or self.cutting or self:getMissingToolText() then
+    if not self:isOrganStage() or self.cutting or self:getMissingToolText() then
         return;
     end
     local organ = self:getHoverOrgan();
@@ -538,7 +542,7 @@ function TCA_AutopsyUI:drawOrganTooltip()
     local x = anchorX + 18 * k;
     local y = anchorY + 18 * k;
     if x + boxW > self.width - 4 * k then
-        x = anchorX - boxW - 12 * k;
+        x = math.max(anchorX - boxW - 12 * k, 4 * k);
     end
     if y + boxH > self.height - 4 * k then
         y = anchorY - boxH - 8 * k;

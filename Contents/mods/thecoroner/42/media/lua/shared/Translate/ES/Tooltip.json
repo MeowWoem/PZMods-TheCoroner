@@ -34,5 +34,10 @@
     "Tooltip_TCA_ZVVNeedTable": "El cuerpo debe estar tendido sobre una mesa.",
     "Tooltip_TCA_ZVVNeedAutopsy": "Primero extrae muestras de sangre.",
     "Tooltip_TCA_ZVVNeedSaw": "Requiere una sierra para huesos o una sierra.",
-    "Tooltip_TCA_ZVVPartTaken": "Ya se extrajo de este cuerpo."
+    "Tooltip_TCA_ZVVPartTaken": "Ya se extrajo de este cuerpo.",
+    "Tooltip_TCA_AlreadyCranial": "El cráneo de este cadáver ya ha sido abierto y vaciado.",
+    "Tooltip_TCA_BrainAlreadyTaken": "El cerebro de este cadáver ya ha sido extraído.",
+    "Tooltip_TCA_MustUncoverHead": "Primero descubre la cabeza (todavía lleva: %1).",
+    "Tooltip_TCA_NeedSkullSaw": "Requiere una sierra para hueso u otra sierra.",
+    "Tooltip_TCA_SkullCap": "Parte superior de un cráneo, serrada durante una autopsia craneal."
 }

@@ -719,6 +719,9 @@ function A.resetBody(body)
     md["TCA_A_edge"] = nil;
     md["TCA_A_blade"] = nil;
     md["TCA_A_predmg"] = nil;
+    if TCA.Cranial then
+        TCA.Cranial.clear(body);
+    end
     body:transmitModData();
 end
 
@@ -787,7 +790,8 @@ end
 
 A.INCISION_PARTS = { "Torso_Upper", "Torso_Lower" };
 
-function A.getBlockingClothing(body)
+function A.getBlockingClothing(body, wantedParts)
+    wantedParts = wantedParts or A.INCISION_PARTS;
     local worn = body:getWornItems();
     if not worn then
         return nil;
@@ -799,7 +803,7 @@ function A.getBlockingClothing(body)
             if parts then
                 for j = 0, parts:size() - 1 do
                     local partName = tostring(parts:get(j));
-                    for _, wanted in ipairs(A.INCISION_PARTS) do
+                    for _, wanted in ipairs(wantedParts) do
                         if partName == wanted then
                             return item;
                         end

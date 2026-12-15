@@ -34,5 +34,10 @@
     "Tooltip_TCA_ZVVNeedTable": "Le corps doit être allongé sur une table.",
     "Tooltip_TCA_ZVVNeedAutopsy": "Prélevez d'abord du sang.",
     "Tooltip_TCA_ZVVNeedSaw": "Nécessite une scie à os ou une scie.",
-    "Tooltip_TCA_ZVVPartTaken": "Déjà prélevé sur ce corps."
+    "Tooltip_TCA_ZVVPartTaken": "Déjà prélevé sur ce corps.",
+    "Tooltip_TCA_AlreadyCranial": "Le crâne de ce cadavre a déjà été ouvert et vidé.",
+    "Tooltip_TCA_BrainAlreadyTaken": "Le cerveau de ce cadavre a déjà été prélevé.",
+    "Tooltip_TCA_MustUncoverHead": "Découvre d'abord la tête (porte encore : %1).",
+    "Tooltip_TCA_NeedSkullSaw": "Nécessite une scie à os ou une autre scie.",
+    "Tooltip_TCA_SkullCap": "Sommet d'un crâne, scié lors d'une autopsie crânienne."
 }

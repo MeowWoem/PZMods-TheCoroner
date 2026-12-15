@@ -34,5 +34,10 @@
     "Tooltip_TCA_ZVVNeedTable": "The body must be lying on a table.",
     "Tooltip_TCA_ZVVNeedAutopsy": "Collect blood samples first.",
     "Tooltip_TCA_ZVVNeedSaw": "Requires a bone saw or a saw.",
-    "Tooltip_TCA_ZVVPartTaken": "Already collected from this body."
+    "Tooltip_TCA_ZVVPartTaken": "Already collected from this body.",
+    "Tooltip_TCA_AlreadyCranial": "The skull of this corpse has already been opened and emptied.",
+    "Tooltip_TCA_BrainAlreadyTaken": "The brain of this corpse has already been collected.",
+    "Tooltip_TCA_MustUncoverHead": "Uncover the head first (still wearing: %1).",
+    "Tooltip_TCA_NeedSkullSaw": "Requires a bone saw or any other saw.",
+    "Tooltip_TCA_SkullCap": "Top of a skull, sawn off during a cranial autopsy."
 }

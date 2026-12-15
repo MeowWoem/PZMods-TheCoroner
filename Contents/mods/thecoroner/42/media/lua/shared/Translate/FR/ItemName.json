@@ -32,5 +32,7 @@
     "TCA.SpentBullet": "Projectile déformé",
     "TCA.ThermometerDigital": "Thermomètre électronique",
     "TCA.HiddenMeat": "Viande hachée",
-    "TCA.HiddenMeatInfected": "Viande hachée"
+    "TCA.HiddenMeatInfected": "Viande hachée",
+    "TCA.Organ_brain": "Cerveau",
+    "TCA.SkullCap": "Calotte crânienne"
 }

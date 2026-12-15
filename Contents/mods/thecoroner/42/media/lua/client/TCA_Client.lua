@@ -9,6 +9,9 @@ require "TimedActions/TCA_HarvestMaggotsAction";
 require "TimedActions/TCA_BloodTypeAction";
 require "TCA_BloodType";
 require "TCA_AutopsyUI";
+require "TCA_Cranial";
+require "TCA_CranialUI";
+require "TimedActions/TCA_CranialAction";
 require "TCA_ReferenceUI";
 require "TCA_HeadReferenceUI";
 require "TCA_CannibalDebugUI";
@@ -88,6 +91,34 @@ function TCA_Client.commitAutopsy(playerObj, tableObj, result)
         return;
     end
     TCA_AutopsyResultAction.fromResult(playerObj, tableObj, result):complete();
+end
+
+function TCA_Client.commitCranial(playerObj, tableObj, result)
+    if not tableObj:getSquare() then
+        return;
+    end
+    if isClient() then
+        local args = TCA_Client.getSquareArgs(tableObj);
+        for _, key in ipairs(TCA.Cranial.FIELDS) do
+            args[key] = result[key];
+        end
+        sendClientCommand(playerObj, "TCA", "cranialCommit", args);
+        return;
+    end
+    TCA.Cranial.applyResult(playerObj, tableObj, result);
+end
+
+function TCA_Client.debugSetCranial(playerObj, tableObj, pos)
+    if isClient() then
+        local args = TCA_Client.getSquareArgs(tableObj);
+        args.pos = pos;
+        sendClientCommand(playerObj, "TCA", "cranialDebugStep", args);
+        return;
+    end
+    local body = TCA.findBodyOnTable(tableObj);
+    if body then
+        TCA.Cranial.applyDebugPosition(body, pos);
+    end
 end
 
 TCA_Client.lockReplies = {};
@@ -735,6 +766,30 @@ function TCA_Client.onAutopsy(playerObj, tableObj)
     end
 end
 
+function TCA_Client.onCranialAutopsy(playerObj, tableObj)
+    if luautils.walkAdj(playerObj, tableObj:getSquare(), false) then
+        ISTimedActionQueue.add(TCA_CranialAction:new(playerObj, tableObj));
+    end
+end
+
+function TCA_Client.addCranialOption(context, playerObj, tableObj, body)
+    local C = TCA.Cranial;
+    local option = context:addOption(getText("ContextMenu_TCA_CranialAutopsy"), playerObj, TCA_Client.onCranialAutopsy, tableObj);
+    local stage = C.getStage(body);
+    local clothing = C.getBlockingClothing(body);
+    if stage == "done" then
+        addTooltip(option, getText("Tooltip_TCA_AlreadyCranial"));
+    elseif C.isBrainTakenElsewhere(body) then
+        addTooltip(option, getText("Tooltip_TCA_BrainAlreadyTaken"));
+    elseif clothing then
+        addTooltip(option, getText("Tooltip_TCA_MustUncoverHead", clothing:getDisplayName()));
+    elseif not C.hasToolForStage(playerObj, stage) then
+        addTooltip(option, getText(C.getMissingToolKey(stage)));
+    elseif TCA.isTooDark(playerObj) then
+        addTooltip(option, getText("Tooltip_TCA_TooDark"));
+    end
+end
+
 function TCA_Client.getMissingToolText(stage)
     if stage == "incision" then
         return getText("Tooltip_TCA_NeedBlade");
@@ -787,6 +842,7 @@ function TCA_Client.onFillWorldObjectContextMenu(player, context, worldobjects, 
         elseif TCA.isTooDark(playerObj) then
             addTooltip(autopsy, getText("Tooltip_TCA_TooDark"));
         end
+        TCA_Client.addCranialOption(sub, playerObj, tableObj, body);
         sub:addOption(getText("ContextMenu_TCA_RemoveFromTable"), playerObj, TCA_Client.onRemoveFromTable, tableObj);
         TCA_Client.addExamOptions(sub, playerObj, body, debugMode);
         if debugMode then

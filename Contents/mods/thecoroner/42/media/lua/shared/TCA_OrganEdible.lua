@@ -18,6 +18,7 @@ function O.getTypes()
     for _, organ in ipairs(TCA.Organs.LIST) do
         table.insert(types, O.PREFIX .. organ.id);
     end
+    table.insert(types, O.PREFIX .. "brain");
     return types;
 end
 

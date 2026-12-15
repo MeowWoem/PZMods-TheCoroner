@@ -1,5 +1,6 @@
 require "ISUI/ISToolTipInv";
 require "TCA_BetaBlocker";
+require "TCA_Cranial";
 
 TCA = TCA or {};
 TCA.ItemTooltip = TCA.ItemTooltip or {};
@@ -26,7 +27,7 @@ function T.isBodyItem(item)
         return false;
     end
     local fullType = item:getFullType();
-    if fullType == TCA.Autopsy.CHEST_PLATE_ITEM then
+    if fullType == TCA.Autopsy.CHEST_PLATE_ITEM or fullType == TCA.Cranial.CAP_ITEM then
         return true;
     end
     return string.sub(fullType, 1, #TCA.Autopsy.ORGAN_ITEM_PREFIX) == TCA.Autopsy.ORGAN_ITEM_PREFIX;

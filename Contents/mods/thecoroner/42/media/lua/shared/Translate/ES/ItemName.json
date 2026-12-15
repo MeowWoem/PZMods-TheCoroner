@@ -32,5 +32,7 @@
     "TCA.SpentBullet": "Proyectil deformado",
     "TCA.ThermometerDigital": "Termómetro digital",
     "TCA.HiddenMeat": "Carne picada",
-    "TCA.HiddenMeatInfected": "Carne picada"
+    "TCA.HiddenMeatInfected": "Carne picada",
+    "TCA.Organ_brain": "Cerebro",
+    "TCA.SkullCap": "Bóveda craneal"
 }

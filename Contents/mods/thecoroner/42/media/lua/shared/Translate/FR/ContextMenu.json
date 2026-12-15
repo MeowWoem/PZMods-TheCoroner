@@ -32,5 +32,6 @@
     "ContextMenu_TCA_ZVV": "Zombie Virus Vaccine",
     "ContextMenu_TCA_ZVVBlood": "Prélever du sang",
     "ContextMenu_TCA_ZVVParts": "Prélever une partie",
-    "ContextMenu_TCA_Debug": "[DEBUG]"
+    "ContextMenu_TCA_Debug": "[DEBUG]",
+    "ContextMenu_TCA_CranialAutopsy": "Pratiquer une autopsie crânienne"
 }

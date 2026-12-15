@@ -787,6 +787,7 @@ W.BULLET_ORGANS = {
     Torso_Upper = { "heart", "lung_l", "lung_r" },
     Torso_Lower = { "liver", "stomach", "intestines", "pancreas", "kidney_l", "kidney_r", "spleen" },
     Groin = { "bladder", "intestines" },
+    Head = { "brain" },
 };
 
 function W.collectBulletSources(body)
@@ -881,6 +882,7 @@ function W.ensureBullets(body, doneCount)
     for i = doneCount + 1, #TCA.Organs.LIST do
         remaining[TCA.Organs.LIST[i].id] = true;
     end
+    remaining["brain"] = TCA.Cranial ~= nil and TCA.Cranial.getStep(body) < TCA.Cranial.STEP_DONE;
     local list = {};
     local sources = W.collectBulletSources(body);
     W.deductRemovedBullets(body, sources);

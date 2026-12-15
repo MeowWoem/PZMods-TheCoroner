@@ -32,5 +32,7 @@
     "TCA.SpentBullet": "Деформированная пуля",
     "TCA.ThermometerDigital": "Цифровой термометр",
     "TCA.HiddenMeat": "Говяжий фарш",
-    "TCA.HiddenMeatInfected": "Говяжий фарш"
+    "TCA.HiddenMeatInfected": "Говяжий фарш",
+    "TCA.Organ_brain": "Мозг",
+    "TCA.SkullCap": "Свод черепа"
 }

@@ -32,5 +32,7 @@
     "TCA.SpentBullet": "Spent Bullet",
     "TCA.ThermometerDigital": "Digital Thermometer",
     "TCA.HiddenMeat": "Ground Beef",
-    "TCA.HiddenMeatInfected": "Ground Beef"
+    "TCA.HiddenMeatInfected": "Ground Beef",
+    "TCA.Organ_brain": "Brain",
+    "TCA.SkullCap": "Skull cap"
 }
