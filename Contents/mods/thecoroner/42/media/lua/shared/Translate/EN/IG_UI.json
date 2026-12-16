@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Blood analysis",
     "IGUI_TCA_BloodDoSmear": "Hold the green frame and slide it to the right, steadily, in one go.",
     "IGUI_TCA_BloodDoStain": "Hold the click on the slide to add dye. Release when the cursor is in the green frame.",
-    "IGUI_TCA_BloodDoScope": "Wheel: focus. Drag: move the slide. Click: mark a suspicious cell.",
+    "IGUI_TCA_BloodDoScope": "Wheel or side bar: focus. Drag: move the slide. Click: mark a suspicious cell.",
     "IGUI_TCA_BloodHintFast": "Too fast: smear too thin.",
     "IGUI_TCA_BloodHintSlow": "Too slow: smear too thick.",
     "IGUI_TCA_BloodHintOnce": "Releasing ends the smear.",
@@ -519,5 +519,6 @@
     "IGUI_TCA_BloodCell_platelet": "Platelet",
     "IGUI_TCA_BloodCell_inclusion": "Red blood cell with inclusions",
     "IGUI_TCA_BloodCell_smudge": "Crushed cell",
-    "IGUI_TCA_BloodCell_debris": "Dirt on the slide"
+    "IGUI_TCA_BloodCell_debris": "Dirt on the slide",
+    "IGUI_TCA_BloodDoStainBlind": "Hold the click on the slide to add dye. Release when the color is right."
 }

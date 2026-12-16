@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Анализ крови",
     "IGUI_TCA_BloodDoSmear": "Удерживайте зелёную рамку и ведите вправо, равномерно, одним движением.",
     "IGUI_TCA_BloodDoStain": "Удерживайте кнопку на стекле, чтобы окрасить его. Отпустите в зелёной рамке.",
-    "IGUI_TCA_BloodDoScope": "Колесо: фокус. Перетаскивание: сдвиг стекла. Щелчок: отметить клетку.",
+    "IGUI_TCA_BloodDoScope": "Колесо или шкала сбоку: фокус. Перетаскивание: сдвиг. Щелчок: отметить клетку.",
     "IGUI_TCA_BloodHintFast": "Быстро: слишком тонко.",
     "IGUI_TCA_BloodHintSlow": "Медленно: слишком густо.",
     "IGUI_TCA_BloodHintOnce": "Отпустите — мазок готов.",
@@ -519,5 +519,6 @@
     "IGUI_TCA_BloodCell_platelet": "Тромбоцит",
     "IGUI_TCA_BloodCell_inclusion": "Эритроцит с включениями",
     "IGUI_TCA_BloodCell_smudge": "Раздавленная клетка",
-    "IGUI_TCA_BloodCell_debris": "Грязь на стекле"
+    "IGUI_TCA_BloodCell_debris": "Грязь на стекле",
+    "IGUI_TCA_BloodDoStainBlind": "Удерживайте кнопку на стекле, чтобы окрасить его. Отпустите, когда цвет станет верным."
 }

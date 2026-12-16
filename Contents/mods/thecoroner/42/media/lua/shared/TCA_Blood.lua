@@ -18,6 +18,7 @@ BL.STAIN_ITEM = "TCA.BloodStain";
 BL.SAMPLE_ITEM = "TCA.BloodSample";
 BL.SMEAR_ITEM = "TCA.BloodSmear";
 
+BL.KEY_FOCUS = "TCA_Focus";
 BL.KEY_LEVEL = "TCA_BloodLevel";
 BL.KEY_BACTERIA = "TCA_BloodBacteria";
 BL.KEY_DRAWN = "TCA_BloodDrawn";
@@ -118,6 +119,29 @@ function BL.findMicroscope(square)
         end
     end
     return nil;
+end
+
+function BL.readFocus(square)
+    local microscope = BL.findMicroscope(square);
+    if not microscope then
+        return 50;
+    end
+    local stored = tonumber(microscope:getModData()[BL.KEY_FOCUS]);
+    if stored then
+        return clamp(stored, 0, 100);
+    end
+    return (square:getX() * 37 + square:getY() * 61 + square:getZ() * 17) % 101;
+end
+
+function BL.storeFocus(square, focus)
+    local microscope = BL.findMicroscope(square);
+    if not microscope then
+        return;
+    end
+    microscope:getModData()[BL.KEY_FOCUS] = math.floor(focus * 10 + 0.5) / 10;
+    if isClient() then
+        microscope:transmitModData();
+    end
 end
 
 function BL.hasUses(item)
@@ -691,11 +715,11 @@ end
 function BL.getFocusAt(data, x, y)
     if not data.focusA then
         local random = BL.newRandom(data.seed * 13 + 3);
-        data.focusBase = 35 + random() * 30;
+        data.focusBase = 12 + random() * 76;
         data.focusA = (random() * 2 - 1) * 26;
         data.focusB = (random() * 2 - 1) * 12;
     end
-    return data.focusBase + data.focusA * (x / BL.WORLD_W - 0.5) + data.focusB * (y / BL.WORLD_H - 0.5);
+    return clamp(data.focusBase + data.focusA * (x / BL.WORLD_W - 0.5) + data.focusB * (y / BL.WORLD_H - 0.5), 4, 96);
 end
 
 function BL.getColumnLimits(level)

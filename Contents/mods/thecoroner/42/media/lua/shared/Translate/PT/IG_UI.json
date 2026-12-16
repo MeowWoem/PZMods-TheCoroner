@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Análise de sangue",
     "IGUI_TCA_BloodDoSmear": "Mantém premida a moldura verde e desliza para a direita, de forma regular e sem parar.",
     "IGUI_TCA_BloodDoStain": "Mantém o clique na lâmina para a corar. Larga com o cursor na moldura verde.",
-    "IGUI_TCA_BloodDoScope": "Roda: focar. Arrastar: mover a lâmina. Clique: marcar uma célula suspeita.",
+    "IGUI_TCA_BloodDoScope": "Roda ou barra lateral: focar. Arrastar: mover. Clique: marcar uma célula suspeita.",
     "IGUI_TCA_BloodHintFast": "Rápido: esfregaço fino.",
     "IGUI_TCA_BloodHintSlow": "Lento: demasiado espesso.",
     "IGUI_TCA_BloodHintOnce": "Largar termina o esfregaço.",
@@ -519,5 +519,6 @@
     "IGUI_TCA_BloodCell_platelet": "Plaqueta",
     "IGUI_TCA_BloodCell_inclusion": "Glóbulo vermelho com inclusões",
     "IGUI_TCA_BloodCell_smudge": "Célula esmagada",
-    "IGUI_TCA_BloodCell_debris": "Sujidade na lâmina"
+    "IGUI_TCA_BloodCell_debris": "Sujidade na lâmina",
+    "IGUI_TCA_BloodDoStainBlind": "Mantém o clique na lâmina para a corar. Larga quando a cor estiver certa."
 }

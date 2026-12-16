@@ -42,6 +42,9 @@ TCA_BloodUI.BLUR_GROWTH = 0.35;
 TCA_BloodUI.BLUR_LEVELS = 6;
 TCA_BloodUI.EXPLORE_MS = 250;
 TCA_BloodUI.IDENTIFY_LEVEL = 6;
+TCA_BloodUI.GAUGE_LEVEL = 6;
+TCA_BloodUI.FOCUS_FADE = 40;
+TCA_BloodUI.FOCUS_FADE_MAX = 0.75;
 TCA_BloodUI.CLICK_VISIBILITY = 0.25;
 TCA_BloodUI.PIPETTE_W = 75;
 TCA_BloodUI.PIPETTE_H = 150;
@@ -112,6 +115,9 @@ function TCA_BloodUI:initialise()
     self.finished = false;
     self.lastTime = getTimestampMs();
     self.dt = 0;
+    self.focus = BL.readFocus(self.square);
+    self.focusTarget = self.focus;
+    self.focusStart = self.focus;
     self:resetSmear();
     if self.isSmear then
         self:openSmear(self.itemId);
@@ -260,8 +266,6 @@ function TCA_BloodUI:openSmear(id)
     self.visibility = BL.getStainVisibility(self.data.stain);
     self.camX = BL.TILE * 0.5;
     self.camY = BL.WORLD_H * 0.5;
-    self.focus = 50;
-    self.focusTarget = 50;
     self.blur = self:getBlur();
     self.marks = {};
     self.explored = {};
@@ -411,6 +415,9 @@ function TCA_BloodUI:getBlur()
 end
 
 function TCA_BloodUI:updateScope()
+    if self.focusDrag then
+        self.focusTarget = self:getFocusFromMouse();
+    end
     if self.drag then
         local s = self:getScale();
         local dx = getMouseX() - self.drag.x;
@@ -509,6 +516,9 @@ function TCA_BloodUI:onMouseDown(x, y)
             self.staining = true;
             self:setCapture(true);
         end
+    elseif self.stage == "scope" and self:isOnFocusBar(x, y) then
+        self.focusDrag = true;
+        self:setCapture(true);
     elseif self.stage == "scope" and self:isInField(x, y) then
         self.drag = { x = getMouseX(), y = getMouseY(), camX = self.camX, camY = self.camY, moved = false };
         self:setCapture(true);
@@ -521,7 +531,9 @@ function TCA_BloodUI:onMouseUp(x, y)
     if TCA_UIDrag.finish(self, "blood") then
         return true;
     end
-    if self.spreading then
+    if self.focusDrag then
+        self.focusDrag = false;
+    elseif self.spreading then
         self:finishSpreading();
     elseif self.staining then
         if self.stain < BL.STAIN_TOUCH then
@@ -546,6 +558,39 @@ function TCA_BloodUI:onMouseUpOutside(x, y)
     self:onMouseUp(x, y);
 end
 
+function TCA_BloodUI:getFocusBarRect()
+    local k = self.k;
+    return self.viewX + self.viewS + 5 * k, self.viewY + 10 * k, 9 * k, self.viewS - 20 * k;
+end
+
+function TCA_BloodUI:isOnFocusBar(x, y)
+    local bx, by, bw, bh = self:getFocusBarRect();
+    return x >= bx - 3 * self.k and x <= bx + bw + 3 * self.k and y >= by - 10 * self.k and y <= by + bh + 10 * self.k;
+end
+
+function TCA_BloodUI:getFocusFromMouse()
+    local bx, by, bw, bh = self:getFocusBarRect();
+    return clamp(100 - (self:getMouseY() - by) / bh * 100, 0, 100);
+end
+
+function TCA_BloodUI:drawFocusBar()
+    local k = self.k;
+    local x, y, w, h = self:getFocusBarRect();
+    self:drawRect(x, y, w, h, 1, 0.05, 0.05, 0.06);
+    self:drawRectBorder(x, y, w, h, 1, 0.35, 0.35, 0.38);
+    local shift = self.focus * h / 100 * 2;
+    local gap = 9 * k;
+    local count = math.floor(h / gap);
+    for i = 0, count do
+        local ty = (i * gap - shift) % h;
+        local edge = math.abs(ty / h - 0.5) * 2;
+        local light = 0.5 * (1 - edge * edge) + 0.08;
+        self:drawRect(x + 1, y + ty, w - 2, math.max(1, k), 1, light, light, light);
+    end
+    local py = y + h * (1 - self.focus / 100);
+    self:drawRect(x - 2 * k, py - 2 * k, w + 4 * k, 4 * k, 1, 0.95, 0.8, 0.35);
+end
+
 function TCA_BloodUI:onMouseWheel(del)
     if self.stage == "scope" then
         self.focusTarget = clamp(self.focusTarget + del * TCA_BloodUI.FOCUS_STEP, 0, 100);
@@ -553,10 +598,17 @@ function TCA_BloodUI:onMouseWheel(del)
     return true;
 end
 
+function TCA_BloodUI:hasGauge()
+    return self.level >= TCA_BloodUI.GAUGE_LEVEL;
+end
+
 function TCA_BloodUI:getInstructionKey()
     if self.stage == "smear" then
         return "IGUI_TCA_BloodDoSmear";
     elseif self.stage == "stain" then
+        if not self:hasGauge() then
+            return "IGUI_TCA_BloodDoStainBlind";
+        end
         return "IGUI_TCA_BloodDoStain";
     elseif self.stage == "scope" then
         return "IGUI_TCA_BloodDoScope";
@@ -598,6 +650,7 @@ function TCA_BloodUI:render()
     self:clearStencilRect();
     self:drawRectBorder(self.viewX, self.viewY, self.viewS, self.viewS, 1, 0.3, 0.3, 0.32);
     if self.data then
+        self:drawFocusBar();
         self:drawScopePanel();
     else
         self:drawPrepPanel();
@@ -674,7 +727,10 @@ function TCA_BloodUI:drawSlide()
 end
 
 function TCA_BloodUI:drawCell(cell, size, alpha)
-    local blur = clamp((math.abs(self.focusDelta + cell.depth) - TCA_BloodUI.FOCUS_DEPTH) / TCA_BloodUI.FOCUS_RANGE, 0, 1);
+    local delta = math.abs(self.focusDelta + cell.depth) - TCA_BloodUI.FOCUS_DEPTH;
+    local blur = clamp(delta / TCA_BloodUI.FOCUS_RANGE, 0, 1);
+    local far = clamp((delta - TCA_BloodUI.FOCUS_RANGE) / TCA_BloodUI.FOCUS_FADE, 0, 1);
+    alpha = alpha * (1 - TCA_BloodUI.FOCUS_FADE_MAX * far);
     local sx, sy = self:worldToScreen(cell.x, cell.y);
     local d = size * cell.size * self:getScale() * (1 + TCA_BloodUI.BLUR_GROWTH * blur);
     local level = math.floor(blur * TCA_BloodUI.BLUR_LEVELS + 0.5);
@@ -807,8 +863,7 @@ function TCA_BloodUI:getPaceMs()
     return math.max(TCA_BloodUI.PACE_FASTEST_MS, ms);
 end
 
-function TCA_BloodUI:drawPaceGauge()
-    local x, y, w, h = self:getGaugeRect();
+function TCA_BloodUI:drawPaceScale(x, y, w, h)
     local minMs, maxMs = BL.getColumnLimits(self.level);
     local slowEnd = self:getPacePosition(maxMs);
     local fastStart = self:getPacePosition(minMs);
@@ -818,6 +873,14 @@ function TCA_BloodUI:drawPaceGauge()
     local textY = y + h + 6 * self.k;
     self:drawText(getText("IGUI_TCA_BloodPaceSlow"), x, textY, 0.8, 0.8, 0.8, 1, self.fontSmall);
     self:drawTextRight(getText("IGUI_TCA_BloodPaceFast"), x + w, textY, 0.8, 0.8, 0.8, 1, self.fontSmall);
+end
+
+function TCA_BloodUI:drawPaceGauge()
+    local x, y, w, h = self:getGaugeRect();
+    local gauge = self:hasGauge();
+    if gauge then
+        self:drawPaceScale(x, y, w, h);
+    end
     local text = "";
     local color = LIGHT_GREEN;
     if self.spreading and self.progress > 0 then
@@ -831,13 +894,14 @@ function TCA_BloodUI:drawPaceGauge()
             text = getText("IGUI_TCA_BloodPaceFast");
             color = LIGHT_RED;
         end
-        self:drawGaugeCursor(x + w * self:getPacePosition(ms), y, h, color);
+        if gauge then
+            self:drawGaugeCursor(x + w * self:getPacePosition(ms), y, h, color);
+        end
     end
     self:drawGaugeText(y, text, color, "IGUI_TCA_BloodWhySmear");
 end
 
-function TCA_BloodUI:drawStainGauge()
-    local x, y, w, h = self:getGaugeRect();
+function TCA_BloodUI:drawStainScale(x, y, w, h)
     local steps = 40;
     for i = 0, steps - 1 do
         local r, g, b = self:getSmearColor(BL.COL_GOOD, (i + 0.5) / steps * BL.STAIN_LIMIT);
@@ -853,6 +917,10 @@ function TCA_BloodUI:drawStainGauge()
     self:drawText(getText("IGUI_TCA_BloodStainPale"), x, textY, 0.8, 0.8, 0.8, 1, self.fontSmall);
     self:drawTextCentre(getText("IGUI_TCA_BloodStainGood"), goodX + goodW / 2, textY, LIGHT_GREEN.r, LIGHT_GREEN.g, LIGHT_GREEN.b, 1, self.fontSmall);
     self:drawTextRight(getText("IGUI_TCA_BloodStainDark"), x + w, textY, 0.8, 0.8, 0.8, 1, self.fontSmall);
+end
+
+function TCA_BloodUI:drawStainGauge()
+    local x, y, w, h = self:getGaugeRect();
     local text = "";
     local color = LIGHT_RED;
     if BL.getStainQuality(self.stain) >= 1 then
@@ -861,7 +929,10 @@ function TCA_BloodUI:drawStainGauge()
     if self.staining then
         text = getText(BL.getStainKey(self.stain));
     end
-    self:drawGaugeCursor(x + w * self.stain / BL.STAIN_LIMIT, y, h, color);
+    if self:hasGauge() then
+        self:drawStainScale(x, y, w, h);
+        self:drawGaugeCursor(x + w * self.stain / BL.STAIN_LIMIT, y, h, color);
+    end
     self:drawGaugeText(y, text, color, "IGUI_TCA_BloodWhyStain");
 end
 
@@ -1063,6 +1134,10 @@ function TCA_BloodUI:drawReport()
 end
 
 function TCA_BloodUI:closeSilently()
+    if self.focusTarget ~= self.focusStart then
+        BL.storeFocus(self.square, self.focusTarget);
+        self.focusStart = self.focusTarget;
+    end
     self:setCapture(false);
     self:setVisible(false);
     self:removeFromUIManager();
@@ -1071,7 +1146,7 @@ function TCA_BloodUI:closeSilently()
     end
 end
 
-function TCA_BloodUI.open(character, itemId, isSmear)
+function TCA_BloodUI.open(character, itemId, isSmear, square)
     if TCA_BloodUI.instance then
         TCA_BloodUI.instance:closeSilently();
     end
@@ -1081,6 +1156,7 @@ function TCA_BloodUI.open(character, itemId, isSmear)
     local x = (getCore():getScreenWidth() - w) / 2;
     local y = (getCore():getScreenHeight() - h) / 2;
     local ui = TCA_BloodUI:new(x, y, w, h, character, itemId, isSmear);
+    ui.square = square;
     ui.uiScale = k;
     ui:initialise();
     ui:instantiate();

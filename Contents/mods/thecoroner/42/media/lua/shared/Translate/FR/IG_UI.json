@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Analyse sanguine",
     "IGUI_TCA_BloodDoSmear": "Maintiens le cadre vert et glisse vers la droite, régulièrement, d'un seul geste.",
     "IGUI_TCA_BloodDoStain": "Maintiens le clic sur la lame pour la colorer. Relâche quand le curseur est dans le cadre vert.",
-    "IGUI_TCA_BloodDoScope": "Molette : mise au point. Glisser : déplacer la lame. Clic : marquer une cellule suspecte.",
+    "IGUI_TCA_BloodDoScope": "Molette ou barre à droite : mise au point. Glisser : déplacer. Clic : marquer une cellule.",
     "IGUI_TCA_BloodHintFast": "Trop vite : frottis trop fin.",
     "IGUI_TCA_BloodHintSlow": "Trop lent : trop épais.",
     "IGUI_TCA_BloodHintOnce": "Relâcher termine le frottis.",
@@ -519,5 +519,6 @@
     "IGUI_TCA_BloodCell_platelet": "Plaquette",
     "IGUI_TCA_BloodCell_inclusion": "Globule rouge à inclusions",
     "IGUI_TCA_BloodCell_smudge": "Cellule écrasée",
-    "IGUI_TCA_BloodCell_debris": "Saleté sur la lame"
+    "IGUI_TCA_BloodCell_debris": "Saleté sur la lame",
+    "IGUI_TCA_BloodDoStainBlind": "Maintiens le clic sur la lame pour la colorer. Relâche quand la teinte est bonne."
 }

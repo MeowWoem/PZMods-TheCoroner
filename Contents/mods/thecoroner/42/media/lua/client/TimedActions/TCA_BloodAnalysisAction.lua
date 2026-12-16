@@ -34,7 +34,7 @@ end
 function TCA_BloodAnalysisAction:start()
     self:setActionAnim("Loot");
     self:setAnimVariable("LootPosition", "Mid");
-    self.ui = TCA_BloodUI.open(self.character, self.itemId, self.isSmear);
+    self.ui = TCA_BloodUI.open(self.character, self.itemId, self.isSmear, getCell():getGridSquare(self.mx, self.my, self.mz));
 end
 
 function TCA_BloodAnalysisAction:closeUI()
