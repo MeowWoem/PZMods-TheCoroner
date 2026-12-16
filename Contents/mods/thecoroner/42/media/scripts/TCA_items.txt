@@ -40,6 +40,7 @@ module TCA
         Weight = 0.2,
         Icon = TCA_BloodDrawKit,
         Tooltip = Tooltip_TCA_BloodDrawKit,
+        WorldStaticModel = TCA.BloodDrawKit,
         UseDelta = 0.1,
         UseWhileEquipped = false,
     }
@@ -52,6 +53,7 @@ module TCA
         Weight = 0.2,
         Icon = TCA_SlideBox,
         Tooltip = Tooltip_TCA_SlideBox,
+        WorldStaticModel = TCA.SlideBox,
         UseDelta = 0.05,
         UseWhileEquipped = false,
     }
@@ -64,6 +66,7 @@ module TCA
         Weight = 0.3,
         Icon = TCA_BloodStain,
         Tooltip = Tooltip_TCA_BloodStain,
+        WorldStaticModel = TCA.BloodStain,
         UseDelta = 0.05,
         UseWhileEquipped = false,
     }
@@ -76,6 +79,7 @@ module TCA
         Weight = 0.02,
         Icon = TCA_BloodSample,
         Tooltip = Tooltip_TCA_BloodSample,
+        WorldStaticModel = TCA.BloodSample,
     }
 
     item BloodSmear
@@ -86,6 +90,7 @@ module TCA
         Weight = 0.01,
         Icon = TCA_BloodSmear,
         Tooltip = Tooltip_TCA_BloodSmear,
+        WorldStaticModel = TCA.SlideSmear,
     }
 
     item HiddenMeat

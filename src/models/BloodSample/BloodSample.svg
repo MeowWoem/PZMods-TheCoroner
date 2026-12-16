@@ -1,0 +1,164 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="64" height="64" viewBox="0 0 64 64"
+     xmlns="http://www.w3.org/2000/svg" version="1.1">
+<desc>BloodSample.blend, (Blender 5.1.1)</desc>
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="43.220,55.572 43.220,29.896 40.197,29.896 40.197,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="40.197,55.572 40.197,29.896 37.173,29.896 37.173,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="37.173,55.572 37.173,29.896 34.150,29.896 34.150,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="34.150,55.572 34.150,29.896 31.126,29.896 31.126,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="55.313,55.572 55.313,29.896 52.290,29.896 52.290,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="52.290,55.572 52.290,29.896 49.267,29.896 49.267,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="32.012,27.758 34.150,29.896 37.173,29.896 39.311,27.758 39.311,24.735 37.173,22.597 34.150,22.597 32.012,24.735 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="49.267,55.572 49.267,29.896 46.243,29.896 46.243,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="46.243,55.572 46.243,29.896 43.220,29.896 43.220,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="42.003,60.818 42.287,60.097 41.130,60.097 41.413,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="41.708,61.534 42.003,60.818 41.413,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="43.191,56.346 43.220,55.572 40.197,55.572 40.226,56.346 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="43.105,57.116 43.191,56.346 40.226,56.346 40.312,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="42.965,57.878 43.105,57.116 40.312,57.116 40.451,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="42.777,58.629 42.965,57.878 40.451,57.878 40.639,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="42.548,59.368 42.777,58.629 40.639,58.629 40.868,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="42.287,60.097 42.548,59.368 40.868,59.368 41.130,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="39.525,59.368 39.754,58.629 37.616,58.629 37.845,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="39.263,60.097 39.525,59.368 37.845,59.368 38.106,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="38.980,60.818 39.263,60.097 38.106,60.097 38.390,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="38.685,61.534 38.980,60.818 38.390,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="40.167,56.346 40.197,55.572 37.173,55.572 37.202,56.346 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="40.081,57.116 40.167,56.346 37.202,56.346 37.288,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="39.942,57.878 40.081,57.116 37.288,57.116 37.428,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="39.754,58.629 39.942,57.878 37.428,57.878 37.616,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="37.058,57.116 37.144,56.346 34.179,56.346 34.265,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="36.918,57.878 37.058,57.116 34.265,57.116 34.405,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="36.730,58.629 36.918,57.878 34.405,57.878 34.593,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="36.501,59.368 36.730,58.629 34.593,58.629 34.822,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="36.240,60.097 36.501,59.368 34.822,59.368 35.083,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="35.956,60.818 36.240,60.097 35.083,60.097 35.367,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="35.661,61.534 35.956,60.818 35.367,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="34.150,55.572 34.179,56.346 37.144,56.346 37.173,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="33.217,60.097 33.478,59.368 31.798,59.368 32.060,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="32.933,60.818 33.217,60.097 32.060,60.097 32.343,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="32.638,61.534 32.933,60.818 32.343,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="31.126,55.572 31.155,56.346 34.121,56.346 34.150,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="34.035,57.116 34.121,56.346 31.155,56.346 31.241,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="33.895,57.878 34.035,57.116 31.241,57.116 31.381,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="33.707,58.629 33.895,57.878 31.381,57.878 31.569,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="33.478,59.368 33.707,58.629 31.569,58.629 31.798,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="55.059,57.878 55.198,57.116 52.405,57.116 52.545,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="54.871,58.629 55.059,57.878 52.545,57.878 52.733,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="54.642,59.368 54.871,58.629 52.733,58.629 52.962,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="54.380,60.097 54.642,59.368 52.962,59.368 53.223,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="54.097,60.818 54.380,60.097 53.223,60.097 53.507,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="53.802,61.534 54.097,60.818 53.507,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="52.290,55.572 52.319,56.346 55.284,56.346 55.313,55.572 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="55.198,57.116 55.284,56.346 52.319,56.346 52.405,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="51.073,60.818 51.357,60.097 50.200,60.097 50.483,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="50.778,61.534 51.073,60.818 50.483,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="52.261,56.346 52.290,55.572 49.267,55.572 49.296,56.346 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="52.175,57.116 52.261,56.346 49.296,56.346 49.382,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="52.035,57.878 52.175,57.116 49.382,57.116 49.521,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="51.847,58.629 52.035,57.878 49.521,57.878 49.709,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="51.618,59.368 51.847,58.629 49.709,58.629 49.938,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="51.357,60.097 51.618,59.368 49.938,59.368 50.200,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="49.012,57.878 49.152,57.116 46.358,57.116 46.498,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="48.824,58.629 49.012,57.878 46.498,57.878 46.686,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="48.595,59.368 48.824,58.629 46.686,58.629 46.915,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="48.333,60.097 48.595,59.368 46.915,59.368 47.176,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="48.050,60.818 48.333,60.097 47.176,60.097 47.460,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="47.755,61.534 48.050,60.818 47.460,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="49.238,56.346 49.267,55.572 46.243,55.572 46.272,56.346 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="49.152,57.116 49.238,56.346 46.272,56.346 46.358,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.026,60.818 45.310,60.097 44.153,60.097 44.437,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="44.732,61.534 45.026,60.818 44.437,60.818 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="46.214,56.346 46.243,55.572 43.220,55.572 43.249,56.346 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="46.128,57.116 46.214,56.346 43.249,56.346 43.335,57.116 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.989,57.878 46.128,57.116 43.335,57.116 43.475,57.878 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.801,58.629 45.989,57.878 43.475,57.878 43.663,58.629 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.571,59.368 45.801,58.629 43.663,58.629 43.892,59.368 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.310,60.097 45.571,59.368 43.892,59.368 44.153,60.097 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.876,54.534 14.876,15.317 11.550,15.317 11.550,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="11.550,54.534 11.550,15.317 8.224,15.317 8.224,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="8.224,54.534 8.224,15.317 4.899,15.317 4.899,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.899,54.534 4.899,15.317 1.573,15.317 1.573,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="28.179,54.534 28.179,15.317 24.853,15.317 24.853,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.853,54.534 24.853,15.317 21.527,15.317 21.527,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="2.547,12.965 4.899,15.317 8.224,15.317 10.576,12.965 10.576,9.640 8.224,7.288 4.899,7.288 2.547,9.640 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="21.527,54.534 21.527,15.317 18.202,15.317 18.202,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="18.202,54.534 18.202,15.317 14.876,15.317 14.876,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="13.537,60.304 13.849,59.511 12.577,59.511 12.889,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="13.213,61.092 13.537,60.304 12.889,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.844,55.385 14.876,54.534 11.550,54.534 11.582,55.385 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.749,56.232 14.844,55.385 11.582,55.385 11.677,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.596,57.070 14.749,56.232 11.677,56.232 11.830,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.389,57.896 14.596,57.070 11.830,57.070 12.037,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="14.137,58.710 14.389,57.896 12.037,57.896 12.289,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="13.849,59.511 14.137,58.710 12.289,58.710 12.577,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="10.811,58.710 11.063,57.896 8.712,57.896 8.963,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="10.524,59.511 10.811,58.710 8.963,58.710 9.251,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="10.212,60.304 10.524,59.511 9.251,59.511 9.563,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="9.887,61.092 10.212,60.304 9.563,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="11.518,55.385 11.550,54.534 8.224,54.534 8.256,55.385 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="11.424,56.232 11.518,55.385 8.256,55.385 8.351,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="11.270,57.070 11.424,56.232 8.351,56.232 8.505,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="11.063,57.896 11.270,57.070 8.505,57.070 8.712,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="8.098,56.232 8.193,55.385 4.931,55.385 5.025,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="7.944,57.070 8.098,56.232 5.025,56.232 5.179,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="7.737,57.896 7.944,57.070 5.179,57.070 5.386,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="7.485,58.710 7.737,57.896 5.386,57.896 5.638,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="7.198,59.511 7.485,58.710 5.638,58.710 5.925,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="6.886,60.304 7.198,59.511 5.925,59.511 6.237,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="6.562,61.092 6.886,60.304 6.237,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.899,54.534 4.931,55.385 8.193,55.385 8.224,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="3.872,59.511 4.160,58.710 2.312,58.710 2.600,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="3.560,60.304 3.872,59.511 2.600,59.511 2.911,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="3.236,61.092 3.560,60.304 2.911,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="1.573,54.534 1.605,55.385 4.867,55.385 4.899,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.772,56.232 4.867,55.385 1.605,55.385 1.700,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.619,57.070 4.772,56.232 1.700,56.232 1.853,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.412,57.896 4.619,57.070 1.853,57.070 2.060,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="4.160,58.710 4.412,57.896 2.060,57.896 2.312,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="27.899,57.070 28.052,56.232 24.980,56.232 25.133,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="27.692,57.896 27.899,57.070 25.133,57.070 25.340,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="27.440,58.710 27.692,57.896 25.340,57.896 25.592,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="27.152,59.511 27.440,58.710 25.592,58.710 25.880,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="26.840,60.304 27.152,59.511 25.880,59.511 26.191,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="26.516,61.092 26.840,60.304 26.191,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.853,54.534 24.885,55.385 28.147,55.385 28.179,54.534 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="28.052,56.232 28.147,55.385 24.885,55.385 24.980,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="23.515,60.304 23.827,59.511 22.554,59.511 22.866,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="23.190,61.092 23.515,60.304 22.866,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.821,55.385 24.853,54.534 21.527,54.534 21.559,55.385 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.726,56.232 24.821,55.385 21.559,55.385 21.654,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.573,57.070 24.726,56.232 21.654,56.232 21.808,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.366,57.896 24.573,57.070 21.808,57.070 22.014,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="24.114,58.710 24.366,57.896 22.014,57.896 22.266,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="23.827,59.511 24.114,58.710 22.266,58.710 22.554,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="21.247,57.070 21.401,56.232 18.328,56.232 18.482,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="21.040,57.896 21.247,57.070 18.482,57.070 18.689,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="20.788,58.710 21.040,57.896 18.689,57.896 18.941,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="20.501,59.511 20.788,58.710 18.941,58.710 19.228,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="20.189,60.304 20.501,59.511 19.228,59.511 19.540,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="19.864,61.092 20.189,60.304 19.540,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="21.495,55.385 21.527,54.534 18.202,54.534 18.234,55.385 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="21.401,56.232 21.495,55.385 18.234,55.385 18.328,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="16.863,60.304 17.175,59.511 15.902,59.511 16.214,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="16.539,61.092 16.863,60.304 16.214,60.304 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="18.170,55.385 18.202,54.534 14.876,54.534 14.908,55.385 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="18.075,56.232 18.170,55.385 14.908,55.385 15.002,56.232 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="17.921,57.070 18.075,56.232 15.002,56.232 15.156,57.070 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="17.715,57.896 17.921,57.070 15.156,57.070 15.363,57.896 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="17.463,58.710 17.715,57.896 15.363,57.896 15.615,58.710 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="17.175,59.511 17.463,58.710 15.615,58.710 15.902,59.511 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,11.276 49.840,11.276 49.840,14.025 57.021,14.025 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,14.025 49.840,14.025 49.840,16.773 57.021,16.773 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,16.773 49.840,16.773 49.840,19.521 57.021,19.521 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,19.521 49.840,19.521 49.840,22.270 57.021,22.270 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,0.283 49.840,0.283 49.840,3.032 57.021,3.032 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,3.032 49.840,3.032 49.840,5.780 57.021,5.780 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="45.148,17.578 43.205,19.521 43.205,22.270 45.148,24.213 47.896,24.213 49.840,22.270 49.840,19.521 47.896,17.578 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,5.780 49.840,5.780 49.840,8.528 57.021,8.528 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="57.021,8.528 49.840,8.528 49.840,11.276 57.021,11.276 " />
+<polygon stroke="black" stroke-width="1" fill="rgb(150, 150, 150)" fill-opacity="0" points="63.656,19.521 61.713,17.578 58.965,17.578 57.021,19.521 57.021,22.270 58.965,24.213 61.713,24.213 63.656,22.270 " />
+
+</svg>

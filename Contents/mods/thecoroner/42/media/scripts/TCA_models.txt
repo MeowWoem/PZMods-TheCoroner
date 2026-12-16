@@ -112,6 +112,41 @@ module TCA {
         scale = 0.4,
     }
 
+    model BloodSample
+    {
+        mesh = WorldItems/TCA_BloodSample,
+        texture = WorldItems/TCA_BloodSample,
+        scale = 0.8,
+    }
+
+    model SlideBox
+    {
+        mesh = WorldItems/TCA_SlideBox,
+        texture = WorldItems/TCA_SlideBox,
+        scale = 0.4,
+    }
+
+    model BloodStain
+    {
+        mesh = WorldItems/TCA_BloodStain,
+        texture = WorldItems/TCA_BloodStain,
+        scale = 0.4,
+    }
+
+    model BloodDrawKit
+    {
+        mesh = WorldItems/TCA_BloodDrawKit,
+        texture = WorldItems/TCA_BloodDrawKit,
+        scale = 0.8,
+    }
+
+    model SlideSmear
+    {
+        mesh = WorldItems/TCA_SlideSmear,
+        texture = WorldItems/TCA_SlideSmear,
+        scale = 0.4,
+    }
+
     model AutopsySawHand
     {
         mesh = TCA_AutopsySawHand,
