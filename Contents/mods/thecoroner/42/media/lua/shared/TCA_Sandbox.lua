@@ -13,6 +13,7 @@ S.XP_OPTIONS = {
     autopsy = "AutopsyXpMultiplier",
     timeOfDeath = "TimeOfDeathXpMultiplier",
     cause = "CauseOfDeathXpMultiplier",
+    blood = "BloodXpMultiplier",
 };
 
 local function readRawOption(name)
@@ -139,6 +140,10 @@ end
 
 function S.isLivingBloodTestAllowed()
     return S.getBoolean("LivingBloodTest", true);
+end
+
+function S.areBloodDrawEffectsEnabled()
+    return S.getBoolean("BloodDrawEffects", true);
 end
 
 function S.isZVVAutopsyBlocked()

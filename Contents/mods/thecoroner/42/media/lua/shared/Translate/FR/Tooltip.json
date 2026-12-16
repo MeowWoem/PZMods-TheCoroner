@@ -56,5 +56,6 @@
     "Tooltip_TCA_CleanLens": "Utilise une lingette alcoolisée ou un coton imbibé d'alcool. Un objectif sale montre des taches qu'on peut confondre avec des cellules ou des bactéries.",
     "Tooltip_TCA_NeedGroupKit": "Nécessite un kit de groupage sanguin.",
     "Tooltip_TCA_BloodGroupKit": "Cartes, réactifs et bâtonnets, pour trouver le groupe sanguin d'un échantillon de sang.",
-    "Tooltip_TCA_BloodGroupCard": "Carte de groupage séchée. On peut la relire à tout moment."
+    "Tooltip_TCA_BloodGroupCard": "Carte de groupage séchée. On peut la relire à tout moment.",
+    "Tooltip_TCA_DrawOwnBlood": "Assieds-toi d'abord pour réduire le risque de malaise. Plus de 3 tubes en 24 heures affaiblissent."
 }

@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "검사 진행 중, 결론 없음",
     "IGUI_TCA_CardHintBlood3": "언제든지 중단할 수 있습니다. 카드에 진행 상황이 저장됩니다.",
     "IGUI_TCA_CardHintReagent3": "오른쪽 클릭: 병 내려놓기.",
-    "IGUI_TCA_CardHintMix3": "오른쪽 클릭: 막대 버리기."
+    "IGUI_TCA_CardHintMix3": "오른쪽 클릭: 막대 버리기.",
+    "IGUI_TCA_BloodXpSmear": "도말 경험치: %1",
+    "IGUI_TCA_BloodXpTest": "결론 경험치: %1",
+    "IGUI_TCA_BloodXpKnown": "없음 (이 대상에게서 이미 같은 성과를 냄)",
+    "IGUI_TCA_BloodXpCare": "없음 (실수가 너무 많음)",
+    "IGUI_TCA_BloodXpMax": "없음 (의료 최대 레벨)",
+    "IGUI_TCA_MalaiseSick": "채혈 후 몸이 좋지 않습니다",
+    "IGUI_TCA_MalaiseWeak": "혈액을 너무 많이 채취해 기운이 없습니다",
+    "IGUI_TCA_MalaiseFaint": "의식을 잃습니다..."
 }

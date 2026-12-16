@@ -2,6 +2,7 @@ require "TCA_Blood";
 require "TCA_BloodUI";
 require "TCA_BloodCard";
 require "TCA_BloodCardUI";
+require "TCA_MalaiseClient";
 require "TCA_ThermometerClient";
 require "TimedActions/TCA_DrawBloodAction";
 require "TimedActions/TCA_BloodAnalysisAction";
@@ -57,7 +58,8 @@ function C.startLiving(playerObj, target)
     end
     if target == playerObj or luautils.walkAdj(playerObj, target:getCurrentSquare(), false) then
         ISInventoryPaneContextMenu.transferIfNeeded(playerObj, kit);
-        ISTimedActionQueue.add(TCA_DrawBloodAction:new(playerObj, target:getX(), target:getY(), target:getZ(), target));
+        local seated = target:isSitting() or target:getVehicle() ~= nil;
+        ISTimedActionQueue.add(TCA_DrawBloodAction:new(playerObj, target:getX(), target:getY(), target:getZ(), target, seated));
     end
 end
 
@@ -198,6 +200,13 @@ function C.onFillInventoryMenu(player, context, items)
     local option = context:addOption(getText("ContextMenu_TCA_DrawOwnBlood"), playerObj, C.startLiving, playerObj);
     if TCA.isTooDark(playerObj) then
         C.setTooltip(option, "Tooltip_TCA_TooDark", true);
+    else
+        C.setTooltip(option, "Tooltip_TCA_DrawOwnBlood", true, true);
+    end
+    if TCA_Client.isDebug() and not isClient() then
+        context:addOption("DEBUG: malaise", playerObj, TCA.Malaise.apply, true, false, false);
+        context:addOption("DEBUG: too many tubes", playerObj, TCA.Malaise.apply, false, true, false);
+        context:addOption("DEBUG: faint", playerObj, TCA.Malaise.apply, true, false, true);
     end
 end
 
@@ -234,6 +243,28 @@ function C.receiveAnswer(args)
     end
 end
 
+function C.getXpText(out)
+    local key = out.kind == "smear" and "IGUI_TCA_BloodXpSmear" or "IGUI_TCA_BloodXpTest";
+    if out.reason then
+        return getText(key, getText("IGUI_TCA_BloodXp" .. tostring(out.reason)));
+    end
+    local xp = math.floor((tonumber(out.xp) or 0) * 10 + 0.5) / 10;
+    if xp <= 0 then
+        return nil;
+    end
+    return getText(key, "+" .. tostring(xp));
+end
+
+function C.receiveXp(out)
+    local text = C.getXpText(out);
+    if out.kind == "card" and TCA_BloodCardUI.instance then
+        TCA_BloodCardUI.instance.xpText = text;
+        TCA_BloodCardUI.instance.reportLines = nil;
+    elseif out.kind ~= "card" and TCA_BloodUI.instance then
+        TCA_BloodUI.instance.xpTexts[out.kind] = text;
+    end
+end
+
 function C.onServerCommand(module, command, args)
     if module ~= "TCA" or not args then
         return;
@@ -244,6 +275,8 @@ function C.onServerCommand(module, command, args)
         C.receiveAnswer(args);
     elseif command == "bloodSmear" and TCA_BloodUI.instance then
         TCA_BloodUI.instance:onSmearReady(tonumber(args.id) or -1);
+    elseif command == "bloodXp" then
+        C.receiveXp(args);
     elseif command == "cardReady" and TCA_BloodCardUI.instance then
         TCA_BloodCardUI.instance:onCardReady(tonumber(args.id) or -1);
     end

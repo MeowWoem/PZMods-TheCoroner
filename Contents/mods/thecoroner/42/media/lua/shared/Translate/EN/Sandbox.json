@@ -45,5 +45,9 @@
     "Sandbox_TheCoroner_BetaBlockerDuration": "Beta blockers: duration (in-game hours)",
     "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "How long one dose of beta blockers steadies the hands. Taking another dose restarts the timer.",
     "Sandbox_TheCoroner_LivingBloodTest": "Blood samples from living players",
-    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Allows players to test their own blood, or that of a consenting player, for the zombie infection. A very recent infection may go unnoticed."
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Allows players to test their own blood, or that of a consenting player, for the zombie infection. A very recent infection may go unnoticed.",
+    "Sandbox_TheCoroner_BloodXpMultiplier": "Blood analysis XP multiplier",
+    "Sandbox_TheCoroner_BloodXpMultiplier_tooltip": "XP from blood smears, microscope conclusions and blood group cards. Each kind of test rewards once per corpse, and once per living person for each player; doing better on the same subject gives the difference.<br>Multiplied by the global multiplier. 1 = default, 0 = no XP.",
+    "Sandbox_TheCoroner_BloodDrawEffects": "Side effects of blood draws",
+    "Sandbox_TheCoroner_BloodDrawEffects_tooltip": "A living person may feel unwell after a blood draw: blurred vision, slight nausea, less endurance for a few minutes. More likely with Fear of Blood, hunger, thirst, tiredness or an inexperienced drawer; less likely when seated. Someone standing with Fear of Blood may faint for a few seconds. More than 3 tubes in 24 hours always causes weakness."
 }

@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "Test in progress, not concluded",
     "IGUI_TCA_CardHintBlood3": "You can stop at any time: the card keeps your progress.",
     "IGUI_TCA_CardHintReagent3": "Right click: put the bottle down.",
-    "IGUI_TCA_CardHintMix3": "Right click: throw the stick away."
+    "IGUI_TCA_CardHintMix3": "Right click: throw the stick away.",
+    "IGUI_TCA_BloodXpSmear": "Smear XP: %1",
+    "IGUI_TCA_BloodXpTest": "Conclusion XP: %1",
+    "IGUI_TCA_BloodXpKnown": "none (you already did as well on this subject)",
+    "IGUI_TCA_BloodXpCare": "none (too many mistakes)",
+    "IGUI_TCA_BloodXpMax": "none (First Aid is at its maximum)",
+    "IGUI_TCA_MalaiseSick": "You feel unwell after the blood draw",
+    "IGUI_TCA_MalaiseWeak": "Too much blood drawn: you feel weak",
+    "IGUI_TCA_MalaiseFaint": "You pass out..."
 }

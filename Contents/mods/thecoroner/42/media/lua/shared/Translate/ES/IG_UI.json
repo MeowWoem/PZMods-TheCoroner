@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "Prueba en curso, sin concluir",
     "IGUI_TCA_CardHintBlood3": "Puedes parar en cualquier momento: la tarjeta guarda tu progreso.",
     "IGUI_TCA_CardHintReagent3": "Clic derecho: dejar el frasco.",
-    "IGUI_TCA_CardHintMix3": "Clic derecho: tirar el palillo."
+    "IGUI_TCA_CardHintMix3": "Clic derecho: tirar el palillo.",
+    "IGUI_TCA_BloodXpSmear": "XP del frotis: %1",
+    "IGUI_TCA_BloodXpTest": "XP de la conclusión: %1",
+    "IGUI_TCA_BloodXpKnown": "ninguna (ya lo hiciste igual de bien con este sujeto)",
+    "IGUI_TCA_BloodXpCare": "ninguna (demasiados errores)",
+    "IGUI_TCA_BloodXpMax": "ninguna (Primeros auxilios al máximo)",
+    "IGUI_TCA_MalaiseSick": "Te sientes mal tras la extracción de sangre",
+    "IGUI_TCA_MalaiseWeak": "Demasiada sangre extraída: te sientes débil",
+    "IGUI_TCA_MalaiseFaint": "Pierdes el conocimiento..."
 }

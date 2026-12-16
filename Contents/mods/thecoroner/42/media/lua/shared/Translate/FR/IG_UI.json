@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "Test en cours, pas encore conclu",
     "IGUI_TCA_CardHintBlood3": "Tu peux arrêter à tout moment : la carte garde ta progression.",
     "IGUI_TCA_CardHintReagent3": "Clic droit : reposer le flacon.",
-    "IGUI_TCA_CardHintMix3": "Clic droit : jeter le bâtonnet."
+    "IGUI_TCA_CardHintMix3": "Clic droit : jeter le bâtonnet.",
+    "IGUI_TCA_BloodXpSmear": "XP du frottis : %1",
+    "IGUI_TCA_BloodXpTest": "XP de la conclusion : %1",
+    "IGUI_TCA_BloodXpKnown": "aucune (déjà aussi bien réussi sur ce sujet)",
+    "IGUI_TCA_BloodXpCare": "aucune (trop d'erreurs)",
+    "IGUI_TCA_BloodXpMax": "aucune (Premiers secours au maximum)",
+    "IGUI_TCA_MalaiseSick": "Tu te sens mal après la prise de sang",
+    "IGUI_TCA_MalaiseWeak": "Trop de sang prélevé : tu te sens faible",
+    "IGUI_TCA_MalaiseFaint": "Tu perds connaissance..."
 }

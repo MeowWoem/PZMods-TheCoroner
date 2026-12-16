@@ -45,5 +45,9 @@
     "Sandbox_TheCoroner_BetaBlockerDuration": "긴장완화제: 지속 시간 (게임 시간)",
     "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "긴장완화제 한 번 복용으로 손이 안정되는 시간입니다. 다시 복용하면 시간이 처음부터 다시 시작됩니다.",
     "Sandbox_TheCoroner_LivingBloodTest": "살아 있는 플레이어의 혈액 채취",
-    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "플레이어가 자신 또는 동의한 플레이어의 혈액에서 좀비 감염을 검사할 수 있습니다. 아주 최근의 감염은 발견되지 않을 수 있습니다."
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "플레이어가 자신 또는 동의한 플레이어의 혈액에서 좀비 감염을 검사할 수 있습니다. 아주 최근의 감염은 발견되지 않을 수 있습니다.",
+    "Sandbox_TheCoroner_BloodXpMultiplier": "혈액 분석 경험치 배율",
+    "Sandbox_TheCoroner_BloodXpMultiplier_tooltip": "혈액 도말, 현미경 결론, 혈액형 카드의 경험치. 검사 종류마다 시체당 한 번, 살아 있는 사람당 플레이어별로 한 번 지급됩니다. 같은 대상에게서 더 잘하면 차이만큼 지급됩니다.<br>전체 배율과 곱해집니다. 1 = 기본값, 0 = 경험치 없음.",
+    "Sandbox_TheCoroner_BloodDrawEffects": "채혈 부작용",
+    "Sandbox_TheCoroner_BloodDrawEffects_tooltip": "살아 있는 사람은 채혈 후 몇 분 동안 시야 흐림, 가벼운 메스꺼움, 지구력 저하를 겪을 수 있습니다. 혈액 공포증, 배고픔, 갈증, 피로, 미숙한 채혈자는 위험을 높이고, 앉아 있으면 위험이 낮아집니다. 혈액 공포증이 있는 사람이 서 있으면 몇 초간 기절할 수 있습니다. 24시간 안에 튜브 3개를 넘기면 항상 쇠약해집니다."
 }

@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "Teste em curso, por concluir",
     "IGUI_TCA_CardHintBlood3": "Podes parar a qualquer momento: o cartão guarda o teu progresso.",
     "IGUI_TCA_CardHintReagent3": "Clique direito: pousar o frasco.",
-    "IGUI_TCA_CardHintMix3": "Clique direito: deitar fora o palito."
+    "IGUI_TCA_CardHintMix3": "Clique direito: deitar fora o palito.",
+    "IGUI_TCA_BloodXpSmear": "XP do esfregaço: %1",
+    "IGUI_TCA_BloodXpTest": "XP da conclusão: %1",
+    "IGUI_TCA_BloodXpKnown": "nenhuma (já fizeste igualmente bem neste sujeito)",
+    "IGUI_TCA_BloodXpCare": "nenhuma (demasiados erros)",
+    "IGUI_TCA_BloodXpMax": "nenhuma (Primeiros Socorros no máximo)",
+    "IGUI_TCA_MalaiseSick": "Sentes-te mal depois da colheita de sangue",
+    "IGUI_TCA_MalaiseWeak": "Demasiado sangue colhido: sentes-te fraco",
+    "IGUI_TCA_MalaiseFaint": "Perdes os sentidos..."
 }

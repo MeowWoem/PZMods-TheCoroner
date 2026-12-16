@@ -583,5 +583,13 @@
     "IGUI_TCA_CardUnfinished": "Тест не завершён",
     "IGUI_TCA_CardHintBlood3": "Можно прерваться в любой момент: карта сохранит ход теста.",
     "IGUI_TCA_CardHintReagent3": "Правая кнопка: поставить флакон.",
-    "IGUI_TCA_CardHintMix3": "Правая кнопка: выбросить палочку."
+    "IGUI_TCA_CardHintMix3": "Правая кнопка: выбросить палочку.",
+    "IGUI_TCA_BloodXpSmear": "Опыт за мазок: %1",
+    "IGUI_TCA_BloodXpTest": "Опыт за заключение: %1",
+    "IGUI_TCA_BloodXpKnown": "нет (вы уже справились не хуже с этим образцом)",
+    "IGUI_TCA_BloodXpCare": "нет (слишком много ошибок)",
+    "IGUI_TCA_BloodXpMax": "нет (навык «Медицина» на максимуме)",
+    "IGUI_TCA_MalaiseSick": "Вам плохо после забора крови",
+    "IGUI_TCA_MalaiseWeak": "Взято слишком много крови: вы ослабли",
+    "IGUI_TCA_MalaiseFaint": "Вы теряете сознание..."
 }

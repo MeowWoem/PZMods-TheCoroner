@@ -118,6 +118,7 @@ function TCA_BloodUI:initialise()
     self.finished = false;
     self.lastTime = getTimestampMs();
     self.openTime = self.lastTime;
+    self.xpTexts = {};
     self.dt = 0;
     self.focus = BL.readFocus(self.square);
     self.focusTarget = self.focus;
@@ -1247,6 +1248,11 @@ function TCA_BloodUI:drawReport()
     table.insert(lines, getText("IGUI_TCA_BloodStainQuality", stainText));
     table.insert(lines, getText("IGUI_TCA_BloodCoverage", self:getCoverage() .. " %"));
     table.insert(lines, self:getRatioText());
+    for i, kind in ipairs({ "smear", "scope" }) do
+        if self.xpTexts[kind] then
+            table.insert(lines, self.xpTexts[kind]);
+        end
+    end
     local title = getText("IGUI_TCA_BloodReport", self.data.code);
     local verdict = TCA_BloodUI.getVerdictText(self.verdict, self.infectionStage);
     local w = math.max(tm:MeasureStringX(self.fontMedium, title), tm:MeasureStringX(self.fontMedium, verdict));

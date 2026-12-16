@@ -40,6 +40,16 @@ option TheCoroner.CauseOfDeathXpMultiplier
     translation = TheCoroner_CauseOfDeathXpMultiplier,
 }
 
+option TheCoroner.BloodXpMultiplier
+{
+    type = double,
+    default = 1.0,
+    min = 0.0,
+    max = 10.0,
+    page = TheCoroner,
+    translation = TheCoroner_BloodXpMultiplier,
+}
+
 option TheCoroner.TremorMultiplier
 {
     type = double,
@@ -214,4 +224,12 @@ option TheCoroner.LivingBloodTest
     default = true,
     page = TheCoroner,
     translation = TheCoroner_LivingBloodTest,
+}
+
+option TheCoroner.BloodDrawEffects
+{
+    type = boolean,
+    default = true,
+    page = TheCoroner,
+    translation = TheCoroner_BloodDrawEffects,
 }

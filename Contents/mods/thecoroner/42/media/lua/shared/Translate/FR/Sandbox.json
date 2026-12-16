@@ -45,5 +45,9 @@
     "Sandbox_TheCoroner_BetaBlockerDuration": "Bêta-bloquants : durée (heures de jeu)",
     "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Durée pendant laquelle une prise de bêta-bloquants stabilise les mains. Une nouvelle prise relance la durée.",
     "Sandbox_TheCoroner_LivingBloodTest": "Prises de sang sur les joueurs vivants",
-    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permet aux joueurs de chercher l'infection zombie dans leur sang ou dans celui d'un joueur consentant. Une infection très récente peut passer inaperçue."
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permet aux joueurs de chercher l'infection zombie dans leur sang ou dans celui d'un joueur consentant. Une infection très récente peut passer inaperçue.",
+    "Sandbox_TheCoroner_BloodXpMultiplier": "Multiplicateur d'XP des analyses sanguines",
+    "Sandbox_TheCoroner_BloodXpMultiplier_tooltip": "XP des frottis, des conclusions au microscope et des cartes de groupe sanguin. Chaque type de test rapporte une fois par cadavre, et une fois par personne vivante pour chaque joueur ; faire mieux sur le même sujet donne la différence.<br>Multiplié par le multiplicateur global. 1 = valeur par défaut, 0 = aucune XP.",
+    "Sandbox_TheCoroner_BloodDrawEffects": "Effets indésirables des prises de sang",
+    "Sandbox_TheCoroner_BloodDrawEffects_tooltip": "Une personne vivante peut faire un malaise après une prise de sang : vision trouble, légère nausée, endurance réduite pendant quelques minutes. Risque plus élevé avec la peur du sang, la faim, la soif, la fatigue ou un préleveur débutant ; plus faible en étant assis. Debout et avec la peur du sang, on peut s'évanouir quelques secondes. Plus de 3 tubes en 24 heures affaiblissent toujours."
 }

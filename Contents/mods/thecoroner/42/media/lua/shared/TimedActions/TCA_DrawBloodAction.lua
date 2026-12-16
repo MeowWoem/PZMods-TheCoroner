@@ -76,7 +76,7 @@ function TCA_DrawBloodAction:complete()
         if self.target:isDead() or not TCA.Blood.takeConsent(self.character, self.target) then
             return false;
         end
-        TCA.Blood.drawFromLiving(self.character, self.target);
+        TCA.Blood.drawFromLiving(self.character, self.target, self.seated);
         return true;
     end
     local body = self:getBody();
@@ -93,13 +93,14 @@ function TCA_DrawBloodAction:getDuration()
     return TCA.Blood.DRAW_TIME - self.character:getPerkLevel(Perks.Doctor) * 10;
 end
 
-function TCA_DrawBloodAction:new(character, bx, by, bz, target)
+function TCA_DrawBloodAction:new(character, bx, by, bz, target, seated)
     local o = ISBaseTimedAction.new(self, character);
     o.character = character;
     o.bx = bx;
     o.by = by;
     o.bz = bz;
     o.target = target;
+    o.seated = seated == true;
     o.maxTime = o:getDuration();
     o.stopOnWalk = true;
     o.stopOnRun = true;

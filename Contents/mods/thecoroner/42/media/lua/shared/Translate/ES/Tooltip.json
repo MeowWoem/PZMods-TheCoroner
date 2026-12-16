@@ -56,5 +56,6 @@
     "Tooltip_TCA_CleanLens": "Usa una toallita con alcohol o un algodón con alcohol. Una lente sucia muestra manchas que se pueden confundir con células o bacterias.",
     "Tooltip_TCA_NeedGroupKit": "Requiere un kit de tarjetas de grupo sanguíneo.",
     "Tooltip_TCA_BloodGroupKit": "Tarjetas, reactivos y palillos para hallar el grupo sanguíneo de una muestra de sangre.",
-    "Tooltip_TCA_BloodGroupCard": "Tarjeta de grupo sanguíneo seca. Se puede volver a leer en cualquier momento."
+    "Tooltip_TCA_BloodGroupCard": "Tarjeta de grupo sanguíneo seca. Se puede volver a leer en cualquier momento.",
+    "Tooltip_TCA_DrawOwnBlood": "Siéntate antes para reducir el riesgo de mareo. Más de 3 tubos en 24 horas debilitan."
 }

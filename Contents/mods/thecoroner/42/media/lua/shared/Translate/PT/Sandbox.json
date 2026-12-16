@@ -45,5 +45,9 @@
     "Sandbox_TheCoroner_BetaBlockerDuration": "Ansiolíticos: duração (horas de jogo)",
     "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Durante quanto tempo uma dose de ansiolíticos firma as mãos. Uma nova dose reinicia o tempo.",
     "Sandbox_TheCoroner_LivingBloodTest": "Amostras de sangue de jogadores vivos",
-    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite aos jogadores procurar a infeção zombie no seu sangue ou no de um jogador que aceite. Uma infeção muito recente pode passar despercebida."
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite aos jogadores procurar a infeção zombie no seu sangue ou no de um jogador que aceite. Uma infeção muito recente pode passar despercebida.",
+    "Sandbox_TheCoroner_BloodXpMultiplier": "Multiplicador de XP das análises de sangue",
+    "Sandbox_TheCoroner_BloodXpMultiplier_tooltip": "XP dos esfregaços, das conclusões ao microscópio e dos cartões de grupo sanguíneo. Cada tipo de teste dá XP uma vez por cadáver e uma vez por pessoa viva para cada jogador; fazer melhor no mesmo sujeito dá a diferença.<br>Multiplicado pelo multiplicador global. 1 = padrão, 0 = nenhuma XP.",
+    "Sandbox_TheCoroner_BloodDrawEffects": "Efeitos secundários das colheitas de sangue",
+    "Sandbox_TheCoroner_BloodDrawEffects_tooltip": "Uma pessoa viva pode sentir-se mal depois de uma colheita de sangue: visão turva, náusea ligeira e menos resistência durante alguns minutos. Mais provável com medo de sangue, fome, sede, cansaço ou um coletor inexperiente; menos provável se estiver sentada. De pé e com medo de sangue, pode desmaiar alguns segundos. Mais de 3 tubos em 24 horas enfraquecem sempre."
 }

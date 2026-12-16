@@ -45,5 +45,9 @@
     "Sandbox_TheCoroner_BetaBlockerDuration": "Tranquilizantes: duración (horas de juego)",
     "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Cuánto tiempo estabiliza las manos una dosis de tranquilizantes. Una nueva dosis reinicia el tiempo.",
     "Sandbox_TheCoroner_LivingBloodTest": "Muestras de sangre de jugadores vivos",
-    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite a los jugadores buscar la infección zombi en su sangre o en la de un jugador que acepte. Una infección muy reciente puede pasar desapercibida."
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite a los jugadores buscar la infección zombi en su sangre o en la de un jugador que acepte. Una infección muy reciente puede pasar desapercibida.",
+    "Sandbox_TheCoroner_BloodXpMultiplier": "Multiplicador de XP de los análisis de sangre",
+    "Sandbox_TheCoroner_BloodXpMultiplier_tooltip": "XP de los frotis, las conclusiones al microscopio y las tarjetas de grupo sanguíneo. Cada tipo de prueba da XP una vez por cadáver y una vez por persona viva para cada jugador; hacerlo mejor con el mismo sujeto da la diferencia.<br>Se multiplica por el multiplicador global. 1 = por defecto, 0 = sin XP.",
+    "Sandbox_TheCoroner_BloodDrawEffects": "Efectos adversos de las extracciones de sangre",
+    "Sandbox_TheCoroner_BloodDrawEffects_tooltip": "Una persona viva puede marearse tras una extracción de sangre: visión borrosa, ligeras náuseas y menos resistencia durante unos minutos. Más probable con miedo a la sangre, hambre, sed, cansancio o un extractor inexperto; menos probable si está sentada. De pie y con miedo a la sangre, puede desmayarse unos segundos. Más de 3 tubos en 24 horas siempre debilitan."
 }

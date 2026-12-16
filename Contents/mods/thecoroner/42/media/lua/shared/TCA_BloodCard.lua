@@ -39,7 +39,7 @@ K.CLEAR = 0.45;
 K.FAINT = 0.12;
 
 K.FAULTS = { "s", "S", "w", "x", "k", "n" };
-K.XP = 5;
+K.XP = 15;
 
 K.STAGES = { blood = true, reagent = true, mix = true, read = true };
 K.ABO = { A = true, B = true, AB = true, O = true };
@@ -278,10 +278,9 @@ function K.start(character, sampleId)
     md["TCA_B_origin"] = from["TCA_B_origin"];
     md["TCA_B_group"] = K.getSampleGroup(sample);
     md["TCA_B_lysis"] = BL.getSampleLysis(sample);
-    md["TCA_B_xp"] = from["TCA_B_xpGroup"] == true;
+    md["TCA_B_subject"] = BL.getSubject(from);
     md["TCA_B_seed"] = 1 + ZombRand(1000000);
     md[K.KEY_STATE] = K.cleanState({});
-    from["TCA_B_xpGroup"] = false;
     BL.useDose(character, sample);
     BL.addItem(character, item);
     return item;
@@ -382,10 +381,8 @@ function K.conclude(character, args)
         return nil;
     end
     local md = card:getModData();
-    local reward = md["TCA_B_xp"] == true;
     md[K.KEY_STATE] = nil;
     md["TCA_B_group"] = nil;
-    md["TCA_B_xp"] = false;
     md["TCA_B_reading"] = args.reading;
     md["TCA_B_faults"] = args.faults;
     md["TCA_B_clumps"] = K.encodeClumps(K.decodeClumps(args.clumps));
@@ -394,9 +391,7 @@ function K.conclude(character, args)
     if isServer() then
         syncItemModData(character, card);
     end
-    if reward then
-        BL.rewardXp(character, K.XP * K.getCare(args.faults, args.early == true));
-    end
+    BL.reward(character, BL.getSubject(md), "card", K.XP, K.getCare(args.faults, args.early == true));
     return card;
 end
 

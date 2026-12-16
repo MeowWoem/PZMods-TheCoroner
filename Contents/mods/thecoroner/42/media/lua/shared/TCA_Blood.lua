@@ -8,6 +8,8 @@ require "TCA_Autopsy";
 require "TCA_Wounds";
 require "TCA_Knowledge";
 require "TCA_BloodType";
+require "TCA_Exam";
+require "TCA_Malaise";
 
 TCA = TCA or {};
 TCA.Blood = TCA.Blood or {};
@@ -104,8 +106,11 @@ BL.STAIN_VISIBLE_EXP = 1.5;
 BL.STAIN_MS = 4500;
 
 BL.VERDICTS = { "positive", "bacterial", "both", "negative", "inconclusive" };
-BL.XP_SMEAR = 3;
-BL.XP_VERDICT = 5;
+BL.XP_SMEAR = 8;
+BL.XP_VERDICT = 15;
+BL.XP_STEP = 0.01;
+BL.KEY_SUBJECT = "TCA_BloodSubject";
+BL.REWARDS = "TCA_BloodRewards";
 
 BL.pending = BL.pending or {};
 
@@ -376,8 +381,7 @@ function BL.createSample(character, data)
     md["TCA_B_bacteria"] = data.bacteria;
     md["TCA_B_cold"] = data.cold;
     md["TCA_B_lysis"] = data.lysis;
-    md["TCA_B_xp"] = data.xp == true;
-    md["TCA_B_xpGroup"] = data.xp == true;
+    md["TCA_B_subject"] = data.subject;
     md["TCA_B_group"] = data.group;
     md["TCA_B_time"] = BL.now();
     md["TCA_B_doses"] = BL.DOSES;
@@ -396,14 +400,14 @@ function BL.drawFromBody(character, body)
     data.bacteria = BL.getBodyBacteria(body);
     data.cold = tonumber(body:getModData()[BL.KEY_COLD]) or 0;
     data.lysis = clamp(BL.getBodyBloodHours(body) / BL.BODY_MAX_HOURS, 0, 1);
-    data.xp = count == 0;
+    data.subject = BL.getBodySubject(body);
     data.group = TCA.BloodType.ensureTrue(body);
     body:getModData()[BL.KEY_DRAWN] = count + 1;
     body:transmitModData();
     return BL.createSample(character, data);
 end
 
-function BL.drawFromLiving(character, target)
+function BL.drawFromLiving(character, target, seated)
     local kit = BL.findConsumable(character, BL.KIT_ITEM);
     if not kit or not TCA.Sandbox.isLivingBloodTestAllowed() then
         return nil;
@@ -415,9 +419,11 @@ function BL.drawFromLiving(character, target)
     data.bacteria = BL.getBacteriaLevel(target);
     data.cold = BL.getColdLevel(target);
     data.lysis = 0;
-    data.xp = false;
+    data.subject = BL.getLivingSubject(target);
     data.group = TCA.BloodType.getPlayerGroup(target);
-    return BL.createSample(character, data);
+    local sample = BL.createSample(character, data);
+    TCA.Malaise.afterDraw(character, target, seated == true);
+    return sample;
 end
 
 function BL.getSampleLysis(item)
@@ -490,9 +496,8 @@ function BL.startSmear(character, sampleId)
     pending.cold = tonumber(md["TCA_B_cold"]) or 0;
     pending.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
     pending.lysis = BL.getSampleLysis(sample);
-    pending.xp = md["TCA_B_xp"] == true;
+    pending.subject = BL.getSubject(md);
     BL.pending[BL.getOwnerKey(character)] = pending;
-    md["TCA_B_xp"] = false;
     BL.useDose(character, sample);
     return true;
 end
@@ -521,11 +526,60 @@ function BL.getStainQuality(stain)
     return 1;
 end
 
-function BL.rewardXp(character, base)
-    local gained = TCA.Autopsy.giveXp(character, TCA.Sandbox.applyXp(base, "blood"));
-    if gained > 0 then
-        TCA.Autopsy.notifyXp(character, gained);
+function BL.getBodySubject(body)
+    local md = body:getModData();
+    if type(md[BL.KEY_SUBJECT]) ~= "string" then
+        md[BL.KEY_SUBJECT] = string.format("c:%d-%06d", math.floor(BL.now()), ZombRand(1000000));
     end
+    return md[BL.KEY_SUBJECT];
+end
+
+function BL.getLivingSubject(target)
+    return "p:" .. TCA.Exam.getObserverKey(target);
+end
+
+function BL.getSubject(md)
+    if type(md["TCA_B_subject"]) == "string" then
+        return md["TCA_B_subject"];
+    end
+    return "t:" .. tostring(md["TCA_B_code"]);
+end
+
+function BL.getRewardKey(character, subject, kind)
+    local key = subject .. "/" .. kind;
+    if string.sub(subject, 1, 2) == "p:" then
+        key = key .. "/" .. TCA.Exam.getObserverKey(character);
+    end
+    return key;
+end
+
+function BL.reward(character, subject, kind, base, care)
+    local out = {};
+    out.kind = kind;
+    out.xp = 0;
+    care = clamp(care, 0, 1);
+    local rewards = ModData.getOrCreate(BL.REWARDS);
+    local key = BL.getRewardKey(character, subject, kind);
+    local best = tonumber(rewards[key]) or 0;
+    if care < BL.XP_STEP then
+        out.reason = "Care";
+    elseif care < best + BL.XP_STEP then
+        out.reason = "Known";
+    else
+        out.xp = TCA.Autopsy.giveXp(character, TCA.Sandbox.applyXp(base * (care - best), "blood"));
+        if out.xp > 0 then
+            rewards[key] = care;
+            TCA.Autopsy.notifyXp(character, out.xp);
+        elseif character:getPerkLevel(Perks.Doctor) >= 10 then
+            out.reason = "Max";
+        end
+    end
+    if isServer() then
+        sendServerCommand(character, "TCA", "bloodXp", out);
+    elseif TCA_BloodClient then
+        TCA_BloodClient.receiveXp(out);
+    end
+    return out.xp;
 end
 
 function BL.finishSmear(character, cols, stain)
@@ -553,11 +607,9 @@ function BL.finishSmear(character, cols, stain)
     md["TCA_B_cold"] = pending.cold;
     md["TCA_B_healthyLeft"] = pending.healthyLeft;
     md["TCA_B_count"] = BL.rollAbnormal(pending.level, pending.lysis);
-    md["TCA_B_xp"] = pending.xp;
+    md["TCA_B_subject"] = pending.subject;
     BL.addItem(character, item);
-    if pending.xp then
-        BL.rewardXp(character, BL.XP_SMEAR * BL.getSmearQuality(cols) * BL.getStainQuality(stain));
-    end
+    BL.reward(character, pending.subject, "smear", BL.XP_SMEAR, BL.getSmearQuality(cols) * BL.getStainQuality(stain));
     return item;
 end
 
@@ -582,10 +634,7 @@ function BL.conclude(character, smearId, verdict, coverage, marks, healthy, stag
     md["TCA_B_healthy"] = clamp(math.floor(tonumber(healthy) or 0), 0, 999);
     md["TCA_B_stage"] = clamp(math.floor(tonumber(stage) or 0), 0, 3);
     md["TCA_B_by"] = TCA.Thermometer.getName(character);
-    if md["TCA_B_xp"] == true then
-        md["TCA_B_xp"] = false;
-        BL.rewardXp(character, BL.XP_VERDICT * md["TCA_B_coverage"] / 100);
-    end
+    BL.reward(character, BL.getSubject(md), "scope", BL.XP_VERDICT, md["TCA_B_coverage"] / 100);
     if isServer() then
         syncItemModData(character, smear);
     end

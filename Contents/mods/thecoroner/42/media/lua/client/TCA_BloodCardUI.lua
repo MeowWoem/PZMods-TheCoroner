@@ -1097,6 +1097,9 @@ function TCA_BloodCardUI:getReportLines()
     if clean then
         table.insert(lines, getText("IGUI_TCA_CardNoFault"));
     end
+    if self.xpText then
+        table.insert(lines, self.xpText);
+    end
     return lines;
 end
 
