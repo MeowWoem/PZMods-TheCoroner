@@ -423,9 +423,13 @@ function TCA_BloodUI:screenToWorld(x, y)
     return self.camX + (x - self.viewX - self.viewS / 2) / s, self.camY + (y - self.viewY - self.viewS / 2) / s;
 end
 
-function TCA_BloodUI:getBlur()
-    local delta = math.abs(self.focus - BL.getFocusAt(self.data, self.camX, self.camY));
+function TCA_BloodUI:getBlurAt(x, y)
+    local delta = math.abs(self.focus - BL.getFocusAt(self.data, x, y));
     return clamp((delta - TCA_BloodUI.FOCUS_DEPTH) / TCA_BloodUI.FOCUS_RANGE, 0, 1);
+end
+
+function TCA_BloodUI:getBlur()
+    return self:getBlurAt(self.camX, self.camY);
 end
 
 function TCA_BloodUI:updateScope()
@@ -485,10 +489,13 @@ function TCA_BloodUI:isInField(x, y)
 end
 
 function TCA_BloodUI:findCellAt(x, y)
-    if self.visibility < TCA_BloodUI.CLICK_VISIBILITY or self.blur > TCA_BloodUI.BLUR_READABLE or not self:isInField(x, y) then
+    if self.visibility < TCA_BloodUI.CLICK_VISIBILITY or not self:isInField(x, y) then
         return nil;
     end
     local wx, wy = self:screenToWorld(x, y);
+    if self:getBlurAt(wx, wy) > TCA_BloodUI.BLUR_READABLE then
+        return nil;
+    end
     local best = nil;
     local bestDist = 1;
     local tx = math.floor(wx / BL.TILE);
@@ -631,14 +638,12 @@ function TCA_BloodUI:drawFocusBar()
     local x, y, w, h = self:getFocusBarRect();
     self:drawRect(x, y, w, h, 1, 0.05, 0.05, 0.06);
     self:drawRectBorder(x, y, w, h, 1, 0.35, 0.35, 0.38);
-    local shift = self.focus * h / 100 * 2;
-    local gap = 9 * k;
-    local count = math.floor(h / gap);
-    for i = 0, count do
-        local ty = (i * gap - shift) % h;
-        local edge = math.abs(ty / h - 0.5) * 2;
-        local light = 0.5 * (1 - edge * edge) + 0.08;
-        self:drawRect(x + 1, y + ty, w - 2, math.max(1, k), 1, light, light, light);
+    local thick = math.max(1, math.floor(k));
+    for i = 1, 19 do
+        local major = i % 5 == 0;
+        local tw = major and w - 2 or (w - 2) * 0.5;
+        local light = major and 0.55 or 0.3;
+        self:drawRect(x + 1, math.floor(y + h * i / 20 - thick / 2), tw, thick, 1, light, light, light);
     end
     local py = y + h * (1 - self.focus / 100);
     self:drawRect(x - 2 * k, py - 2 * k, w + 4 * k, 4 * k, 1, 0.95, 0.8, 0.35);
@@ -781,7 +786,10 @@ function TCA_BloodUI:drawSlide()
 end
 
 function TCA_BloodUI:drawCell(cell, size, alpha)
-    local delta = math.abs(self.focusDelta + cell.depth) - TCA_BloodUI.FOCUS_DEPTH;
+    if not cell.sharpAt then
+        cell.sharpAt = BL.getFocusAt(self.data, cell.x, cell.y) - cell.depth;
+    end
+    local delta = math.abs(self.focus - cell.sharpAt) - TCA_BloodUI.FOCUS_DEPTH;
     local blur = clamp(delta / TCA_BloodUI.FOCUS_RANGE, 0, 1);
     local far = clamp((delta - TCA_BloodUI.FOCUS_RANGE) / TCA_BloodUI.FOCUS_FADE, 0, 1);
     alpha = alpha * (1 - TCA_BloodUI.FOCUS_FADE_MAX * far);
@@ -846,7 +854,6 @@ function TCA_BloodUI:drawField()
     self.absX = self:getAbsoluteX();
     self.absY = self:getAbsoluteY();
     local x, y, s = self.viewX, self.viewY, self.viewS;
-    self.focusDelta = self.focus - BL.getFocusAt(self.data, self.camX, self.camY);
     self:drawRect(x, y, s, s, 1, 0.93, 0.89, 0.85);
     self:drawHaze();
     local reach = TCA_BloodUI.FIELD * 0.46 + TCA_BloodUI.CELL_MAX * 0.8;
