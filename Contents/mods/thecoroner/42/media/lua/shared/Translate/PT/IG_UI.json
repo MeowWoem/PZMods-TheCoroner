@@ -528,5 +528,6 @@
     "IGUI_TCA_BloodWarnDirt": "Há manchas que não se movem com a lâmina: a lente está suja.",
     "IGUI_TCA_BloodWarnBoth": "A ferida junta glóbulos brancos saudáveis: fase talvez subestimada.",
     "IGUI_TCA_BloodCell_atypical": "Linfócito reativo (saudável)",
-    "IGUI_TCA_BloodUnknownCell": "Não sabes como é. Lê «%1» ou chega ao nível %2 de Primeiros Socorros."
+    "IGUI_TCA_BloodUnknownCell": "Não sabes como é. Lê «%1» ou chega ao nível %2 de Primeiros Socorros.",
+    "IGUI_TCA_BloodHintCorpse": "Cadáver: a infeção continua a avançar depois da morte."
 }

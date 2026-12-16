@@ -528,5 +528,6 @@
     "IGUI_TCA_BloodWarnDirt": "Hay manchas que no se mueven con el cristal: la lente está sucia.",
     "IGUI_TCA_BloodWarnBoth": "La herida añade glóbulos blancos sanos: fase quizá subestimada.",
     "IGUI_TCA_BloodCell_atypical": "Linfocito reactivo (sano)",
-    "IGUI_TCA_BloodUnknownCell": "No sabes qué aspecto tiene. Lee «%1» o alcanza el nivel %2 de Primeros auxilios."
+    "IGUI_TCA_BloodUnknownCell": "No sabes qué aspecto tiene. Lee «%1» o alcanza el nivel %2 de Primeros auxilios.",
+    "IGUI_TCA_BloodHintCorpse": "Cadáver: la infección sigue avanzando tras la muerte."
 }

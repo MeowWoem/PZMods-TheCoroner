@@ -528,5 +528,6 @@
     "IGUI_TCA_BloodWarnDirt": "Des taches ne bougent pas avec la lame : l'objectif est sale.",
     "IGUI_TCA_BloodWarnBoth": "La plaie ajoute des globules blancs sains : stade peut-être sous-estimé.",
     "IGUI_TCA_BloodCell_atypical": "Lymphocyte réactionnel (sain)",
-    "IGUI_TCA_BloodUnknownCell": "Tu ne sais pas à quoi elle ressemble. Lis « %1 » ou atteins Premiers secours niveau %2."
+    "IGUI_TCA_BloodUnknownCell": "Tu ne sais pas à quoi elle ressemble. Lis « %1 » ou atteins Premiers secours niveau %2.",
+    "IGUI_TCA_BloodHintCorpse": "Cadavre : l'infection continue de progresser après la mort."
 }

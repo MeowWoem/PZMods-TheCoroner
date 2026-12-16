@@ -29,6 +29,12 @@ BL.STAGE_LIMITS = { 0.2, 0.5 };
 BL.ATYPICAL = 0.1;
 BL.ATYPICAL_COLD = 0.35;
 BL.KEY_LEVEL = "TCA_BloodLevel";
+BL.KEY_DURATION = "TCA_BloodDuration";
+BL.POSTMORTEM_SPEED = 2;
+BL.DEFAULT_DURATION = 60;
+BL.HEALTHY_DECAY_HOURS = 19;
+BL.HEALTHY_MIN = 0.08;
+BL.HEALTHY_KEPT = 3;
 BL.KEY_BACTERIA = "TCA_BloodBacteria";
 BL.KEY_DRAWN = "TCA_BloodDrawn";
 
@@ -269,6 +275,7 @@ function BL.onCharacterDeath(character)
         return;
     end
     character:getModData()[BL.KEY_LEVEL] = BL.getInfectionLevel(character);
+    character:getModData()[BL.KEY_DURATION] = character:getBodyDamage():getInfectionMortalityDuration();
     character:getModData()[BL.KEY_COLD] = BL.getColdLevel(character);
     character:getModData()[BL.KEY_BACTERIA] = BL.getBacteriaLevel(character);
 end
@@ -277,7 +284,40 @@ function BL.getBodyLevel(body)
     if not TCA.isInfected(body) then
         return 0;
     end
-    return clamp(tonumber(body:getModData()[BL.KEY_LEVEL]) or 1, 0, 1);
+    if body:isZombie() then
+        return 1;
+    end
+    local md = body:getModData();
+    local stored = tonumber(md[BL.KEY_LEVEL]);
+    if not stored then
+        stored = 1;
+        local cause = TCA.Wounds.getTrueCause(body);
+        if cause and cause ~= "infection" then
+            stored = ZombRandFloat(0.1, 0.8);
+        end
+        md[BL.KEY_LEVEL] = stored;
+    end
+    return clamp(stored, 0, 1);
+end
+
+function BL.progressAfterDeath(level, hours, duration)
+    if level <= 0 then
+        return 0, 1;
+    end
+    local speed = BL.POSTMORTEM_SPEED / math.max(1, duration);
+    local growing = math.min(hours, (1 - level) / speed);
+    local final = math.min(1, level + growing * speed);
+    local attack = (level + final) / 2 * growing + (hours - growing);
+    return final, math.max(BL.HEALTHY_MIN, math.exp(-attack / BL.HEALTHY_DECAY_HOURS));
+end
+
+function BL.getBodyInfection(body)
+    local duration = tonumber(body:getModData()[BL.KEY_DURATION]) or 0;
+    if duration <= 0 then
+        duration = BL.DEFAULT_DURATION;
+    end
+    local hours = TCA.Cold.getEffectiveHours(body, TCA.Cold.DECAY_FACTOR);
+    return BL.progressAfterDeath(BL.getBodyLevel(body), hours, duration);
 end
 
 function BL.getBodyBloodHours(body)
@@ -330,6 +370,7 @@ function BL.createSample(character, data)
     md["TCA_B_code"] = string.format("%s-%04d", string.char(65 + ZombRand(26)), ZombRand(10000));
     md["TCA_B_origin"] = data.origin;
     md["TCA_B_level"] = data.level;
+    md["TCA_B_healthyLeft"] = data.healthyLeft;
     md["TCA_B_bacteria"] = data.bacteria;
     md["TCA_B_cold"] = data.cold;
     md["TCA_B_lysis"] = data.lysis;
@@ -347,7 +388,7 @@ function BL.drawFromBody(character, body)
     kit:UseAndSync();
     local count = BL.getDrawnCount(body);
     local data = {};
-    data.level = BL.getBodyLevel(body);
+    data.level, data.healthyLeft = BL.getBodyInfection(body);
     data.bacteria = BL.getBodyBacteria(body);
     data.cold = tonumber(body:getModData()[BL.KEY_COLD]) or 0;
     data.lysis = clamp(BL.getBodyBloodHours(body) / BL.BODY_MAX_HOURS, 0, 1);
@@ -428,6 +469,7 @@ function BL.startSmear(character, sampleId)
     pending.code = md["TCA_B_code"];
     pending.origin = md["TCA_B_origin"];
     pending.level = tonumber(md["TCA_B_level"]) or 0;
+    pending.healthyLeft = tonumber(md["TCA_B_healthyLeft"]) or 1;
     pending.cold = tonumber(md["TCA_B_cold"]) or 0;
     pending.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
     pending.lysis = BL.getSampleLysis(sample);
@@ -497,6 +539,7 @@ function BL.finishSmear(character, cols, stain)
     md["TCA_B_bactCount"] = BL.rollBacteria(pending.bacteria);
     md["TCA_B_bacteria"] = pending.bacteria;
     md["TCA_B_cold"] = pending.cold;
+    md["TCA_B_healthyLeft"] = pending.healthyLeft;
     md["TCA_B_count"] = BL.rollAbnormal(pending.level, pending.lysis);
     md["TCA_B_xp"] = pending.xp;
     BL.addItem(character, item);
@@ -557,6 +600,8 @@ function BL.readSmear(item)
     data.stain = tonumber(md["TCA_B_stain"]) or 1;
     data.lysis = tonumber(md["TCA_B_lysis"]) or 0;
     data.count = tonumber(md["TCA_B_count"]) or 0;
+    data.corpse = md["TCA_B_origin"] == nil;
+    data.healthyLeft = tonumber(md["TCA_B_healthyLeft"]) or 1;
     data.cold = tonumber(md["TCA_B_cold"]) or 0;
     data.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
     data.bactCount = tonumber(md["TCA_B_bactCount"]) or 0;
@@ -568,11 +613,37 @@ function BL.readSmear(item)
     data.placed = {};
     BL.placeCells(data, "abnormal", data.count, data.seed * 7 + 5);
     BL.placeCells(data, "bacteria", data.bactCount, data.seed * 11 + 8);
+    if data.healthyLeft < 1 then
+        BL.placeSurvivors(data);
+    end
     return data;
 end
 
 function BL.getColumn(data, tx)
     return tonumber(string.sub(data.cols, tx + 1, tx + 1)) or BL.COL_THIN;
+end
+
+function BL.placeSurvivors(data)
+    local columns = {};
+    for tx = 0, BL.COLS - 1 do
+        if BL.getColumn(data, tx) == BL.COL_GOOD then
+            table.insert(columns, tx);
+        end
+    end
+    if #columns == 0 then
+        return;
+    end
+    local random = BL.newRandom(data.seed * 19 + 4);
+    for i = 1, BL.HEALTHY_KEPT do
+        local cell = {};
+        cell.kind = BL.pickWhite(data, random);
+        local tx = columns[1 + math.floor(random() * #columns)];
+        cell.x = (tx + 0.1 + 0.8 * random()) * BL.TILE;
+        cell.y = 8 + random() * (BL.WORLD_H - 16);
+        local key = tx .. "," .. math.floor(cell.y / BL.TILE);
+        data.placed[key] = data.placed[key] or {};
+        table.insert(data.placed[key], cell);
+    end
 end
 
 function BL.placeCells(data, kind, count, seed)
@@ -725,11 +796,12 @@ end
 
 function BL.addSpecials(data, tile, random, key, originX, originY)
     local whole = 1 - 0.5 * data.lysis;
-    local whites = BL.roundRandom(random, 0.7 * (1 + BL.BACTERIA_WHITE * data.bacteria) * whole);
+    local healthy = whole * (data.healthyLeft or 1);
+    local whites = BL.roundRandom(random, 0.7 * (1 + BL.BACTERIA_WHITE * data.bacteria) * healthy);
     for i = 1, whites do
         BL.addCells(tile.special, random, BL.pickWhite(data, random), 1, originX, originY);
     end
-    BL.addCells(tile.special, random, "atypical", BL.roundRandom(random, (BL.ATYPICAL + BL.ATYPICAL_COLD * (data.cold or 0)) * whole), originX, originY);
+    BL.addCells(tile.special, random, "atypical", BL.roundRandom(random, (BL.ATYPICAL + BL.ATYPICAL_COLD * (data.cold or 0)) * healthy), originX, originY);
     local over = math.max(0, data.stain - BL.STAIN_MAX);
     BL.addCells(tile.special, random, "platelet", BL.roundRandom(random, 4.5 * whole), originX, originY);
     BL.addCells(tile.special, random, "inclusion", BL.roundRandom(random, 0.5), originX, originY);

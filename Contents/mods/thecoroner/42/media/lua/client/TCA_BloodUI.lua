@@ -1094,7 +1094,7 @@ function TCA_BloodUI:drawScopePanel()
         y = self:drawPanelText(getText("IGUI_TCA_BloodReadable", math.floor(self.readable * 100 / (BL.COLS * BL.ROWS)) .. " %"), y, 0.7);
     end
     if TCA_Client.isDebug() then
-        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)), self.viewY + self.viewS + 6 * k, 0.6);
+        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)) .. " healthy=" .. tostring(math.floor(self.data.healthyLeft * 100)), self.viewY + self.viewS + 6 * k, 0.6);
     end
 end
 
@@ -1183,6 +1183,8 @@ function TCA_BloodUI:drawWarnings()
     local key = self:getWarningKey();
     if key then
         self:drawTextCentre(getText(key), x, y, LIGHT_RED.r, LIGHT_RED.g, LIGHT_RED.b, 1, self.fontSmall);
+    elseif self.data.corpse then
+        self:drawTextCentre(getText("IGUI_TCA_BloodHintCorpse"), x, y, 0.85, 0.75, 0.5, 1, self.fontSmall);
     end
     local low = math.floor(BL.STAGE_LIMITS[1] * 100) .. " %";
     local high = math.floor(BL.STAGE_LIMITS[2] * 100) .. " %";

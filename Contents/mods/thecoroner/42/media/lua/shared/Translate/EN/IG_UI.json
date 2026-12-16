@@ -528,5 +528,6 @@
     "IGUI_TCA_BloodWarnDirt": "Spots that do not move with the slide: the lens is dirty.",
     "IGUI_TCA_BloodWarnBoth": "The wound adds healthy white cells: stage may be underestimated.",
     "IGUI_TCA_BloodCell_atypical": "Reactive lymphocyte (healthy)",
-    "IGUI_TCA_BloodUnknownCell": "You do not know what it looks like. Read “%1” or reach First Aid level %2."
+    "IGUI_TCA_BloodUnknownCell": "You do not know what it looks like. Read “%1” or reach First Aid level %2.",
+    "IGUI_TCA_BloodHintCorpse": "Corpse: the infection keeps spreading after death."
 }
