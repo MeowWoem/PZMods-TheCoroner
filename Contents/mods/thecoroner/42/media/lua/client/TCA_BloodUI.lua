@@ -117,6 +117,7 @@ function TCA_BloodUI:initialise()
     self.level = self.character:getPerkLevel(Perks.Doctor);
     self.finished = false;
     self.lastTime = getTimestampMs();
+    self.openTime = self.lastTime;
     self.dt = 0;
     self.focus = BL.readFocus(self.square);
     self.focusTarget = self.focus;
@@ -1143,7 +1144,7 @@ function TCA_BloodUI:drawPipette()
     if self.staining then
         local size = TCA_BloodUI.DROP_SIZE * k;
         for i = 0, 1 do
-            local t = (getTimestampMs() / TCA_BloodUI.DROP_MS + i * 0.5) % 1;
+            local t = ((getTimestampMs() - self.openTime) / TCA_BloodUI.DROP_MS + i * 0.5) % 1;
             local y = tipY + (my - tipY) * t * t;
             self:drawTextureScaled(self.tex.dyeDrop, mx - size / 2, y - size / 2, size, size, 1, 1, 1, 1);
         end

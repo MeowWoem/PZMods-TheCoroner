@@ -170,6 +170,20 @@ function X.snapshot(player, list)
     TCA.BloodType.setTrue(player, root.bloodType);
 end
 
+function X.getBloodGroup(character)
+    local root = X.getRoot(character);
+    return root and root.bloodType or nil;
+end
+
+function X.shareBloodGroup(player, group)
+    local root = X.getRoot(player);
+    if not root or root.bloodType or type(Wounds.keep) ~= "function" or type(Wounds.transmit) ~= "function" then
+        return;
+    end
+    Wounds.keep(player, root, "bloodType", group);
+    Wounds.transmit(player, "blood group shared by The Coroner");
+end
+
 function X.deathCause(character)
     local root = X.getRoot(character);
     if not root then
@@ -323,6 +337,8 @@ TCA.BloodType.registerKit({
     id = X.MOD_ID,
     isActive = X.isActive,
     fullType = X.TYPING_KIT,
+    getGroup = X.getBloodGroup,
+    shareGroup = X.shareBloodGroup,
 });
 
 if not X.commandRegistered then

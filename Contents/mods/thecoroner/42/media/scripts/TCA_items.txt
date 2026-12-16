@@ -93,6 +93,30 @@ module TCA
         WorldStaticModel = TCA.SlideSmear,
     }
 
+    item BloodGroupKit
+    {
+        DisplayName = Blood Grouping Kit,
+        DisplayCategory = FirstAid,
+        ItemType = base:drainable,
+        Weight = 0.3,
+        Icon = TCA_BloodGroupKit,
+        Tooltip = Tooltip_TCA_BloodGroupKit,
+        WorldStaticModel = TCA.SlideBox,
+        UseDelta = 0.1,
+        UseWhileEquipped = false,
+    }
+
+    item BloodGroupCard
+    {
+        DisplayName = Blood Group Card,
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.01,
+        Icon = TCA_BloodGroupCard,
+        Tooltip = Tooltip_TCA_BloodGroupCard,
+        WorldStaticModel = TCA.SlideSmear,
+    }
+
     item HiddenMeat
     {
         DisplayName = Ground Beef,

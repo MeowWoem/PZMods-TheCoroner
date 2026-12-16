@@ -39,5 +39,7 @@
     "TCA.SlideBox": "Caja de portaobjetos",
     "TCA.BloodStain": "Colorante para sangre",
     "TCA.BloodSample": "Muestra de sangre",
-    "TCA.BloodSmear": "Frotis de sangre"
+    "TCA.BloodSmear": "Frotis de sangre",
+    "TCA.BloodGroupKit": "Kit de tarjetas de grupo sanguíneo",
+    "TCA.BloodGroupCard": "Tarjeta de grupo sanguíneo"
 }

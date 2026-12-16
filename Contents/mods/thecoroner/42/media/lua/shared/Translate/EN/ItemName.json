@@ -39,5 +39,7 @@
     "TCA.SlideBox": "Box of Microscope Slides",
     "TCA.BloodStain": "Blood Stain",
     "TCA.BloodSample": "Blood Sample",
-    "TCA.BloodSmear": "Blood Smear Slide"
+    "TCA.BloodSmear": "Blood Smear Slide",
+    "TCA.BloodGroupKit": "Blood Grouping Kit",
+    "TCA.BloodGroupCard": "Blood Group Card"
 }

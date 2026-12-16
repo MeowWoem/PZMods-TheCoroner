@@ -2,6 +2,7 @@ require "ISUI/ISToolTipInv";
 require "TCA_BetaBlocker";
 require "TCA_Cranial";
 require "TCA_Blood";
+require "TCA_BloodCard";
 
 TCA = TCA or {};
 TCA.ItemTooltip = TCA.ItemTooltip or {};
@@ -166,7 +167,7 @@ end
 
 function T.isBloodItem(item)
     local fullType = item:getFullType();
-    return fullType == TCA.Blood.SAMPLE_ITEM or fullType == TCA.Blood.SMEAR_ITEM;
+    return fullType == TCA.Blood.SAMPLE_ITEM or fullType == TCA.Blood.SMEAR_ITEM or fullType == TCA.BloodCard.CARD_ITEM;
 end
 
 function T.getBloodLines(item)
@@ -182,6 +183,8 @@ function T.getBloodLines(item)
         if TCA.Blood.getSampleLysis(item) >= 0.6 then
             table.insert(lines, { text = getText("IGUI_TCA_BloodDegraded"), color = T.BAD });
         end
+    elseif md["TCA_B_reading"] then
+        table.insert(lines, { text = getText("IGUI_TCA_CardReading", TCA_BloodCardUI.getReadingText(md["TCA_B_reading"]), md["TCA_B_by"] or "?"), color = T.GOOD });
     elseif md["TCA_B_verdict"] then
         table.insert(lines, { text = getText("IGUI_TCA_BloodVerdict", TCA_BloodUI.getVerdictText(md["TCA_B_verdict"], tonumber(md["TCA_B_stage"])), md["TCA_B_by"] or "?"), color = T.GOOD });
         table.insert(lines, { text = getText("IGUI_TCA_BloodCoverage", math.floor(tonumber(md["TCA_B_coverage"]) or 0) .. " %"), color = T.TEXT });

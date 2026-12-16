@@ -104,6 +104,63 @@ function B.ensureTrue(body)
     return md[B.KEY_TRUE];
 end
 
+function B.hashGroup(text)
+    local total = 0;
+    for i = 1, #B.GROUPS do
+        total = total + B.GROUPS[i].weight;
+    end
+    local hash = 7;
+    for i = 1, #text do
+        hash = (hash * 31 + string.byte(text, i)) % 1000003;
+    end
+    for i = 1, 3 do
+        hash = ((hash + 1) * 48271) % 2147483647;
+    end
+    local pick = hash % total;
+    for i = 1, #B.GROUPS do
+        if pick < B.GROUPS[i].weight then
+            return B.GROUPS[i].group;
+        end
+        pick = pick - B.GROUPS[i].weight;
+    end
+    return "O+";
+end
+
+function B.getPlayerGroup(character)
+    for i = 1, #B.KITS do
+        local def = B.KITS[i];
+        if type(def.getGroup) == "function" and B.isKitActive(def) then
+            local group = def.getGroup(character);
+            if B.isGroup(group) then
+                return group;
+            end
+        end
+    end
+    local descriptor = character:getDescriptor();
+    local name = tostring(descriptor:getForename()) .. "|" .. tostring(descriptor:getSurname());
+    if isClient() or isServer() then
+        name = name .. "|" .. tostring(character:getUsername());
+    end
+    return B.hashGroup(name);
+end
+
+function B.shareGroups()
+    if isServer() then
+        return;
+    end
+    for i = 1, #B.KITS do
+        local def = B.KITS[i];
+        if type(def.shareGroup) == "function" and B.isKitActive(def) then
+            for n = 0, getNumActivePlayers() - 1 do
+                local player = getSpecificPlayer(n);
+                if player and not player:isDead() then
+                    def.shareGroup(player, B.getPlayerGroup(player));
+                end
+            end
+        end
+    end
+end
+
 function B.setTrue(character, group)
     if B.isGroup(group) then
         character:getModData()[B.KEY_TRUE] = group;
@@ -153,3 +210,5 @@ function B.notify(character, group)
         B.showResult(character, group);
     end
 end
+
+Events.EveryOneMinute.Add(B.shareGroups);

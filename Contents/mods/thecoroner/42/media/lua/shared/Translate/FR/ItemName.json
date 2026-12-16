@@ -39,5 +39,7 @@
     "TCA.SlideBox": "Boîte de lames de microscope",
     "TCA.BloodStain": "Colorant sanguin",
     "TCA.BloodSample": "Échantillon de sang",
-    "TCA.BloodSmear": "Lame de frottis sanguin"
+    "TCA.BloodSmear": "Lame de frottis sanguin",
+    "TCA.BloodGroupKit": "Kit de groupage sanguin",
+    "TCA.BloodGroupCard": "Carte de groupe sanguin"
 }

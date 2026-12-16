@@ -1,9 +1,12 @@
 require "TCA_Blood";
 require "TCA_BloodUI";
+require "TCA_BloodCard";
+require "TCA_BloodCardUI";
 require "TCA_ThermometerClient";
 require "TimedActions/TCA_DrawBloodAction";
 require "TimedActions/TCA_BloodAnalysisAction";
 require "TimedActions/TCA_CleanMicroscopeAction";
+require "TimedActions/TCA_BloodCardAction";
 require "ISUI/ISModalDialog";
 
 TCA_BloodClient = TCA_BloodClient or {};
@@ -153,13 +156,40 @@ function C.onFillWorldObjectContextMenu(player, context, worldobjects, test)
     end
 end
 
+function C.onGroupCard(playerObj, item)
+    ISInventoryPaneContextMenu.transferIfNeeded(playerObj, item);
+    if item:getFullType() == BL.SAMPLE_ITEM then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, BL.findConsumable(playerObj, TCA.BloodCard.KIT_ITEM));
+    end
+    ISTimedActionQueue.add(TCA_BloodCardAction:new(playerObj, item));
+end
+
+function C.addGroupOption(context, playerObj, item)
+    local isCard = item:getFullType() == TCA.BloodCard.CARD_ITEM;
+    if not isCard and not TCA.BloodCard.getSampleGroup(item) then
+        return;
+    end
+    local key = isCard and "ContextMenu_TCA_ViewCard" or "ContextMenu_TCA_BloodType";
+    local option = context:addOption(getText(key), playerObj, C.onGroupCard, item);
+    if TCA.isTooDark(playerObj) then
+        C.setTooltip(option, "Tooltip_TCA_TooDark", true);
+    elseif not isCard and not TCA.BloodCard.canStart(playerObj, item) then
+        C.setTooltip(option, "Tooltip_TCA_NeedGroupKit", true);
+    end
+end
+
 function C.onFillInventoryMenu(player, context, items)
     local playerObj = getSpecificPlayer(player);
     local actual = ISInventoryPane.getActualItems(items);
-    if not playerObj or #actual ~= 1 or actual[1]:getFullType() ~= BL.KIT_ITEM or not TCA.Sandbox.isLivingBloodTestAllowed() then
+    if not playerObj or #actual ~= 1 or not playerObj:getInventory():containsRecursive(actual[1]) then
         return;
     end
-    if not playerObj:getInventory():containsRecursive(actual[1]) then
+    local fullType = actual[1]:getFullType();
+    if fullType == BL.SAMPLE_ITEM or fullType == TCA.BloodCard.CARD_ITEM then
+        C.addGroupOption(context, playerObj, actual[1]);
+        return;
+    end
+    if fullType ~= BL.KIT_ITEM or not TCA.Sandbox.isLivingBloodTestAllowed() then
         return;
     end
     local option = context:addOption(getText("ContextMenu_TCA_DrawOwnBlood"), playerObj, C.startLiving, playerObj);
@@ -249,6 +279,27 @@ function C.requestConclude(playerObj, smearId, verdict, coverage, marks, healthy
     args.healthy = healthy;
     args.stage = stage;
     sendClientCommand(playerObj, "TCA", "bloodConclude", args);
+end
+
+function C.requestCardStart(playerObj, sampleId)
+    if not isClient() then
+        return TCA.BloodCard.start(playerObj, sampleId);
+    end
+    if not TCA.BloodCard.canStart(playerObj, playerObj:getInventory():getItemWithID(sampleId)) then
+        return false;
+    end
+    local args = {};
+    args.id = sampleId;
+    sendClientCommand(playerObj, "TCA", "cardStart", args);
+    return true;
+end
+
+function C.requestCardConclude(playerObj, args)
+    if not isClient() then
+        TCA.BloodCard.conclude(playerObj, args);
+        return;
+    end
+    sendClientCommand(playerObj, "TCA", "cardConclude", args);
 end
 
 Events.OnFillWorldObjectContextMenu.Add(C.onFillWorldObjectContextMenu);

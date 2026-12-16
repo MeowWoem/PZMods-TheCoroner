@@ -39,5 +39,7 @@
     "TCA.SlideBox": "현미경 슬라이드 상자",
     "TCA.BloodStain": "혈액 염색약",
     "TCA.BloodSample": "혈액 표본",
-    "TCA.BloodSmear": "혈액 도말 슬라이드"
+    "TCA.BloodSmear": "혈액 도말 슬라이드",
+    "TCA.BloodGroupKit": "혈액형 판정 카드 키트",
+    "TCA.BloodGroupCard": "혈액형 카드"
 }

@@ -42,5 +42,6 @@
     "ContextMenu_TCA_PrepareSmear": "슬라이드 준비하기: %1",
     "ContextMenu_TCA_ExamineSmear": "슬라이드 검사하기: %1",
     "ContextMenu_TCA_CleanLens": "렌즈 닦기 (오염: %1)",
-    "ContextMenu_TCA_NoSample": "혈액 표본 없음"
+    "ContextMenu_TCA_NoSample": "혈액 표본 없음",
+    "ContextMenu_TCA_ViewCard": "카드 보기"
 }

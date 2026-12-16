@@ -39,5 +39,7 @@
     "TCA.SlideBox": "Caixa de Lâminas de Microscópio",
     "TCA.BloodStain": "Corante para Sangue",
     "TCA.BloodSample": "Amostra de Sangue",
-    "TCA.BloodSmear": "Esfregaço de Sangue"
+    "TCA.BloodSmear": "Esfregaço de Sangue",
+    "TCA.BloodGroupKit": "Kit de Cartões de Grupo Sanguíneo",
+    "TCA.BloodGroupCard": "Cartão de Grupo Sanguíneo"
 }

@@ -42,5 +42,6 @@
     "ContextMenu_TCA_PrepareSmear": "Préparer une lame : %1",
     "ContextMenu_TCA_ExamineSmear": "Examiner la lame : %1",
     "ContextMenu_TCA_CleanLens": "Nettoyer l'objectif (saleté : %1)",
-    "ContextMenu_TCA_NoSample": "Aucun échantillon de sang"
+    "ContextMenu_TCA_NoSample": "Aucun échantillon de sang",
+    "ContextMenu_TCA_ViewCard": "Regarder la carte"
 }

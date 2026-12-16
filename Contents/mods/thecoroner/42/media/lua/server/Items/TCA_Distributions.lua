@@ -65,6 +65,15 @@ D.ENTRIES = {
     { list = "ArmyStorageMedical", item = "TCA.BloodDrawKit", weight = 4 },
     { list = "ArmyStorageMedical", item = "TCA.SlideBox", weight = 2 },
     { list = "ArmyStorageMedical", item = "TCA.BloodStain", weight = 2 },
+    { list = "MedicalStorageTools", item = "TCA.BloodGroupKit", weight = 3 },
+    { list = "MedicalClinicTools", item = "TCA.BloodGroupKit", weight = 2 },
+    { list = "DoctorTools", item = "TCA.BloodGroupKit", weight = 1 },
+    { list = "NurseTools", item = "TCA.BloodGroupKit", weight = 2 },
+    { list = "TestingLab", item = "TCA.BloodGroupKit", weight = 8 },
+    { list = "UniversityStorageScience", item = "TCA.BloodGroupKit", weight = 2 },
+    { list = "SchoolLab", item = "TCA.BloodGroupKit", weight = 1 },
+    { list = "MorgueTools", item = "TCA.BloodGroupKit", weight = 4 },
+    { list = "ArmyStorageMedical", item = "TCA.BloodGroupKit", weight = 4 },
 };
 
 D.ROOM_ENTRIES = {

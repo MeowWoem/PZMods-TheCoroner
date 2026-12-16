@@ -42,5 +42,6 @@
     "ContextMenu_TCA_PrepareSmear": "Подготовить стекло: %1",
     "ContextMenu_TCA_ExamineSmear": "Изучить стекло: %1",
     "ContextMenu_TCA_CleanLens": "Протереть объектив (грязь: %1)",
-    "ContextMenu_TCA_NoSample": "Нет пробы крови"
+    "ContextMenu_TCA_NoSample": "Нет пробы крови",
+    "ContextMenu_TCA_ViewCard": "Посмотреть карту"
 }

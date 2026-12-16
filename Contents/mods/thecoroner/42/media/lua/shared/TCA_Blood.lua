@@ -7,6 +7,7 @@ require "TCA_Thermometer";
 require "TCA_Autopsy";
 require "TCA_Wounds";
 require "TCA_Knowledge";
+require "TCA_BloodType";
 
 TCA = TCA or {};
 TCA.Blood = TCA.Blood or {};
@@ -278,6 +279,7 @@ function BL.onCharacterDeath(character)
     character:getModData()[BL.KEY_DURATION] = character:getBodyDamage():getInfectionMortalityDuration();
     character:getModData()[BL.KEY_COLD] = BL.getColdLevel(character);
     character:getModData()[BL.KEY_BACTERIA] = BL.getBacteriaLevel(character);
+    TCA.BloodType.setTrue(character, TCA.BloodType.getPlayerGroup(character));
 end
 
 function BL.getBodyLevel(body)
@@ -375,6 +377,8 @@ function BL.createSample(character, data)
     md["TCA_B_cold"] = data.cold;
     md["TCA_B_lysis"] = data.lysis;
     md["TCA_B_xp"] = data.xp == true;
+    md["TCA_B_xpGroup"] = data.xp == true;
+    md["TCA_B_group"] = data.group;
     md["TCA_B_time"] = BL.now();
     md["TCA_B_doses"] = BL.DOSES;
     return BL.addItem(character, item);
@@ -393,6 +397,7 @@ function BL.drawFromBody(character, body)
     data.cold = tonumber(body:getModData()[BL.KEY_COLD]) or 0;
     data.lysis = clamp(BL.getBodyBloodHours(body) / BL.BODY_MAX_HOURS, 0, 1);
     data.xp = count == 0;
+    data.group = TCA.BloodType.ensureTrue(body);
     body:getModData()[BL.KEY_DRAWN] = count + 1;
     body:transmitModData();
     return BL.createSample(character, data);
@@ -411,6 +416,7 @@ function BL.drawFromLiving(character, target)
     data.cold = BL.getColdLevel(target);
     data.lysis = 0;
     data.xp = false;
+    data.group = TCA.BloodType.getPlayerGroup(target);
     return BL.createSample(character, data);
 end
 
@@ -453,6 +459,17 @@ function BL.canPrepare(character)
     return BL.findConsumable(character, BL.SLIDES_ITEM) ~= nil and BL.findConsumable(character, BL.STAIN_ITEM) ~= nil;
 end
 
+function BL.useDose(character, sample)
+    local md = sample:getModData();
+    local doses = math.floor(tonumber(md["TCA_B_doses"]) or 0);
+    md["TCA_B_doses"] = doses - 1;
+    if doses <= 1 then
+        BL.removeItem(sample);
+    elseif isServer() then
+        syncItemModData(character, sample);
+    end
+end
+
 function BL.startSmear(character, sampleId)
     local sample = character:getInventory():getItemWithID(sampleId);
     if not sample or sample:getFullType() ~= BL.SAMPLE_ITEM or not BL.canPrepare(character) then
@@ -476,12 +493,7 @@ function BL.startSmear(character, sampleId)
     pending.xp = md["TCA_B_xp"] == true;
     BL.pending[BL.getOwnerKey(character)] = pending;
     md["TCA_B_xp"] = false;
-    md["TCA_B_doses"] = doses - 1;
-    if doses <= 1 then
-        BL.removeItem(sample);
-    elseif isServer() then
-        syncItemModData(character, sample);
-    end
+    BL.useDose(character, sample);
     return true;
 end
 
