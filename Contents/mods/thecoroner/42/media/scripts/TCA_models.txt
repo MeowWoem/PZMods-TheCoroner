@@ -101,7 +101,7 @@ module TCA {
     model ThermometerDigital
     {
         mesh = WorldItems/TCA_Thermometer,
-        texture = WorldItems/TCA_ThermometerDigital,
+        texture = WorldItems/TCA_DigitalThermometer,
         scale = 0.4,
     }
 
