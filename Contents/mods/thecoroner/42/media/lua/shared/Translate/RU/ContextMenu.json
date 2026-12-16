@@ -40,5 +40,7 @@
     "ContextMenu_TCA_DrawOwnBlood": "Взять кровь у себя",
     "ContextMenu_TCA_BloodAnalysis": "Анализ крови",
     "ContextMenu_TCA_PrepareSmear": "Подготовить стекло: %1",
-    "ContextMenu_TCA_ExamineSmear": "Изучить стекло: %1"
+    "ContextMenu_TCA_ExamineSmear": "Изучить стекло: %1",
+    "ContextMenu_TCA_CleanLens": "Протереть объектив (грязь: %1)",
+    "ContextMenu_TCA_NoSample": "Нет пробы крови"
 }

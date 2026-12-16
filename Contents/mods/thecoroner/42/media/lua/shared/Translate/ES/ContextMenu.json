@@ -40,5 +40,7 @@
     "ContextMenu_TCA_DrawOwnBlood": "Extraerse sangre",
     "ContextMenu_TCA_BloodAnalysis": "Análisis de sangre",
     "ContextMenu_TCA_PrepareSmear": "Preparar un portaobjetos: %1",
-    "ContextMenu_TCA_ExamineSmear": "Examinar el portaobjetos: %1"
+    "ContextMenu_TCA_ExamineSmear": "Examinar el portaobjetos: %1",
+    "ContextMenu_TCA_CleanLens": "Limpiar la lente (suciedad: %1)",
+    "ContextMenu_TCA_NoSample": "Ninguna muestra de sangre"
 }

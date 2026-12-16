@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Blood analysis",
     "IGUI_TCA_BloodDoSmear": "Hold the green frame and slide it to the right, steadily, in one go.",
     "IGUI_TCA_BloodDoStain": "Hold the click on the slide to add dye. Release when the cursor is in the green frame.",
-    "IGUI_TCA_BloodDoScope": "Wheel or side bar: focus. Drag: move the slide. Click: mark a suspicious cell.",
+    "IGUI_TCA_BloodDoScope": "Wheel or side bar: focus. Left click: infected cell. Right click: healthy white blood cell.",
     "IGUI_TCA_BloodHintFast": "Too fast: smear too thin.",
     "IGUI_TCA_BloodHintSlow": "Too slow: smear too thick.",
     "IGUI_TCA_BloodHintOnce": "Releasing ends the smear.",
@@ -485,7 +485,6 @@
     "IGUI_TCA_BloodCell_white": "White blood cell",
     "IGUI_TCA_BloodCell_abnormal": "Infected cell",
     "IGUI_TCA_BloodCell_deposit": "Stain deposit",
-    "IGUI_TCA_BloodMarks": "Marked cells: %1",
     "IGUI_TCA_BloodCoverage": "Slide examined: %1",
     "IGUI_TCA_BloodReadable": "Readable area: %1",
     "IGUI_TCA_BloodStainQuality": "Staining quality: %1",
@@ -520,5 +519,14 @@
     "IGUI_TCA_BloodCell_inclusion": "Red blood cell with inclusions",
     "IGUI_TCA_BloodCell_smudge": "Crushed cell",
     "IGUI_TCA_BloodCell_debris": "Dirt on the slide",
-    "IGUI_TCA_BloodDoStainBlind": "Hold the click on the slide to add dye. Release when the color is right."
+    "IGUI_TCA_BloodDoStainBlind": "Hold the click on the slide to add dye. Release when the color is right.",
+    "IGUI_TCA_BloodRatio": "Infected white cells: %1",
+    "IGUI_TCA_BloodStage1": "recent",
+    "IGUI_TCA_BloodStage2": "advanced",
+    "IGUI_TCA_BloodStage3": "terminal",
+    "IGUI_TCA_BloodStageGuide": "Recent: under %1. Advanced: %1 to %2. Terminal: over %2.",
+    "IGUI_TCA_BloodWarnDirt": "Spots that do not move with the slide: the lens is dirty.",
+    "IGUI_TCA_BloodWarnBoth": "The wound adds healthy white cells: stage may be underestimated.",
+    "IGUI_TCA_BloodCell_atypical": "Reactive lymphocyte (healthy)",
+    "IGUI_TCA_BloodUnknownCell": "You do not know what it looks like. Read “%1” or reach First Aid level %2."
 }

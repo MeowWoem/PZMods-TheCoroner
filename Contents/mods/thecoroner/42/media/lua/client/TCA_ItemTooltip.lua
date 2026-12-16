@@ -183,7 +183,7 @@ function T.getBloodLines(item)
             table.insert(lines, { text = getText("IGUI_TCA_BloodDegraded"), color = T.BAD });
         end
     elseif md["TCA_B_verdict"] then
-        table.insert(lines, { text = getText("IGUI_TCA_BloodVerdict", TCA_BloodUI.getVerdictText(md["TCA_B_verdict"]), md["TCA_B_by"] or "?"), color = T.GOOD });
+        table.insert(lines, { text = getText("IGUI_TCA_BloodVerdict", TCA_BloodUI.getVerdictText(md["TCA_B_verdict"], tonumber(md["TCA_B_stage"])), md["TCA_B_by"] or "?"), color = T.GOOD });
         table.insert(lines, { text = getText("IGUI_TCA_BloodCoverage", math.floor(tonumber(md["TCA_B_coverage"]) or 0) .. " %"), color = T.TEXT });
     end
     return lines;

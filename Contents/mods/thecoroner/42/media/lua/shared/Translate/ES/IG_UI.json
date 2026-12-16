@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "Análisis de sangre",
     "IGUI_TCA_BloodDoSmear": "Mantén pulsado el marco verde y deslízalo a la derecha, de forma constante y sin parar.",
     "IGUI_TCA_BloodDoStain": "Mantén el clic sobre el cristal para teñirlo. Suelta con el cursor en el marco verde.",
-    "IGUI_TCA_BloodDoScope": "Rueda o barra lateral: enfocar. Arrastrar: mover. Clic: marcar una célula sospechosa.",
+    "IGUI_TCA_BloodDoScope": "Rueda o barra: enfocar. Clic izquierdo: célula infectada. Clic derecho: glóbulo blanco sano.",
     "IGUI_TCA_BloodHintFast": "Muy rápido: frotis muy fino.",
     "IGUI_TCA_BloodHintSlow": "Muy lento: muy grueso.",
     "IGUI_TCA_BloodHintOnce": "Soltar termina el frotis.",
@@ -485,7 +485,6 @@
     "IGUI_TCA_BloodCell_white": "Glóbulo blanco",
     "IGUI_TCA_BloodCell_abnormal": "Célula infectada",
     "IGUI_TCA_BloodCell_deposit": "Resto de colorante",
-    "IGUI_TCA_BloodMarks": "Células marcadas: %1",
     "IGUI_TCA_BloodCoverage": "Cristal examinado: %1",
     "IGUI_TCA_BloodReadable": "Zona legible: %1",
     "IGUI_TCA_BloodStainQuality": "Calidad de la tinción: %1",
@@ -520,5 +519,14 @@
     "IGUI_TCA_BloodCell_inclusion": "Glóbulo rojo con inclusiones",
     "IGUI_TCA_BloodCell_smudge": "Célula aplastada",
     "IGUI_TCA_BloodCell_debris": "Suciedad en el cristal",
-    "IGUI_TCA_BloodDoStainBlind": "Mantén el clic sobre el cristal para teñirlo. Suelta cuando el color sea correcto."
+    "IGUI_TCA_BloodDoStainBlind": "Mantén el clic sobre el cristal para teñirlo. Suelta cuando el color sea correcto.",
+    "IGUI_TCA_BloodRatio": "Blancos infectados: %1",
+    "IGUI_TCA_BloodStage1": "reciente",
+    "IGUI_TCA_BloodStage2": "avanzada",
+    "IGUI_TCA_BloodStage3": "terminal",
+    "IGUI_TCA_BloodStageGuide": "Reciente: menos del %1. Avanzada: %1 a %2. Terminal: más del %2.",
+    "IGUI_TCA_BloodWarnDirt": "Hay manchas que no se mueven con el cristal: la lente está sucia.",
+    "IGUI_TCA_BloodWarnBoth": "La herida añade glóbulos blancos sanos: fase quizá subestimada.",
+    "IGUI_TCA_BloodCell_atypical": "Linfocito reactivo (sano)",
+    "IGUI_TCA_BloodUnknownCell": "No sabes qué aspecto tiene. Lee «%1» o alcanza el nivel %2 de Primeros auxilios."
 }

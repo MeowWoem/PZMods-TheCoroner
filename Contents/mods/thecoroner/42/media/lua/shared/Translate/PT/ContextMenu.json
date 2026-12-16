@@ -40,5 +40,7 @@
     "ContextMenu_TCA_DrawOwnBlood": "Colher o próprio sangue",
     "ContextMenu_TCA_BloodAnalysis": "Análise de sangue",
     "ContextMenu_TCA_PrepareSmear": "Preparar uma lâmina: %1",
-    "ContextMenu_TCA_ExamineSmear": "Examinar a lâmina: %1"
+    "ContextMenu_TCA_ExamineSmear": "Examinar a lâmina: %1",
+    "ContextMenu_TCA_CleanLens": "Limpar a lente (sujidade: %1)",
+    "ContextMenu_TCA_NoSample": "Nenhuma amostra de sangue"
 }

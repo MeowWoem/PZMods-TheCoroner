@@ -40,5 +40,7 @@
     "ContextMenu_TCA_DrawOwnBlood": "Se faire une prise de sang",
     "ContextMenu_TCA_BloodAnalysis": "Analyse sanguine",
     "ContextMenu_TCA_PrepareSmear": "Préparer une lame : %1",
-    "ContextMenu_TCA_ExamineSmear": "Examiner la lame : %1"
+    "ContextMenu_TCA_ExamineSmear": "Examiner la lame : %1",
+    "ContextMenu_TCA_CleanLens": "Nettoyer l'objectif (saleté : %1)",
+    "ContextMenu_TCA_NoSample": "Aucun échantillon de sang"
 }

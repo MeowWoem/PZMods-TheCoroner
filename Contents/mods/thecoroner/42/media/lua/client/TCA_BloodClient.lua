@@ -3,6 +3,7 @@ require "TCA_BloodUI";
 require "TCA_ThermometerClient";
 require "TimedActions/TCA_DrawBloodAction";
 require "TimedActions/TCA_BloodAnalysisAction";
+require "TimedActions/TCA_CleanMicroscopeAction";
 require "ISUI/ISModalDialog";
 
 TCA_BloodClient = TCA_BloodClient or {};
@@ -92,18 +93,35 @@ function C.addItemOptions(menu, playerObj, square, fullType, key, dark)
     end
 end
 
-function C.addAnalysisMenu(context, playerObj, square)
-    local option = context:addOption(getText("ContextMenu_TCA_BloodAnalysis"));
-    local inv = playerObj:getInventory();
-    if inv:getAllTypeRecurse(BL.SAMPLE_ITEM):size() + inv:getAllTypeRecurse(BL.SMEAR_ITEM):size() == 0 then
-        C.setTooltip(option, "Tooltip_TCA_NeedBloodSample");
+function C.onCleanMicroscope(playerObj, square)
+    local cleaner = BL.findCleaner(playerObj);
+    if cleaner and luautils.walkAdj(playerObj, square, false) then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, cleaner);
+        ISTimedActionQueue.add(TCA_CleanMicroscopeAction:new(playerObj, square:getX(), square:getY(), square:getZ()));
+    end
+end
+
+function C.addCleanOption(menu, playerObj, square)
+    local dirt = BL.readDirt(square);
+    if dirt <= 0 then
         return;
     end
+    local option = menu:addOption(getText("ContextMenu_TCA_CleanLens", math.floor(dirt * 100) .. " %"), playerObj, C.onCleanMicroscope, square);
+    C.setTooltip(option, "Tooltip_TCA_CleanLens", false, BL.findCleaner(playerObj) ~= nil);
+end
+
+function C.addAnalysisMenu(context, playerObj, square)
+    local option = context:addOption(getText("ContextMenu_TCA_BloodAnalysis"));
     local menu = ISContextMenu:getNew(context);
     context:addSubMenu(option, menu);
+    local inv = playerObj:getInventory();
+    if inv:getAllTypeRecurse(BL.SAMPLE_ITEM):size() + inv:getAllTypeRecurse(BL.SMEAR_ITEM):size() == 0 then
+        C.setTooltip(menu:addOption(getText("ContextMenu_TCA_NoSample")), "Tooltip_TCA_NeedBloodSample");
+    end
     local dark = TCA.isTooDark(playerObj);
     C.addItemOptions(menu, playerObj, square, BL.SAMPLE_ITEM, "ContextMenu_TCA_PrepareSmear", dark);
     C.addItemOptions(menu, playerObj, square, BL.SMEAR_ITEM, "ContextMenu_TCA_ExamineSmear", dark);
+    C.addCleanOption(menu, playerObj, square);
 end
 
 function C.findMicroscopeSquare(worldobjects)
@@ -218,9 +236,9 @@ function C.requestFinish(playerObj, cols, stain)
     return nil;
 end
 
-function C.requestConclude(playerObj, smearId, verdict, coverage, marks)
+function C.requestConclude(playerObj, smearId, verdict, coverage, marks, healthy, stage)
     if not isClient() then
-        BL.conclude(playerObj, smearId, verdict, coverage, marks);
+        BL.conclude(playerObj, smearId, verdict, coverage, marks, healthy, stage);
         return;
     end
     local args = {};
@@ -228,6 +246,8 @@ function C.requestConclude(playerObj, smearId, verdict, coverage, marks)
     args.verdict = verdict;
     args.coverage = coverage;
     args.marks = marks;
+    args.healthy = healthy;
+    args.stage = stage;
     sendClientCommand(playerObj, "TCA", "bloodConclude", args);
 end
 

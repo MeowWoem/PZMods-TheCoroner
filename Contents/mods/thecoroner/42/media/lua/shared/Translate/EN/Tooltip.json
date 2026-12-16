@@ -52,5 +52,6 @@
     "Tooltip_TCA_SlideBox": "Used to prepare blood smears at a microscope.",
     "Tooltip_TCA_BloodStain": "Colors blood cells so they can be told apart under a microscope.",
     "Tooltip_TCA_BloodSample": "Can be analyzed at a microscope. Degrades over time. The zombie infection can be seen in it, and so can a bacterial infection from a wound.",
-    "Tooltip_TCA_BloodSmear": "Can be examined at a microscope as many times as needed."
+    "Tooltip_TCA_BloodSmear": "Can be examined at a microscope as many times as needed.",
+    "Tooltip_TCA_CleanLens": "Uses an alcohol wipe or a cotton ball with alcohol. A dirty lens shows spots that can be mistaken for cells or bacteria."
 }

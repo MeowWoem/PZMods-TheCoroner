@@ -469,7 +469,7 @@
     "IGUI_TCA_BloodTitle": "혈액 분석",
     "IGUI_TCA_BloodDoSmear": "녹색 테두리를 누른 채 오른쪽으로 일정하게 한 번에 미세요.",
     "IGUI_TCA_BloodDoStain": "슬라이드를 누르고 있으면 염색됩니다. 커서가 녹색 테두리 안에 있을 때 놓으세요.",
-    "IGUI_TCA_BloodDoScope": "휠 또는 옆 막대: 초점. 드래그: 슬라이드 이동. 클릭: 의심스러운 세포 표시.",
+    "IGUI_TCA_BloodDoScope": "휠/막대: 초점. 왼쪽 클릭: 감염된 세포. 오른쪽 클릭: 건강한 백혈구.",
     "IGUI_TCA_BloodHintFast": "너무 빠름: 너무 얇음",
     "IGUI_TCA_BloodHintSlow": "너무 느림: 너무 두꺼움",
     "IGUI_TCA_BloodHintOnce": "놓으면 도말이 끝납니다.",
@@ -485,7 +485,6 @@
     "IGUI_TCA_BloodCell_white": "백혈구",
     "IGUI_TCA_BloodCell_abnormal": "감염된 세포",
     "IGUI_TCA_BloodCell_deposit": "염색약 침전물",
-    "IGUI_TCA_BloodMarks": "표시한 세포: %1",
     "IGUI_TCA_BloodCoverage": "검사한 범위: %1",
     "IGUI_TCA_BloodReadable": "판독 가능 영역: %1",
     "IGUI_TCA_BloodStainQuality": "염색 품질: %1",
@@ -520,5 +519,14 @@
     "IGUI_TCA_BloodCell_inclusion": "봉입체가 있는 적혈구",
     "IGUI_TCA_BloodCell_smudge": "으깨진 세포",
     "IGUI_TCA_BloodCell_debris": "슬라이드의 이물질",
-    "IGUI_TCA_BloodDoStainBlind": "슬라이드를 누르고 있으면 염색됩니다. 색이 적당할 때 놓으세요."
+    "IGUI_TCA_BloodDoStainBlind": "슬라이드를 누르고 있으면 염색됩니다. 색이 적당할 때 놓으세요.",
+    "IGUI_TCA_BloodRatio": "감염 비율: %1",
+    "IGUI_TCA_BloodStage1": "초기",
+    "IGUI_TCA_BloodStage2": "진행",
+    "IGUI_TCA_BloodStage3": "말기",
+    "IGUI_TCA_BloodStageGuide": "초기: %1 미만. 진행: %1~%2. 말기: %2 초과.",
+    "IGUI_TCA_BloodWarnDirt": "슬라이드와 함께 움직이지 않는 얼룩: 렌즈가 더럽습니다.",
+    "IGUI_TCA_BloodWarnBoth": "상처로 건강한 백혈구가 늘어 단계가 낮게 보일 수 있습니다.",
+    "IGUI_TCA_BloodCell_atypical": "반응성 림프구 (건강함)",
+    "IGUI_TCA_BloodUnknownCell": "어떻게 생겼는지 모릅니다. “%1”을(를) 읽거나 의료 레벨 %2에 도달하세요."
 }

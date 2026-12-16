@@ -52,5 +52,6 @@
     "Tooltip_TCA_SlideBox": "Sirve para preparar frotis de sangre en un microscopio.",
     "Tooltip_TCA_BloodStain": "Tiñe las células de la sangre para distinguirlas al microscopio.",
     "Tooltip_TCA_BloodSample": "Se puede analizar en un microscopio. Se degrada con el tiempo. En ella se puede ver la infección zombi y también una infección bacteriana causada por una herida.",
-    "Tooltip_TCA_BloodSmear": "Se puede examinar en un microscopio tantas veces como haga falta."
+    "Tooltip_TCA_BloodSmear": "Se puede examinar en un microscopio tantas veces como haga falta.",
+    "Tooltip_TCA_CleanLens": "Usa una toallita con alcohol o un algodón con alcohol. Una lente sucia muestra manchas que se pueden confundir con células o bacterias."
 }

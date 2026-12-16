@@ -52,5 +52,6 @@
     "Tooltip_TCA_SlideBox": "Serve para preparar esfregaços de sangue no microscópio.",
     "Tooltip_TCA_BloodStain": "Cora as células do sangue para as distinguir ao microscópio.",
     "Tooltip_TCA_BloodSample": "Pode ser analisada num microscópio. Degrada-se com o tempo. Nela pode ver-se a infeção zombie e também uma infeção bacteriana causada por uma ferida.",
-    "Tooltip_TCA_BloodSmear": "Pode ser examinado num microscópio as vezes que forem precisas."
+    "Tooltip_TCA_BloodSmear": "Pode ser examinado num microscópio as vezes que forem precisas.",
+    "Tooltip_TCA_CleanLens": "Usa um toalhete com álcool ou um algodão com álcool. Uma lente suja mostra manchas que se podem confundir com células ou bactérias."
 }

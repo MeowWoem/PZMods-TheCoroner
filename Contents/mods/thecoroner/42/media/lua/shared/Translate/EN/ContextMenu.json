@@ -40,5 +40,7 @@
     "ContextMenu_TCA_DrawOwnBlood": "Draw your own blood",
     "ContextMenu_TCA_BloodAnalysis": "Blood analysis",
     "ContextMenu_TCA_PrepareSmear": "Prepare a slide: %1",
-    "ContextMenu_TCA_ExamineSmear": "Examine slide: %1"
+    "ContextMenu_TCA_ExamineSmear": "Examine slide: %1",
+    "ContextMenu_TCA_CleanLens": "Clean the lens (dirt: %1)",
+    "ContextMenu_TCA_NoSample": "No blood sample"
 }

@@ -17,6 +17,7 @@ TCA_BloodUI.CELL_SIZES = {
     inclusion = 15,
     neutrophil = 24,
     lymphocyte = 18,
+    atypical = 21,
     monocyte = 28,
     eosinophil = 25,
     basophil = 23,
@@ -28,6 +29,8 @@ TCA_BloodUI.CELL_SIZES = {
     debris = 22,
 };
 TCA_BloodUI.CELL_MAX = 30;
+TCA_BloodUI.DIRT_MAX = 24;
+TCA_BloodUI.DIRT_WARN = 0.3;
 TCA_BloodUI.CLICK_MIN = 6;
 TCA_BloodUI.LEGEND = { { "red", "red" }, { "white", "neutrophil" }, { "platelet", "platelet" }, { "abnormal", "abnormal" }, { "bacteria", "bacteria" }, { "deposit", "deposit" } };
 TCA_BloodUI.CLICK_MOVE = 5;
@@ -118,6 +121,8 @@ function TCA_BloodUI:initialise()
     self.focus = BL.readFocus(self.square);
     self.focusTarget = self.focus;
     self.focusStart = self.focus;
+    self.dirt = BL.readDirt(self.square);
+    self.knowsInfected = BL.knowsInfectedCell(self.character);
     self:resetSmear();
     if self.isSmear then
         self:openSmear(self.itemId);
@@ -167,6 +172,7 @@ function TCA_BloodUI:createChildren()
     local w = (self.width - 40 * k - gap * 3) / 4;
     local toggleY = self.viewY + self.viewS - self.buttonH * 2 - 5 * k;
     self.found = { positive = false, bacterial = false };
+    self.infectionStage = 0;
     self.toggles = {};
     for i, kind in ipairs({ "positive", "bacterial" }) do
         local toggle = TCA_UIScale.button(self, self.panelX, toggleY + (i - 1) * (self.buttonH + 5 * k), self.panelW, self.buttonH, "", self, TCA_BloodUI.onToggle);
@@ -207,10 +213,10 @@ function TCA_BloodUI:refreshButtons()
             mark = "[X] ";
             toggle.backgroundColor = { r = 0.1, g = 0.35, b = 0.15, a = 1 };
         end
-        toggle:setTitle(mark .. TCA_BloodUI.getVerdictText(toggle.kind));
+        toggle:setTitle(mark .. TCA_BloodUI.getVerdictText(toggle.kind, self.infectionStage));
         toggle:setVisible(scope);
     end
-    self.concludeButton:setTitle(getText("IGUI_TCA_BloodConclude", TCA_BloodUI.getVerdictText(self:getChosenVerdict())));
+    self.concludeButton:setTitle(getText("IGUI_TCA_BloodConclude", TCA_BloodUI.getVerdictText(self:getChosenVerdict(), self.infectionStage)));
     self.concludeButton:setVisible(scope);
     self.inconclusiveButton:setVisible(scope);
     if self.stage == "done" then
@@ -229,7 +235,12 @@ function TCA_BloodUI:onClose()
 end
 
 function TCA_BloodUI:onToggle(button)
-    self.found[button.kind] = not self.found[button.kind];
+    if button.kind == "positive" then
+        self.infectionStage = (self.infectionStage + 1) % 4;
+        self.found.positive = self.infectionStage > 0;
+    else
+        self.found.bacterial = not self.found.bacterial;
+    end
     self:refreshButtons();
 end
 
@@ -246,7 +257,10 @@ function TCA_BloodUI:conclude(verdict)
         return;
     end
     self.verdict = verdict;
-    TCA_BloodClient.requestConclude(self.character, self.smearId, self.verdict, self:getCoverage(), self:countMarks());
+    if verdict == "inconclusive" then
+        self.infectionStage = 0;
+    end
+    TCA_BloodClient.requestConclude(self.character, self.smearId, self.verdict, self:getCoverage(), self:countMarks("infected"), self:countMarks("healthy"), self.infectionStage);
     self:setStage("done");
 end
 
@@ -284,10 +298,10 @@ function TCA_BloodUI:getCoverage()
     return math.floor(self.exploredCount * 100 / (BL.COLS * BL.ROWS));
 end
 
-function TCA_BloodUI:countMarks()
+function TCA_BloodUI:countMarks(kind)
     local count = 0;
     for cell, marked in pairs(self.marks) do
-        if marked then
+        if marked == kind then
             count = count + 1;
         end
     end
@@ -547,11 +561,50 @@ function TCA_BloodUI:onMouseUp(x, y)
         if not moved and self.stage == "scope" then
             local cell = self:findCellAt(x, y);
             if cell then
-                self.marks[cell] = not self.marks[cell] or nil;
+                self:toggleMark(cell, "infected");
             end
         end
     end
     return true;
+end
+
+function TCA_BloodUI:toggleMark(cell, kind)
+    if self.marks[cell] == kind then
+        self.marks[cell] = nil;
+    else
+        self.marks[cell] = kind;
+    end
+end
+
+function TCA_BloodUI:onRightMouseDown(x, y)
+    return true;
+end
+
+function TCA_BloodUI:onRightMouseUp(x, y)
+    if self.stage == "scope" and self:isInField(x, y) then
+        local cell = self:findCellAt(x, y);
+        if cell then
+            self:toggleMark(cell, "healthy");
+        end
+    end
+    return true;
+end
+
+function TCA_BloodUI:getInfectedRatio()
+    local infected = self:countMarks("infected");
+    local total = infected + self:countMarks("healthy");
+    if total == 0 then
+        return nil, 0;
+    end
+    return infected / total, total;
+end
+
+function TCA_BloodUI:getRatioText()
+    local ratio, total = self:getInfectedRatio();
+    if not ratio then
+        return getText("IGUI_TCA_BloodRatio", "-");
+    end
+    return getText("IGUI_TCA_BloodRatio", math.floor(ratio * 100 + 0.5) .. " %  (" .. self:countMarks("infected") .. "/" .. total .. ")");
 end
 
 function TCA_BloodUI:onMouseUpOutside(x, y)
@@ -659,8 +712,9 @@ function TCA_BloodUI:render()
         self:drawPipette();
     end
     if self.stage == "scope" then
-        self:drawStainWarning();
+        self:drawWarnings();
         self:drawIdentify();
+        self:drawLegendHelp();
     elseif self.stage == "done" then
         self:drawReport();
     end
@@ -737,13 +791,40 @@ function TCA_BloodUI:drawCell(cell, size, alpha)
     if level > 0 then
         d = d * TCA_BloodUI.BLUR_PADDING;
     end
+    self:drawRotated(TCA_BloodUI.cellTex[cell.kind][cell.variant][level], sx, sy, d, cell, cell.light, alpha);
+end
+
+function TCA_BloodUI:drawRotated(tex, sx, sy, d, cell, light, alpha)
     sx = sx + self.absX;
     sy = sy + self.absY;
     local c = cell.cosA * d / 2;
     local s = cell.sinA * d / 2;
-    local tex = TCA_BloodUI.cellTex[cell.kind][cell.variant][level];
-    local light = cell.light;
     self:drawTextureAllPoint(tex, sx - c + s, sy - s - c, sx + c + s, sy + s - c, sx + c - s, sy + s + c, sx - c - s, sy - s + c, light, light, light, alpha);
+end
+
+function TCA_BloodUI:drawLensDirt()
+    local count = math.floor(self.dirt * TCA_BloodUI.DIRT_MAX);
+    local seed = 5;
+    if self.square then
+        seed = self.square:getX() * 7 + self.square:getY() * 13;
+    end
+    local random = BL.newRandom(seed);
+    for i = 1, count do
+        local spot = {};
+        local angle = random() * math.pi * 2;
+        local reach = math.sqrt(random()) * self.viewS * 0.43;
+        BL.setAngle(spot, random);
+        local level = 1 + math.floor(random() * 3);
+        local size = (7 + random() * 15) * self:getScale() * TCA_BloodUI.BLUR_PADDING;
+        local variant = 3;
+        if random() < 0.2 then
+            variant = 1;
+            size = size * 1.8;
+        end
+        local sx = self.viewX + self.viewS / 2 + math.cos(angle) * reach;
+        local sy = self.viewY + self.viewS / 2 + math.sin(angle) * reach;
+        self:drawRotated(TCA_BloodUI.cellTex.debris[variant][level], sx, sy, size, spot, 0.8, 0.55 + 0.35 * random());
+    end
 end
 
 function TCA_BloodUI:drawHaze()
@@ -790,7 +871,7 @@ function TCA_BloodUI:drawField()
     for i = 1, #tiles do
         for j = 1, #tiles[i].special do
             if self.marks[tiles[i].special[j]] then
-                self:drawMark(tiles[i].special[j]);
+                self:drawMark(tiles[i].special[j], self.marks[tiles[i].special[j]]);
             end
         end
     end
@@ -798,6 +879,7 @@ function TCA_BloodUI:drawField()
     if over > 0 then
         self:drawRect(x, y, s, s, over * 0.85, 0.2, 0.08, 0.32);
     end
+    self:drawLensDirt();
     self:drawTextureScaled(self.tex.eyepiece, x, y, s, s, 1, 1, 1, 1);
 end
 
@@ -819,11 +901,15 @@ function TCA_BloodUI:drawLayer(cells, reach)
     end
 end
 
-function TCA_BloodUI:drawMark(cell)
+function TCA_BloodUI:drawMark(cell, kind)
+    local r1, g1, b1 = 0.75, 0.08, 0.08;
+    if kind == "healthy" then
+        r1, g1, b1 = 0.08, 0.3, 0.85;
+    end
     local sx, sy = self:worldToScreen(cell.x, cell.y);
     local r = (TCA_BloodUI.CELL_SIZES[cell.kind] * cell.size / 2 + 2) * self:getScale();
     for i = 0, 1 do
-        self:drawRectBorder(sx - r + i, sy - r + i, (r - i) * 2, (r - i) * 2, 1, 0.05, 0.6, 0.15);
+        self:drawRectBorder(sx - r + i, sy - r + i, (r - i) * 2, (r - i) * 2, 1, r1, g1, b1);
     end
 end
 
@@ -984,18 +1070,24 @@ function TCA_BloodUI:drawScopePanel()
         local label = TCA_BloodUI.LEGEND[i][1];
         local kind = TCA_BloodUI.LEGEND[i][2];
         self:drawRect(self.panelX, y, size, size, 1, 0.93, 0.9, 0.84);
-        self:drawTextureScaled(TCA_BloodUI.cellTex[kind][1][0], self.panelX + 2 * k, y + 2 * k, size - 4 * k, size - 4 * k, 1, 1, 1, 1);
+        if kind == "abnormal" and not self.knowsInfected then
+            self.unknownY = y;
+            self:drawRect(self.panelX, y, size, size, 1, 0.2, 0.2, 0.22);
+            self:drawTextCentre("?", self.panelX + size / 2, y + (size - self.mediumH) / 2, 1, 0.8, 0.35, 1, self.fontMedium);
+        else
+            self:drawTextureScaled(TCA_BloodUI.cellTex[kind][1][0], self.panelX + 2 * k, y + 2 * k, size - 4 * k, size - 4 * k, 1, 1, 1, 1);
+        end
         self:drawText(getText("IGUI_TCA_BloodCell_" .. label), self.panelX + size + 8 * k, y + (size - self.smallH) / 2, 0.85, 0.85, 0.85, 1, self.fontSmall);
         y = y + size + 3 * k;
     end
-    y = self:drawPanelText(getText("IGUI_TCA_BloodMarks", self:countMarks()), y, 1);
+    y = self:drawPanelText(self:getRatioText(), y, 1);
     y = self:drawPanelText(getText("IGUI_TCA_BloodCoverage", self:getCoverage() .. " %"), y, 1);
     y = y + self:drawMap(y) + 6 * k;
     if self.readable < BL.COLS * BL.ROWS then
         y = self:drawPanelText(getText("IGUI_TCA_BloodReadable", math.floor(self.readable * 100 / (BL.COLS * BL.ROWS)) .. " %"), y, 0.7);
     end
     if TCA_Client.isDebug() then
-        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)), y, 0.6);
+        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)), self.viewY + self.viewS + 6 * k, 0.6);
     end
 end
 
@@ -1064,17 +1156,48 @@ end
 Events.OnTick.Add(TCA_BloodUI.onTickHideCursor);
 Events.OnTickEvenPaused.Add(TCA_BloodUI.onTickHideCursor);
 
-function TCA_BloodUI:drawStainWarning()
+function TCA_BloodUI:getWarningKey()
     local stain = self.data.stain;
-    local key = nil;
     if stain < BL.STAIN_MIN then
-        key = "IGUI_TCA_BloodWarnPale";
+        return "IGUI_TCA_BloodWarnPale";
     elseif stain > BL.STAIN_MAX then
-        key = "IGUI_TCA_BloodWarnDark";
+        return "IGUI_TCA_BloodWarnDark";
+    elseif self.dirt >= TCA_BloodUI.DIRT_WARN then
+        return "IGUI_TCA_BloodWarnDirt";
+    elseif self.found.positive and self.found.bacterial then
+        return "IGUI_TCA_BloodWarnBoth";
     end
+    return nil;
+end
+
+function TCA_BloodUI:drawWarnings()
+    local x = self.viewX + self.viewS / 2;
+    local y = self.viewY + self.viewS + 6 * self.k;
+    local key = self:getWarningKey();
     if key then
-        self:drawTextCentre(getText(key), self.viewX + self.viewS / 2, self.viewY + self.viewS + 10 * self.k, LIGHT_RED.r, LIGHT_RED.g, LIGHT_RED.b, 1, self.fontSmall);
+        self:drawTextCentre(getText(key), x, y, LIGHT_RED.r, LIGHT_RED.g, LIGHT_RED.b, 1, self.fontSmall);
     end
+    local low = math.floor(BL.STAGE_LIMITS[1] * 100) .. " %";
+    local high = math.floor(BL.STAGE_LIMITS[2] * 100) .. " %";
+    self:drawTextCentre(getText("IGUI_TCA_BloodStageGuide", low, high), x, y + self.smallH + 2 * self.k, 0.65, 0.65, 0.65, 1, self.fontSmall);
+end
+
+function TCA_BloodUI:drawLegendHelp()
+    if self.knowsInfected or not self.unknownY then
+        return;
+    end
+    local mx = self:getMouseX();
+    local my = self:getMouseY();
+    if mx < self.panelX or mx > self.panelX + self.panelW or my < self.unknownY or my > self.unknownY + 27 * self.k then
+        return;
+    end
+    local book = getItemNameFromFullType(TCA.Knowledge.TIERS[1].book);
+    local text = getText("IGUI_TCA_BloodUnknownCell", book, BL.LEGEND_LEVEL);
+    local w = getTextManager():MeasureStringX(self.fontSmall, text) + 12 * self.k;
+    local x = math.max(4, math.min(mx, self.width - w - 4));
+    local y = my + 16 * self.k;
+    self:drawRect(x, y, w, self.smallH + 6 * self.k, 0.95, 0.05, 0.05, 0.06);
+    self:drawText(text, x + 6 * self.k, y + 3 * self.k, 1, 1, 1, 1, self.fontSmall);
 end
 
 function TCA_BloodUI:drawIdentify()
@@ -1095,10 +1218,13 @@ function TCA_BloodUI:drawIdentify()
     self:drawText(text, x + 6 * self.k, y + 3 * self.k, 1, 1, 1, 1, self.fontSmall);
 end
 
-function TCA_BloodUI.getVerdictText(verdict)
+function TCA_BloodUI.getVerdictText(verdict, stage)
     local key = TCA_BloodUI.VERDICT_KEYS[verdict];
     if not key then
         return "?";
+    end
+    if (verdict == "positive" or verdict == "both") and stage and stage > 0 then
+        return getText(key) .. " (" .. getText("IGUI_TCA_BloodStage" .. tostring(math.floor(stage))) .. ")";
     end
     return getText(key);
 end
@@ -1110,9 +1236,9 @@ function TCA_BloodUI:drawReport()
     local stainText = math.floor(BL.getStainQuality(self.data.stain) * 100) .. " % (" .. getText(BL.getStainKey(self.data.stain)) .. ")";
     table.insert(lines, getText("IGUI_TCA_BloodStainQuality", stainText));
     table.insert(lines, getText("IGUI_TCA_BloodCoverage", self:getCoverage() .. " %"));
-    table.insert(lines, getText("IGUI_TCA_BloodMarks", self:countMarks()));
+    table.insert(lines, self:getRatioText());
     local title = getText("IGUI_TCA_BloodReport", self.data.code);
-    local verdict = TCA_BloodUI.getVerdictText(self.verdict);
+    local verdict = TCA_BloodUI.getVerdictText(self.verdict, self.infectionStage);
     local w = math.max(tm:MeasureStringX(self.fontMedium, title), tm:MeasureStringX(self.fontMedium, verdict));
     for i = 1, #lines do
         w = math.max(w, tm:MeasureStringX(self.fontSmall, lines[i]));
@@ -1134,9 +1260,14 @@ function TCA_BloodUI:drawReport()
 end
 
 function TCA_BloodUI:closeSilently()
-    if self.focusTarget ~= self.focusStart then
-        BL.storeFocus(self.square, self.focusTarget);
+    local dirt = self.dirt;
+    if self.data then
+        dirt = dirt + BL.DIRT_PER_USE;
+    end
+    if self.focusTarget ~= self.focusStart or dirt ~= self.dirt then
+        BL.storeMicroscope(self.square, self.focusTarget, dirt);
         self.focusStart = self.focusTarget;
+        self.dirt = dirt;
     end
     self:setCapture(false);
     self:setVisible(false);

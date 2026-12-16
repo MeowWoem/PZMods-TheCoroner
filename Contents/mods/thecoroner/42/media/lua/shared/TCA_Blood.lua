@@ -6,6 +6,7 @@ require "TCA_Rot";
 require "TCA_Thermometer";
 require "TCA_Autopsy";
 require "TCA_Wounds";
+require "TCA_Knowledge";
 
 TCA = TCA or {};
 TCA.Blood = TCA.Blood or {};
@@ -19,6 +20,14 @@ BL.SAMPLE_ITEM = "TCA.BloodSample";
 BL.SMEAR_ITEM = "TCA.BloodSmear";
 
 BL.KEY_FOCUS = "TCA_Focus";
+BL.KEY_DIRT = "TCA_LensDirt";
+BL.KEY_COLD = "TCA_BloodCold";
+BL.CLEANERS = { "Base.AlcoholWipes", "Base.AlcoholedCottonBalls" };
+BL.DIRT_PER_USE = 0.04;
+BL.LEGEND_LEVEL = 4;
+BL.STAGE_LIMITS = { 0.2, 0.5 };
+BL.ATYPICAL = 0.1;
+BL.ATYPICAL_COLD = 0.35;
 BL.KEY_LEVEL = "TCA_BloodLevel";
 BL.KEY_BACTERIA = "TCA_BloodBacteria";
 BL.KEY_DRAWN = "TCA_BloodDrawn";
@@ -41,6 +50,7 @@ BL.VARIANTS = {
     inclusion = { 1, 1 },
     neutrophil = { 3, 3, 2, 2 },
     lymphocyte = { 1, 1 },
+    atypical = { 1, 1, 1 },
     monocyte = { 1, 1 },
     eosinophil = { 1 },
     basophil = { 1 },
@@ -133,15 +143,74 @@ function BL.readFocus(square)
     return (square:getX() * 37 + square:getY() * 61 + square:getZ() * 17) % 101;
 end
 
-function BL.storeFocus(square, focus)
+function BL.readDirt(square)
+    local microscope = BL.findMicroscope(square);
+    if not microscope then
+        return 0;
+    end
+    local stored = tonumber(microscope:getModData()[BL.KEY_DIRT]);
+    if stored then
+        return clamp(stored, 0, 1);
+    end
+    return 0.35 + ((square:getX() * 53 + square:getY() * 29) % 50) / 100;
+end
+
+function BL.storeMicroscope(square, focus, dirt)
     local microscope = BL.findMicroscope(square);
     if not microscope then
         return;
     end
-    microscope:getModData()[BL.KEY_FOCUS] = math.floor(focus * 10 + 0.5) / 10;
+    local md = microscope:getModData();
+    md[BL.KEY_FOCUS] = math.floor(focus * 10 + 0.5) / 10;
+    md[BL.KEY_DIRT] = math.floor(clamp(dirt, 0, 1) * 100 + 0.5) / 100;
     if isClient() then
         microscope:transmitModData();
     end
+end
+
+function BL.findCleaner(character)
+    for i = 1, #BL.CLEANERS do
+        local item = BL.findConsumable(character, BL.CLEANERS[i]);
+        if item then
+            return item;
+        end
+    end
+    return nil;
+end
+
+function BL.cleanMicroscope(character, square)
+    local microscope = BL.findMicroscope(square);
+    local cleaner = BL.findCleaner(character);
+    if not microscope or not cleaner then
+        return false;
+    end
+    cleaner:UseAndSync();
+    microscope:getModData()[BL.KEY_DIRT] = 0;
+    if isServer() then
+        microscope:transmitModData();
+    end
+    return true;
+end
+
+function BL.knowsInfectedCell(character)
+    return character:getPerkLevel(Perks.Doctor) >= BL.LEGEND_LEVEL or TCA.Knowledge.hasReadTier(character, TCA.Knowledge.TIERS[1]);
+end
+
+function BL.getStage(ratio)
+    if ratio < BL.STAGE_LIMITS[1] then
+        return 1;
+    elseif ratio <= BL.STAGE_LIMITS[2] then
+        return 2;
+    end
+    return 3;
+end
+
+function BL.getColdLevel(character)
+    local bodyDamage = character:getBodyDamage();
+    if not bodyDamage or not bodyDamage:isHasACold() then
+        return 0;
+    end
+    return clamp(bodyDamage:getColdStrength() / 100, 0.3, 1);
 end
 
 function BL.hasUses(item)
@@ -200,6 +269,7 @@ function BL.onCharacterDeath(character)
         return;
     end
     character:getModData()[BL.KEY_LEVEL] = BL.getInfectionLevel(character);
+    character:getModData()[BL.KEY_COLD] = BL.getColdLevel(character);
     character:getModData()[BL.KEY_BACTERIA] = BL.getBacteriaLevel(character);
 end
 
@@ -261,6 +331,7 @@ function BL.createSample(character, data)
     md["TCA_B_origin"] = data.origin;
     md["TCA_B_level"] = data.level;
     md["TCA_B_bacteria"] = data.bacteria;
+    md["TCA_B_cold"] = data.cold;
     md["TCA_B_lysis"] = data.lysis;
     md["TCA_B_xp"] = data.xp == true;
     md["TCA_B_time"] = BL.now();
@@ -278,6 +349,7 @@ function BL.drawFromBody(character, body)
     local data = {};
     data.level = BL.getBodyLevel(body);
     data.bacteria = BL.getBodyBacteria(body);
+    data.cold = tonumber(body:getModData()[BL.KEY_COLD]) or 0;
     data.lysis = clamp(BL.getBodyBloodHours(body) / BL.BODY_MAX_HOURS, 0, 1);
     data.xp = count == 0;
     body:getModData()[BL.KEY_DRAWN] = count + 1;
@@ -295,6 +367,7 @@ function BL.drawFromLiving(character, target)
     data.origin = TCA.Thermometer.getName(target);
     data.level = BL.getInfectionLevel(target);
     data.bacteria = BL.getBacteriaLevel(target);
+    data.cold = BL.getColdLevel(target);
     data.lysis = 0;
     data.xp = false;
     return BL.createSample(character, data);
@@ -355,6 +428,7 @@ function BL.startSmear(character, sampleId)
     pending.code = md["TCA_B_code"];
     pending.origin = md["TCA_B_origin"];
     pending.level = tonumber(md["TCA_B_level"]) or 0;
+    pending.cold = tonumber(md["TCA_B_cold"]) or 0;
     pending.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
     pending.lysis = BL.getSampleLysis(sample);
     pending.xp = md["TCA_B_xp"] == true;
@@ -422,6 +496,7 @@ function BL.finishSmear(character, cols, stain)
     md["TCA_B_seed"] = 1 + ZombRand(1000000);
     md["TCA_B_bactCount"] = BL.rollBacteria(pending.bacteria);
     md["TCA_B_bacteria"] = pending.bacteria;
+    md["TCA_B_cold"] = pending.cold;
     md["TCA_B_count"] = BL.rollAbnormal(pending.level, pending.lysis);
     md["TCA_B_xp"] = pending.xp;
     BL.addItem(character, item);
@@ -440,7 +515,7 @@ function BL.isVerdict(verdict)
     return false;
 end
 
-function BL.conclude(character, smearId, verdict, coverage, marks)
+function BL.conclude(character, smearId, verdict, coverage, marks, healthy, stage)
     local smear = character:getInventory():getItemWithID(smearId);
     if not smear or smear:getFullType() ~= BL.SMEAR_ITEM or not BL.isVerdict(verdict) then
         return false;
@@ -449,6 +524,8 @@ function BL.conclude(character, smearId, verdict, coverage, marks)
     md["TCA_B_verdict"] = verdict;
     md["TCA_B_coverage"] = clamp(math.floor(tonumber(coverage) or 0), 0, 100);
     md["TCA_B_marks"] = clamp(math.floor(tonumber(marks) or 0), 0, 999);
+    md["TCA_B_healthy"] = clamp(math.floor(tonumber(healthy) or 0), 0, 999);
+    md["TCA_B_stage"] = clamp(math.floor(tonumber(stage) or 0), 0, 3);
     md["TCA_B_by"] = TCA.Thermometer.getName(character);
     if md["TCA_B_xp"] == true then
         md["TCA_B_xp"] = false;
@@ -480,6 +557,7 @@ function BL.readSmear(item)
     data.stain = tonumber(md["TCA_B_stain"]) or 1;
     data.lysis = tonumber(md["TCA_B_lysis"]) or 0;
     data.count = tonumber(md["TCA_B_count"]) or 0;
+    data.cold = tonumber(md["TCA_B_cold"]) or 0;
     data.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
     data.bactCount = tonumber(md["TCA_B_bactCount"]) or 0;
     data.cols = md["TCA_B_cols"];
@@ -651,6 +729,7 @@ function BL.addSpecials(data, tile, random, key, originX, originY)
     for i = 1, whites do
         BL.addCells(tile.special, random, BL.pickWhite(data, random), 1, originX, originY);
     end
+    BL.addCells(tile.special, random, "atypical", BL.roundRandom(random, (BL.ATYPICAL + BL.ATYPICAL_COLD * (data.cold or 0)) * whole), originX, originY);
     local over = math.max(0, data.stain - BL.STAIN_MAX);
     BL.addCells(tile.special, random, "platelet", BL.roundRandom(random, 4.5 * whole), originX, originY);
     BL.addCells(tile.special, random, "inclusion", BL.roundRandom(random, 0.5), originX, originY);
@@ -773,7 +852,7 @@ function BL.onClientCommand(module, command, player, args)
         out.id = item and item:getID() or -1;
         sendServerCommand(player, "TCA", "bloodSmear", out);
     elseif command == "bloodConclude" then
-        BL.conclude(player, tonumber(args.id) or -1, args.verdict, args.coverage, args.marks);
+        BL.conclude(player, tonumber(args.id) or -1, args.verdict, args.coverage, args.marks, args.healthy, args.stage);
     elseif command == "bloodRequest" then
         local target = getPlayerByOnlineID(args.target);
         if target and target ~= player and not target:isDead() and TCA.Sandbox.isLivingBloodTestAllowed() then
