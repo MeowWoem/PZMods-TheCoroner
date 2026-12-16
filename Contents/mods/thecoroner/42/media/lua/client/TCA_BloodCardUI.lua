@@ -56,9 +56,9 @@ TCA_BloodCardUI.TEXTURES = {
 };
 
 TCA_BloodCardUI.STEP_TEXTS = {
-    blood = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2" },
-    reagent = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2" },
-    mix = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2" },
+    blood = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2", "IGUI_TCA_CardHintBlood3" },
+    reagent = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2", "IGUI_TCA_CardHintReagent3" },
+    mix = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2", "IGUI_TCA_CardHintMix3" },
     read = { "IGUI_TCA_CardRule1", "IGUI_TCA_CardRule2", "IGUI_TCA_CardRule3", "IGUI_TCA_CardRule4" },
 };
 
@@ -145,22 +145,95 @@ function TCA_BloodCardUI:openSample(item)
     self.code = tostring(item:getModData()["TCA_B_code"] or "?");
     self.group = K.getSampleGroup(item);
     self.lysis = BL.getSampleLysis(item);
-    self.seed = 1 + ZombRand(1000000);
-    self.wells = K.newWells();
-    self.stick = K.newStick();
-    self.started = false;
-    self.seconds = 0;
-    self.react = 0;
+    self.seed = 1;
     self.bottles = {};
-    local pool = { "a", "b", "d", "control" };
-    while #pool > 0 do
-        table.insert(self.bottles, table.remove(pool, 1 + ZombRand(#pool)));
+    self.started = false;
+    self:loadState(K.cleanState({}));
+end
+
+function TCA_BloodCardUI:loadState(state)
+    self.wells = state.wells;
+    self.stick = K.newStick();
+    self.hasStick = state.hasStick;
+    local used = self.wells[state.stickWell];
+    if used then
+        K.dipStick(self.stick, used);
     end
-    self.stage = "blood";
+    self.seconds = state.seconds;
+    self.react = state.react;
+    self.abo = state.abo;
+    self.rh = state.rh;
+    self.stage = state.stage;
     self:prepareGrains();
 end
 
+function TCA_BloodCardUI:getState()
+    local state = {};
+    state.stage = self.stage;
+    state.seconds = self.seconds;
+    state.react = self.react;
+    state.abo = self.abo;
+    state.rh = self.rh;
+    state.hasStick = self.hasStick == true;
+    state.stickWell = 0;
+    for i = 1, #self.wells do
+        if self.stick.well == self.wells[i] then
+            state.stickWell = i;
+        end
+    end
+    state.wells = self.wells;
+    return K.cleanState(state);
+end
+
+function TCA_BloodCardUI:saveProgress()
+    if self.cardId and K.STAGES[self.stage] then
+        TCA_BloodClient.requestCardSave(self.character, self.cardId, self:getState());
+    end
+end
+
+function TCA_BloodCardUI:onCardReady(id)
+    if self.started and not self.cardId then
+        self.waitId = id;
+    end
+end
+
+function TCA_BloodCardUI:updateWaiting()
+    if not self.waitId then
+        return;
+    end
+    if self.waitId == -1 then
+        self.finished = true;
+        return;
+    end
+    local card = K.findUnfinished(self.character, self.waitId);
+    if card then
+        self.cardId = self.waitId;
+        self.waitId = nil;
+        self.seed = tonumber(card:getModData()["TCA_B_seed"]) or 1;
+        self.bottles = K.getBottleOrder(self.seed);
+        self:prepareGrains();
+        self:saveProgress();
+        self:updateMainButton();
+    end
+end
+
+function TCA_BloodCardUI:resumeCard(item)
+    local md = item:getModData();
+    self.code = tostring(md["TCA_B_code"] or "?");
+    self.group = md["TCA_B_group"];
+    self.lysis = tonumber(md["TCA_B_lysis"]) or 0;
+    self.seed = tonumber(md["TCA_B_seed"]) or 1;
+    self.bottles = K.getBottleOrder(self.seed);
+    self.started = true;
+    self.cardId = item:getID();
+    self:loadState(K.cleanState(md[K.KEY_STATE]));
+end
+
 function TCA_BloodCardUI:openCard(item)
+    if K.isUnfinished(item) then
+        self:resumeCard(item);
+        return;
+    end
     local md = item:getModData();
     self.code = tostring(md["TCA_B_code"] or "?");
     self.seed = tonumber(md["TCA_B_seed"]) or 1;
@@ -295,6 +368,9 @@ function TCA_BloodCardUI:updateMainButton()
 end
 
 function TCA_BloodCardUI:canContinue()
+    if not self.cardId then
+        return false;
+    end
     if self.stage == "read" then
         return self.abo ~= nil and self.rh ~= nil;
     end
@@ -316,6 +392,8 @@ function TCA_BloodCardUI:setStage(stage)
     self.pouring = nil;
     self.stirring = nil;
     self.rockFrom = nil;
+    self.held = nil;
+    self:saveProgress();
     self:refreshButtons();
 end
 
@@ -358,12 +436,14 @@ function TCA_BloodCardUI:conclude(reading)
     self.reading = reading;
     self.frozen = self:getAllClumps();
     self.faults = K.encodeFaults(self.wells);
+    self.early = K.isTooEarly(self.react, self.frozen);
     local args = {};
+    args.id = self.cardId;
+    args.early = self.early;
     args.reading = reading;
     args.faults = self.faults;
     args.clumps = K.encodeClumps(self.frozen);
     args.seconds = math.floor(self.seconds);
-    args.seed = self.seed;
     TCA_BloodClient.requestCardConclude(self.character, args);
     self:setStage("done");
 end
@@ -456,11 +536,12 @@ function TCA_BloodCardUI:pressBlood(x, y)
         return;
     end
     if not self.started then
-        if not TCA_BloodClient.requestCardStart(self.character, self.itemId) then
-            self.finished = true;
+        self.started = true;
+        self.waitId = TCA_BloodClient.requestCardStart(self.character, self.itemId);
+        self:updateWaiting();
+        if self.finished then
             return;
         end
-        self.started = true;
     end
     self.pouring = index;
     self:setCapture(true);
@@ -469,7 +550,11 @@ end
 function TCA_BloodCardUI:pressReagent(x, y)
     local bottle = self:findBottleAt(x, y);
     if bottle then
-        self.held = bottle;
+        if self.held == bottle then
+            self.held = nil;
+        else
+            self.held = bottle;
+        end
         return;
     end
     local index = self:findWellAt(x, y);
@@ -506,6 +591,23 @@ function TCA_BloodCardUI:onMouseUp(x, y)
     self.pouring = nil;
     self.stirring = nil;
     self.rockFrom = nil;
+    if not isClient() then
+        self:saveProgress();
+    end
+    return true;
+end
+
+function TCA_BloodCardUI:onRightMouseDown(x, y)
+    return true;
+end
+
+function TCA_BloodCardUI:onRightMouseUp(x, y)
+    if self.stage == "reagent" then
+        self.held = nil;
+    elseif self.stage == "mix" and not self.stirring then
+        self.hasStick = false;
+        self.stick = K.newStick();
+    end
     return true;
 end
 
@@ -556,7 +658,11 @@ function TCA_BloodCardUI:updateRead()
     self.rockX = x;
     self.rockY = y;
     self.seconds = math.min(K.MAX_SECONDS, self.seconds + self.dt / 1000);
+    local wasOver = K.isReactionOver(self.react);
     self.react = self.react + self.dt / 1000 * mix(K.RATE_STILL, 1, self.rocking);
+    if not wasOver and K.isReactionOver(self.react) then
+        self.overAt = self.seconds;
+    end
 end
 
 function TCA_BloodCardUI:hasGauge()
@@ -569,11 +675,13 @@ function TCA_BloodCardUI:prerender()
     local now = getTimestampMs();
     self.dt = clamp(now - self.lastTime, 0, 200);
     self.lastTime = now;
+    self.paused = isGamePaused();
+    self:updateWaiting();
     if self.stage == "blood" then
         self:updateBlood();
     elseif self.stage == "mix" then
         self:updateMix();
-    elseif self.stage == "read" then
+    elseif self.stage == "read" and not self.paused then
         self:updateRead();
     end
     self:drawTextCentre(getText("IGUI_TCA_CardTitle", self.code), self.width / 2, self.titleY, 1, 1, 1, 1, self.fontMedium);
@@ -610,6 +718,10 @@ end
 function TCA_BloodCardUI:drawCard()
     local x = self.cardX + self.rockX * 0.5;
     local y = self.cardY + self.rockY * 0.5;
+    self.aimed = nil;
+    if self:isToolShown() then
+        self.aimed = self.pouring or self.stirring or self:findWellAt(self:getMouseX(), self:getMouseY());
+    end
     self:drawTextureScaled(self.tex.card, x, y, self.cardW, self.cardH, 1, 1, 1, 1);
     for i = 1, #self.wells do
         local cx, cy = self:getWellCenter(i);
@@ -641,6 +753,9 @@ function TCA_BloodCardUI:drawWell(index, cx, cy)
     local well = self.wells[index];
     local r = self.wellR;
     local t = clamp(well.mixed, 0, 1);
+    if self.aimed == index then
+        self:drawSpot(cx, cy, r * 1.08, 0.45, 0.3, 0.95, 0.45);
+    end
     if well.drops > 0 and t < 1 then
         local rr, rg, rb = self:getReagentColor(well);
         local size = r * mix(math.min(0.62, 0.36 + 0.1 * well.drops), 0.9, t);
@@ -709,13 +824,20 @@ function TCA_BloodCardUI:drawSticks()
     self:drawTextCentre(getText("IGUI_TCA_CardSticks"), x + w / 2, y + h + 3 * self.k, 0.8, 0.8, 0.8, 1, self.fontSmall);
 end
 
+function TCA_BloodCardUI:getReactionEnd()
+    if K.isReactionOver(self.react) then
+        return self.overAt or K.READ_MIN;
+    end
+    return self.seconds + K.REACTION.d.delay + K.REACTION.d.span - self.react;
+end
+
 function TCA_BloodCardUI:drawClock()
     local k = self.k;
     local cx = self.viewX + self.viewW / 2;
     local y = self.viewY + 22 * k;
     self:drawTextCentre(getText("IGUI_TCA_CardTime", math.floor(self.seconds) .. " s"), cx, y, 1, 1, 1, 1, self.fontMedium);
     y = y + self.mediumH + 6 * k;
-    self:drawTextCentre(getText("IGUI_TCA_CardWindow", K.READ_MIN .. " s", K.READ_MAX .. " s"), cx, y, 0.75, 0.75, 0.75, 1, self.fontSmall);
+    self:drawTextCentre(getText("IGUI_TCA_CardGuide", K.READ_MIN .. " s", K.READ_MAX .. " s"), cx, y, 0.75, 0.75, 0.75, 1, self.fontSmall);
     y = y + self.smallH + 10 * k;
     if self:hasGauge() then
         local total = K.READ_MAX + K.DRY_SPAN;
@@ -723,7 +845,10 @@ function TCA_BloodCardUI:drawClock()
         local x = cx - w / 2;
         local h = 12 * k;
         self:drawRect(x, y, w, h, 1, 0.5, 0.14, 0.12);
-        self:drawRect(x + w * K.READ_MIN / total, y, w * (K.READ_MAX - K.READ_MIN) / total, h, 1, 0.16, 0.5, 0.22);
+        local over = self:getReactionEnd();
+        if over < K.READ_MAX then
+            self:drawRect(x + w * over / total, y, w * (K.READ_MAX - over) / total, h, 1, 0.16, 0.5, 0.22);
+        end
         self:drawRect(x + w * math.min(1, self.seconds / total) - 2 * k, y - 4 * k, 4 * k, h + 8 * k, 1, 1, 1, 1);
     end
 end
@@ -746,7 +871,9 @@ function TCA_BloodCardUI:getMessage()
         return "IGUI_TCA_CardMixGood", GOOD;
     end
     if self.stage == "read" then
-        if self.seconds > K.READ_MAX then
+        if self.paused then
+            return "IGUI_TCA_CardPaused", PLAIN;
+        elseif self.seconds > K.READ_MAX then
             return "IGUI_TCA_CardDrying", BAD;
         elseif self.rocking < 0.4 then
             return "IGUI_TCA_CardRockMore", PLAIN;
@@ -771,6 +898,10 @@ function TCA_BloodCardUI:isToolShown()
     end
     local ready = self.stage == "blood" or (self.stage == "reagent" and self.held ~= nil) or (self.stage == "mix" and self.hasStick == true);
     return ready and self:isInView(self:getMouseX(), self:getMouseY());
+end
+
+function TCA_BloodCardUI:isAiming()
+    return self.stage == "blood" or self:getMouseY() >= self.cardY - 10 * self.k;
 end
 
 function TCA_BloodCardUI:drawFallingDrop(mx, my, tipY, t, color)
@@ -804,6 +935,10 @@ function TCA_BloodCardUI:drawTool()
         local w = 75 * k;
         local h = 150 * k;
         self:drawTextureScaled(self.tex.pipette, mx - w * 0.0625, tipY - h * 0.96875, w, h, 1, 1, 1, 1);
+    elseif self.stage == "reagent" and not self:isAiming() then
+        local w = TCA_BloodCardUI.BOTTLE_W * k * 0.5;
+        local h = TCA_BloodCardUI.BOTTLE_H * k * 0.5;
+        self:drawTextureScaled(self.tex["bottle_" .. self.held], mx + 14 * k, my + 12 * k, w, h, 1, 1, 1, 1);
     elseif self.stage == "reagent" then
         local since = getTimestampMs() - (self.dropTime or 0);
         if since < TCA_BloodCardUI.DROP_MS then
@@ -824,7 +959,7 @@ end
 
 function TCA_BloodCardUI.onTickHideCursor()
     local ui = TCA_BloodCardUI.instance;
-    if ui and ui:isToolShown() then
+    if ui and ui:isToolShown() and ui:isAiming() then
         Mouse.setCursorVisible(false);
     end
 end
@@ -881,7 +1016,10 @@ function TCA_BloodCardUI:drawPanel()
     local y = self.viewY;
     if self.stage == "view" then
         y = self:drawWrapped(getText("IGUI_TCA_CardReading", TCA_BloodCardUI.getReadingText(self.reading), self.by or "?"), y, 1);
-        y = self:drawWrapped(getText(K.getTimingKey(self.seconds), math.floor(self.seconds) .. " s"), y, 0.8);
+        y = self:drawWrapped(getText("IGUI_TCA_CardConcluded", math.floor(self.seconds) .. " s"), y, 0.8);
+        if self.seconds > K.READ_MAX then
+            y = self:drawWrapped(getText("IGUI_TCA_CardDried"), y, 0.95);
+        end
         self:drawRules(y);
         return;
     end
@@ -943,9 +1081,12 @@ function TCA_BloodCardUI:drawIdentify()
 end
 
 function TCA_BloodCardUI:getReportLines()
-    local lines = { getText(K.getTimingKey(self.seconds), math.floor(self.seconds) .. " s") };
+    local lines = { getText("IGUI_TCA_CardConcluded", math.floor(self.seconds) .. " s") };
     local fields = K.splitFields(self.faults);
-    local clean = true;
+    local clean = not self.early;
+    if self.early then
+        table.insert(lines, getText("IGUI_TCA_CardFaultEarly"));
+    end
     for i = 1, #fields do
         local well = TCA_BloodCardUI.getWellText(K.WELLS[i]);
         for c = 1, #fields[i] do
@@ -987,6 +1128,7 @@ function TCA_BloodCardUI:drawReport()
 end
 
 function TCA_BloodCardUI:closeSilently()
+    self:saveProgress();
     self:setCapture(false);
     self:setVisible(false);
     self:removeFromUIManager();

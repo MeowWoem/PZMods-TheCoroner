@@ -563,10 +563,6 @@
     "IGUI_TCA_CardStickClean": "Чистая палочка.",
     "IGUI_TCA_CardStickUsed": "Использованная палочка: %1. Возьмите чистую.",
     "IGUI_TCA_CardTime": "Время: %1",
-    "IGUI_TCA_CardWindow": "Читать между %1 и %2",
-    "IGUI_TCA_CardTimeEarly": "Прочитано слишком рано: %1",
-    "IGUI_TCA_CardTimeGood": "Прочитано вовремя: %1",
-    "IGUI_TCA_CardTimeLate": "Прочитано слишком поздно, кровь высыхала: %1",
     "IGUI_TCA_CardOldBlood": "Эта кровь испорчена: она может сворачиваться в комочки сама, даже в контроле.",
     "IGUI_TCA_CardSmooth": "Комочков нет",
     "IGUI_TCA_CardFaint": "Слабые комочки",
@@ -578,5 +574,14 @@
     "IGUI_TCA_CardFaultWrong": "%1: не тот реагент",
     "IGUI_TCA_CardFaultMixed": "%1: смешано несколько реагентов",
     "IGUI_TCA_CardFaultStick": "%1: размешано использованной палочкой",
-    "IGUI_TCA_CardFaultStir": "%1: плохо размешано, слабая реакция"
+    "IGUI_TCA_CardFaultStir": "%1: плохо размешано, слабая реакция",
+    "IGUI_TCA_CardGuide": "Анти-D реагирует не менее %1. После %2 кровь высыхает.",
+    "IGUI_TCA_CardConcluded": "Заключение дано через %1",
+    "IGUI_TCA_CardFaultEarly": "Слишком рано: анти-D ещё не закончил реагировать",
+    "IGUI_TCA_CardDried": "Кровь высохла: комочки по краям ложные.",
+    "IGUI_TCA_CardPaused": "Игра на паузе: реакция остановлена",
+    "IGUI_TCA_CardUnfinished": "Тест не завершён",
+    "IGUI_TCA_CardHintBlood3": "Можно прерваться в любой момент: карта сохранит ход теста.",
+    "IGUI_TCA_CardHintReagent3": "Правая кнопка: поставить флакон.",
+    "IGUI_TCA_CardHintMix3": "Правая кнопка: выбросить палочку."
 }

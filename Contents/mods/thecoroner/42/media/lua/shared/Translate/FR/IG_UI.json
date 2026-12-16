@@ -563,10 +563,6 @@
     "IGUI_TCA_CardStickClean": "Bâtonnet propre.",
     "IGUI_TCA_CardStickUsed": "Bâtonnet déjà utilisé : %1. Prends-en un propre.",
     "IGUI_TCA_CardTime": "Temps : %1",
-    "IGUI_TCA_CardWindow": "À lire entre %1 et %2",
-    "IGUI_TCA_CardTimeEarly": "Lu trop tôt : %1",
-    "IGUI_TCA_CardTimeGood": "Lu au bon moment : %1",
-    "IGUI_TCA_CardTimeLate": "Lu trop tard, le sang séchait : %1",
     "IGUI_TCA_CardOldBlood": "Ce sang est dégradé : il peut former des grumeaux tout seul, même dans le témoin.",
     "IGUI_TCA_CardSmooth": "Aucun grumeau",
     "IGUI_TCA_CardFaint": "Grumeaux discrets",
@@ -578,5 +574,14 @@
     "IGUI_TCA_CardFaultWrong": "%1 : mauvais réactif",
     "IGUI_TCA_CardFaultMixed": "%1 : plusieurs réactifs mélangés",
     "IGUI_TCA_CardFaultStick": "%1 : remué avec un bâtonnet déjà utilisé",
-    "IGUI_TCA_CardFaultStir": "%1 : pas assez remué, réaction faible"
+    "IGUI_TCA_CardFaultStir": "%1 : pas assez remué, réaction faible",
+    "IGUI_TCA_CardGuide": "L'anti-D prend au moins %1. Après %2, le sang sèche.",
+    "IGUI_TCA_CardConcluded": "Conclusion donnée après %1",
+    "IGUI_TCA_CardFaultEarly": "Trop tôt : l'anti-D n'avait pas fini de réagir",
+    "IGUI_TCA_CardDried": "Le sang avait séché : les grumeaux sur les bords sont faux.",
+    "IGUI_TCA_CardPaused": "Jeu en pause : la réaction est arrêtée",
+    "IGUI_TCA_CardUnfinished": "Test en cours, pas encore conclu",
+    "IGUI_TCA_CardHintBlood3": "Tu peux arrêter à tout moment : la carte garde ta progression.",
+    "IGUI_TCA_CardHintReagent3": "Clic droit : reposer le flacon.",
+    "IGUI_TCA_CardHintMix3": "Clic droit : jeter le bâtonnet."
 }

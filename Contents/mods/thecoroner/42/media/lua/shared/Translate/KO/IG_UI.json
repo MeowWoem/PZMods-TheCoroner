@@ -563,10 +563,6 @@
     "IGUI_TCA_CardStickClean": "깨끗한 막대입니다.",
     "IGUI_TCA_CardStickUsed": "사용한 막대: %1. 깨끗한 막대를 집으세요.",
     "IGUI_TCA_CardTime": "시간: %1",
-    "IGUI_TCA_CardWindow": "%1에서 %2 사이에 판독",
-    "IGUI_TCA_CardTimeEarly": "너무 일찍 판독함: %1",
-    "IGUI_TCA_CardTimeGood": "제때 판독함: %1",
-    "IGUI_TCA_CardTimeLate": "너무 늦게 판독함, 혈액이 마르는 중: %1",
     "IGUI_TCA_CardOldBlood": "변질된 혈액입니다. 대조 칸에서도 저절로 덩어리질 수 있습니다.",
     "IGUI_TCA_CardSmooth": "덩어리 없음",
     "IGUI_TCA_CardFaint": "희미한 덩어리",
@@ -578,5 +574,14 @@
     "IGUI_TCA_CardFaultWrong": "%1: 잘못된 시약",
     "IGUI_TCA_CardFaultMixed": "%1: 여러 시약이 섞임",
     "IGUI_TCA_CardFaultStick": "%1: 사용한 막대로 저음",
-    "IGUI_TCA_CardFaultStir": "%1: 덜 저음, 약한 반응"
+    "IGUI_TCA_CardFaultStir": "%1: 덜 저음, 약한 반응",
+    "IGUI_TCA_CardGuide": "항-D는 최소 %1 걸립니다. %2 후에는 혈액이 마릅니다.",
+    "IGUI_TCA_CardConcluded": "%1 후에 결론을 내림",
+    "IGUI_TCA_CardFaultEarly": "너무 이름: 항-D 반응이 아직 끝나지 않았음",
+    "IGUI_TCA_CardDried": "혈액이 말랐습니다. 가장자리의 덩어리는 거짓입니다.",
+    "IGUI_TCA_CardPaused": "게임 일시 정지: 반응이 멈췄습니다",
+    "IGUI_TCA_CardUnfinished": "검사 진행 중, 결론 없음",
+    "IGUI_TCA_CardHintBlood3": "언제든지 중단할 수 있습니다. 카드에 진행 상황이 저장됩니다.",
+    "IGUI_TCA_CardHintReagent3": "오른쪽 클릭: 병 내려놓기.",
+    "IGUI_TCA_CardHintMix3": "오른쪽 클릭: 막대 버리기."
 }

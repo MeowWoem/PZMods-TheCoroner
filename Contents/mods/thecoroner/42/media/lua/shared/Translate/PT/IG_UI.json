@@ -563,10 +563,6 @@
     "IGUI_TCA_CardStickClean": "Palito limpo.",
     "IGUI_TCA_CardStickUsed": "Palito usado: %1. Pega num limpo.",
     "IGUI_TCA_CardTime": "Tempo: %1",
-    "IGUI_TCA_CardWindow": "Ler entre %1 e %2",
-    "IGUI_TCA_CardTimeEarly": "Lido cedo demais: %1",
-    "IGUI_TCA_CardTimeGood": "Lido no momento certo: %1",
-    "IGUI_TCA_CardTimeLate": "Lido tarde demais, o sangue secava: %1",
     "IGUI_TCA_CardOldBlood": "Este sangue está degradado: pode formar grumos sozinho, até no controlo.",
     "IGUI_TCA_CardSmooth": "Sem grumos",
     "IGUI_TCA_CardFaint": "Grumos ligeiros",
@@ -578,5 +574,14 @@
     "IGUI_TCA_CardFaultWrong": "%1: reagente errado",
     "IGUI_TCA_CardFaultMixed": "%1: vários reagentes misturados",
     "IGUI_TCA_CardFaultStick": "%1: mexido com um palito usado",
-    "IGUI_TCA_CardFaultStir": "%1: mal mexido, reação fraca"
+    "IGUI_TCA_CardFaultStir": "%1: mal mexido, reação fraca",
+    "IGUI_TCA_CardGuide": "O anti-D demora pelo menos %1. Depois de %2, o sangue seca.",
+    "IGUI_TCA_CardConcluded": "Conclusão dada após %1",
+    "IGUI_TCA_CardFaultEarly": "Cedo demais: o anti-D não tinha acabado de reagir",
+    "IGUI_TCA_CardDried": "O sangue tinha secado: os grumos nas bordas são falsos.",
+    "IGUI_TCA_CardPaused": "Jogo em pausa: a reação está parada",
+    "IGUI_TCA_CardUnfinished": "Teste em curso, por concluir",
+    "IGUI_TCA_CardHintBlood3": "Podes parar a qualquer momento: o cartão guarda o teu progresso.",
+    "IGUI_TCA_CardHintReagent3": "Clique direito: pousar o frasco.",
+    "IGUI_TCA_CardHintMix3": "Clique direito: deitar fora o palito."
 }

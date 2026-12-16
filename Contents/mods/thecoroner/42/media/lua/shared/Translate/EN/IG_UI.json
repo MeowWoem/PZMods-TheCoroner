@@ -563,10 +563,6 @@
     "IGUI_TCA_CardStickClean": "Clean stick.",
     "IGUI_TCA_CardStickUsed": "Used stick: %1. Take a clean one.",
     "IGUI_TCA_CardTime": "Time: %1",
-    "IGUI_TCA_CardWindow": "Read between %1 and %2",
-    "IGUI_TCA_CardTimeEarly": "Read too early: %1",
-    "IGUI_TCA_CardTimeGood": "Read at the right time: %1",
-    "IGUI_TCA_CardTimeLate": "Read too late, the blood was drying: %1",
     "IGUI_TCA_CardOldBlood": "This blood is degraded: it can clump on its own, even in the control.",
     "IGUI_TCA_CardSmooth": "No clumps",
     "IGUI_TCA_CardFaint": "Faint clumps",
@@ -578,5 +574,14 @@
     "IGUI_TCA_CardFaultWrong": "%1: wrong reagent",
     "IGUI_TCA_CardFaultMixed": "%1: several reagents mixed",
     "IGUI_TCA_CardFaultStick": "%1: stirred with a used stick",
-    "IGUI_TCA_CardFaultStir": "%1: not stirred enough, weak reaction"
+    "IGUI_TCA_CardFaultStir": "%1: not stirred enough, weak reaction",
+    "IGUI_TCA_CardGuide": "Anti-D takes at least %1. After %2, the blood dries.",
+    "IGUI_TCA_CardConcluded": "Conclusion given after %1",
+    "IGUI_TCA_CardFaultEarly": "Too early: anti-D had not finished reacting",
+    "IGUI_TCA_CardDried": "The blood had dried: the clumps at the edges are false.",
+    "IGUI_TCA_CardPaused": "Game paused: the reaction is stopped",
+    "IGUI_TCA_CardUnfinished": "Test in progress, not concluded",
+    "IGUI_TCA_CardHintBlood3": "You can stop at any time: the card keeps your progress.",
+    "IGUI_TCA_CardHintReagent3": "Right click: put the bottle down.",
+    "IGUI_TCA_CardHintMix3": "Right click: throw the stick away."
 }

@@ -43,5 +43,6 @@
     "ContextMenu_TCA_ExamineSmear": "Examinar a lâmina: %1",
     "ContextMenu_TCA_CleanLens": "Limpar a lente (sujidade: %1)",
     "ContextMenu_TCA_NoSample": "Nenhuma amostra de sangue",
-    "ContextMenu_TCA_ViewCard": "Ver o cartão"
+    "ContextMenu_TCA_ViewCard": "Ver o cartão",
+    "ContextMenu_TCA_ResumeCard": "Retomar o teste"
 }

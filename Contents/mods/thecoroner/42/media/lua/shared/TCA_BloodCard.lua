@@ -41,7 +41,9 @@ K.FAINT = 0.12;
 K.FAULTS = { "s", "S", "w", "x", "k", "n" };
 K.XP = 5;
 
-K.pending = K.pending or {};
+K.STAGES = { blood = true, reagent = true, mix = true, read = true };
+K.ABO = { A = true, B = true, AB = true, O = true };
+K.KEY_STATE = "TCA_B_state";
 
 local function clamp(v, lo, hi)
     return math.max(lo, math.min(hi, v));
@@ -219,16 +221,15 @@ function K.decodeClumps(text)
     return list;
 end
 
-function K.getTimingKey(seconds)
-    if seconds < K.READ_MIN then
-        return "IGUI_TCA_CardTimeEarly";
-    elseif seconds > K.READ_MAX then
-        return "IGUI_TCA_CardTimeLate";
-    end
-    return "IGUI_TCA_CardTimeGood";
+function K.isReactionOver(react)
+    return K.getProgress("d", react) >= 1;
 end
 
-function K.getCare(faults, seconds)
+function K.isTooEarly(react, clumps)
+    return not K.isReactionOver(react) and clumps[3] < K.CLEAR;
+end
+
+function K.getCare(faults, early)
     local fields = K.splitFields(faults);
     local clean = 0;
     for i = 1, #fields do
@@ -237,7 +238,7 @@ function K.getCare(faults, seconds)
         end
     end
     local care = clean / #K.WELLS;
-    if seconds < K.READ_MIN or seconds > K.READ_MAX then
+    if early then
         care = care * 0.5;
     end
     return care;
@@ -264,51 +265,139 @@ end
 function K.start(character, sampleId)
     local sample = character:getInventory():getItemWithID(sampleId);
     if not K.canStart(character, sample) then
-        return false;
+        return nil;
+    end
+    local item = instanceItem(K.CARD_ITEM);
+    if not item then
+        return nil;
     end
     BL.findConsumable(character, K.KIT_ITEM):UseAndSync();
-    local md = sample:getModData();
-    local pending = {};
-    pending.code = md["TCA_B_code"];
-    pending.origin = md["TCA_B_origin"];
-    pending.xp = md["TCA_B_xpGroup"] == true;
-    K.pending[BL.getOwnerKey(character)] = pending;
-    md["TCA_B_xpGroup"] = false;
+    local from = sample:getModData();
+    local md = item:getModData();
+    md["TCA_B_code"] = from["TCA_B_code"];
+    md["TCA_B_origin"] = from["TCA_B_origin"];
+    md["TCA_B_group"] = K.getSampleGroup(sample);
+    md["TCA_B_lysis"] = BL.getSampleLysis(sample);
+    md["TCA_B_xp"] = from["TCA_B_xpGroup"] == true;
+    md["TCA_B_seed"] = 1 + ZombRand(1000000);
+    md[K.KEY_STATE] = K.cleanState({});
+    from["TCA_B_xpGroup"] = false;
     BL.useDose(character, sample);
-    return true;
+    BL.addItem(character, item);
+    return item;
 end
 
 function K.isReading(reading)
     return reading == K.INVALID or TCA.BloodType.isGroup(reading);
 end
 
+function K.isUnfinished(item)
+    return type(item:getModData()[K.KEY_STATE]) == "table";
+end
+
+function K.cleanNumber(value, lo, hi)
+    value = tonumber(value) or 0;
+    if value ~= value then
+        value = 0;
+    end
+    return clamp(value, lo, hi);
+end
+
+function K.cleanWell(raw)
+    if type(raw) ~= "table" then
+        raw = {};
+    end
+    local well = {};
+    well.blood = K.cleanNumber(raw.blood, 0, K.BLOOD_LIMIT);
+    well.drops = math.floor(K.cleanNumber(raw.drops, 0, 99));
+    well.mixed = K.cleanNumber(raw.mixed, 0, 1);
+    well.reused = raw.reused == true;
+    well.amounts = {};
+    well.dropped = {};
+    for i = 1, #K.WELLS do
+        local id = K.WELLS[i];
+        if type(raw.amounts) == "table" and raw.amounts[id] then
+            well.amounts[id] = K.cleanNumber(raw.amounts[id], 0, 1);
+        end
+        if type(raw.dropped) == "table" and raw.dropped[id] == true then
+            well.dropped[id] = true;
+        end
+    end
+    return well;
+end
+
+function K.cleanState(raw)
+    if type(raw) ~= "table" then
+        raw = {};
+    end
+    local state = {};
+    state.stage = K.STAGES[raw.stage] and raw.stage or "blood";
+    state.seconds = K.cleanNumber(raw.seconds, 0, K.MAX_SECONDS);
+    state.react = K.cleanNumber(raw.react, 0, K.MAX_SECONDS);
+    state.hasStick = raw.hasStick == true;
+    state.stickWell = math.floor(K.cleanNumber(raw.stickWell, 0, #K.WELLS));
+    state.abo = K.ABO[raw.abo] and raw.abo or nil;
+    state.rh = (raw.rh == "+" or raw.rh == "-") and raw.rh or nil;
+    state.wells = {};
+    for i = 1, #K.WELLS do
+        state.wells[i] = K.cleanWell(type(raw.wells) == "table" and raw.wells[i] or nil);
+        state.wells[i].id = K.WELLS[i];
+    end
+    return state;
+end
+
+function K.findUnfinished(character, cardId)
+    local card = character:getInventory():getItemWithID(cardId);
+    if not card or card:getFullType() ~= K.CARD_ITEM or not K.isUnfinished(card) then
+        return nil;
+    end
+    return card;
+end
+
+function K.save(character, cardId, state)
+    local card = K.findUnfinished(character, cardId);
+    if not card then
+        return false;
+    end
+    card:getModData()[K.KEY_STATE] = K.cleanState(state);
+    if isServer() then
+        syncItemModData(character, card);
+    end
+    return true;
+end
+
+function K.getBottleOrder(seed)
+    local random = BL.newRandom(seed * 3 + 17);
+    local pool = { "a", "b", "d", "control" };
+    local order = {};
+    while #pool > 0 do
+        table.insert(order, table.remove(pool, 1 + math.floor(random() * #pool)));
+    end
+    return order;
+end
+
 function K.conclude(character, args)
-    local key = BL.getOwnerKey(character);
-    local pending = K.pending[key];
-    local seconds = tonumber(args.seconds);
-    if not pending or not K.isReading(args.reading) or not K.isValidFaults(args.faults) or not seconds or seconds ~= seconds then
+    local card = K.findUnfinished(character, tonumber(args.id) or -1);
+    if not card or not K.isReading(args.reading) or not K.isValidFaults(args.faults) then
         return nil;
     end
-    K.pending[key] = nil;
-    seconds = clamp(math.floor(seconds), 0, K.MAX_SECONDS);
-    local item = instanceItem(K.CARD_ITEM);
-    if not item then
-        return nil;
-    end
-    local md = item:getModData();
-    md["TCA_B_code"] = pending.code;
-    md["TCA_B_origin"] = pending.origin;
+    local md = card:getModData();
+    local reward = md["TCA_B_xp"] == true;
+    md[K.KEY_STATE] = nil;
+    md["TCA_B_group"] = nil;
+    md["TCA_B_xp"] = false;
     md["TCA_B_reading"] = args.reading;
     md["TCA_B_faults"] = args.faults;
     md["TCA_B_clumps"] = K.encodeClumps(K.decodeClumps(args.clumps));
-    md["TCA_B_seconds"] = seconds;
-    md["TCA_B_seed"] = clamp(math.floor(tonumber(args.seed) or 1), 1, 1000000);
+    md["TCA_B_seconds"] = math.floor(K.cleanNumber(args.seconds, 0, K.MAX_SECONDS));
     md["TCA_B_by"] = TCA.Thermometer.getName(character);
-    BL.addItem(character, item);
-    if pending.xp then
-        BL.rewardXp(character, K.XP * K.getCare(args.faults, seconds));
+    if isServer() then
+        syncItemModData(character, card);
     end
-    return item;
+    if reward then
+        BL.rewardXp(character, K.XP * K.getCare(args.faults, args.early == true));
+    end
+    return card;
 end
 
 function K.onClientCommand(module, command, player, args)
@@ -316,7 +405,12 @@ function K.onClientCommand(module, command, player, args)
         return;
     end
     if command == "cardStart" then
-        K.start(player, tonumber(args.id) or -1);
+        local card = K.start(player, tonumber(args.id) or -1);
+        local out = {};
+        out.id = card and card:getID() or -1;
+        sendServerCommand(player, "TCA", "cardReady", out);
+    elseif command == "cardSave" then
+        K.save(player, tonumber(args.id) or -1, args.state);
     elseif command == "cardConclude" then
         K.conclude(player, args);
     end

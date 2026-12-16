@@ -183,6 +183,8 @@ function T.getBloodLines(item)
         if TCA.Blood.getSampleLysis(item) >= 0.6 then
             table.insert(lines, { text = getText("IGUI_TCA_BloodDegraded"), color = T.BAD });
         end
+    elseif item:getFullType() == TCA.BloodCard.CARD_ITEM and TCA.BloodCard.isUnfinished(item) then
+        table.insert(lines, { text = getText("IGUI_TCA_CardUnfinished"), color = T.BAD });
     elseif md["TCA_B_reading"] then
         table.insert(lines, { text = getText("IGUI_TCA_CardReading", TCA_BloodCardUI.getReadingText(md["TCA_B_reading"]), md["TCA_B_by"] or "?"), color = T.GOOD });
     elseif md["TCA_B_verdict"] then

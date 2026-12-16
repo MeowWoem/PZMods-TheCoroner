@@ -43,5 +43,6 @@
     "ContextMenu_TCA_ExamineSmear": "Examinar el portaobjetos: %1",
     "ContextMenu_TCA_CleanLens": "Limpiar la lente (suciedad: %1)",
     "ContextMenu_TCA_NoSample": "Ninguna muestra de sangre",
-    "ContextMenu_TCA_ViewCard": "Ver la tarjeta"
+    "ContextMenu_TCA_ViewCard": "Ver la tarjeta",
+    "ContextMenu_TCA_ResumeCard": "Reanudar la prueba"
 }

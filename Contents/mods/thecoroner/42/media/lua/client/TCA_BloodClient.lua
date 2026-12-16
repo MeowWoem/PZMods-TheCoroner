@@ -169,7 +169,10 @@ function C.addGroupOption(context, playerObj, item)
     if not isCard and not TCA.BloodCard.getSampleGroup(item) then
         return;
     end
-    local key = isCard and "ContextMenu_TCA_ViewCard" or "ContextMenu_TCA_BloodType";
+    local key = "ContextMenu_TCA_BloodType";
+    if isCard then
+        key = TCA.BloodCard.isUnfinished(item) and "ContextMenu_TCA_ResumeCard" or "ContextMenu_TCA_ViewCard";
+    end
     local option = context:addOption(getText(key), playerObj, C.onGroupCard, item);
     if TCA.isTooDark(playerObj) then
         C.setTooltip(option, "Tooltip_TCA_TooDark", true);
@@ -241,6 +244,8 @@ function C.onServerCommand(module, command, args)
         C.receiveAnswer(args);
     elseif command == "bloodSmear" and TCA_BloodUI.instance then
         TCA_BloodUI.instance:onSmearReady(tonumber(args.id) or -1);
+    elseif command == "cardReady" and TCA_BloodCardUI.instance then
+        TCA_BloodCardUI.instance:onCardReady(tonumber(args.id) or -1);
     end
 end
 
@@ -283,15 +288,16 @@ end
 
 function C.requestCardStart(playerObj, sampleId)
     if not isClient() then
-        return TCA.BloodCard.start(playerObj, sampleId);
+        local card = TCA.BloodCard.start(playerObj, sampleId);
+        return card and card:getID() or -1;
     end
     if not TCA.BloodCard.canStart(playerObj, playerObj:getInventory():getItemWithID(sampleId)) then
-        return false;
+        return -1;
     end
     local args = {};
     args.id = sampleId;
     sendClientCommand(playerObj, "TCA", "cardStart", args);
-    return true;
+    return nil;
 end
 
 function C.requestCardConclude(playerObj, args)
@@ -300,6 +306,16 @@ function C.requestCardConclude(playerObj, args)
         return;
     end
     sendClientCommand(playerObj, "TCA", "cardConclude", args);
+end
+
+function C.requestCardSave(playerObj, cardId, state)
+    TCA.BloodCard.save(playerObj, cardId, state);
+    if isClient() then
+        local args = {};
+        args.id = cardId;
+        args.state = state;
+        sendClientCommand(playerObj, "TCA", "cardSave", args);
+    end
 end
 
 Events.OnFillWorldObjectContextMenu.Add(C.onFillWorldObjectContextMenu);
