@@ -43,5 +43,7 @@
     "Sandbox_TheCoroner_BetaBlockerTremorReduction": "Ansiolíticos: redução do tremor (%)",
     "Sandbox_TheCoroner_BetaBlockerTremorReduction_tooltip": "Quanto os ansiolíticos (betabloqueadores do jogo base) reduzem o tremor das mãos durante o minijogo de autópsia.<br>50 = metade do tremor, 100 = mãos perfeitamente firmes, 0 = sem efeito.",
     "Sandbox_TheCoroner_BetaBlockerDuration": "Ansiolíticos: duração (horas de jogo)",
-    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Durante quanto tempo uma dose de ansiolíticos firma as mãos. Uma nova dose reinicia o tempo."
+    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Durante quanto tempo uma dose de ansiolíticos firma as mãos. Uma nova dose reinicia o tempo.",
+    "Sandbox_TheCoroner_LivingBloodTest": "Amostras de sangue de jogadores vivos",
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite aos jogadores procurar a infeção zombie no seu sangue ou no de um jogador que aceite. Uma infeção muito recente pode passar despercebida."
 }

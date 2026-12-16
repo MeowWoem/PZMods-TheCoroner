@@ -34,5 +34,10 @@
     "TCA.HiddenMeat": "Ground Beef",
     "TCA.HiddenMeatInfected": "Ground Beef",
     "TCA.Organ_brain": "Brain",
-    "TCA.SkullCap": "Skull cap"
+    "TCA.SkullCap": "Skull cap",
+    "TCA.BloodDrawKit": "Blood Collection Kit",
+    "TCA.SlideBox": "Box of Microscope Slides",
+    "TCA.BloodStain": "Blood Stain",
+    "TCA.BloodSample": "Blood Sample",
+    "TCA.BloodSmear": "Blood Smear Slide"
 }

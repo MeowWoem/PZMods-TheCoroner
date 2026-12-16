@@ -34,5 +34,11 @@
     "ContextMenu_TCA_ZVVParts": "부위 채취",
     "ContextMenu_TCA_Debug": "[디버그]",
     "ContextMenu_TCA_CranialAutopsy": "두개골 부검하기",
-    "ContextMenu_TCA_ShaveHead": "머리 밀기"
+    "ContextMenu_TCA_ShaveHead": "머리 밀기",
+    "ContextMenu_TCA_DrawBlood": "혈액 표본 채취하기",
+    "ContextMenu_TCA_DrawBloodOf": "%1의 혈액 채취하기",
+    "ContextMenu_TCA_DrawOwnBlood": "자신의 혈액 채취하기",
+    "ContextMenu_TCA_BloodAnalysis": "혈액 분석",
+    "ContextMenu_TCA_PrepareSmear": "슬라이드 준비하기: %1",
+    "ContextMenu_TCA_ExamineSmear": "슬라이드 검사하기: %1"
 }

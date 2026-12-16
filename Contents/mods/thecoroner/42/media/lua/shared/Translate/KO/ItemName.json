@@ -34,5 +34,10 @@
     "TCA.HiddenMeat": "다진 고기",
     "TCA.HiddenMeatInfected": "다진 고기",
     "TCA.Organ_brain": "뇌",
-    "TCA.SkullCap": "두개관"
+    "TCA.SkullCap": "두개관",
+    "TCA.BloodDrawKit": "채혈 키트",
+    "TCA.SlideBox": "현미경 슬라이드 상자",
+    "TCA.BloodStain": "혈액 염색약",
+    "TCA.BloodSample": "혈액 표본",
+    "TCA.BloodSmear": "혈액 도말 슬라이드"
 }

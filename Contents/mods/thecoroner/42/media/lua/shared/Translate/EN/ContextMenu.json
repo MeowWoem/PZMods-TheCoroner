@@ -34,5 +34,11 @@
     "ContextMenu_TCA_ZVVParts": "Collect a Body Part",
     "ContextMenu_TCA_Debug": "[DEBUG]",
     "ContextMenu_TCA_CranialAutopsy": "Perform a cranial autopsy",
-    "ContextMenu_TCA_ShaveHead": "Shave the head"
+    "ContextMenu_TCA_ShaveHead": "Shave the head",
+    "ContextMenu_TCA_DrawBlood": "Draw a blood sample",
+    "ContextMenu_TCA_DrawBloodOf": "Draw blood from %1",
+    "ContextMenu_TCA_DrawOwnBlood": "Draw your own blood",
+    "ContextMenu_TCA_BloodAnalysis": "Blood analysis",
+    "ContextMenu_TCA_PrepareSmear": "Prepare a slide: %1",
+    "ContextMenu_TCA_ExamineSmear": "Examine slide: %1"
 }

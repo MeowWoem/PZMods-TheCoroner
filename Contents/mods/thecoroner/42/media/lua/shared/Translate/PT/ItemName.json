@@ -34,5 +34,10 @@
     "TCA.HiddenMeat": "Carne Picada",
     "TCA.HiddenMeatInfected": "Carne Picada",
     "TCA.Organ_brain": "Cérebro",
-    "TCA.SkullCap": "Calote craniana"
+    "TCA.SkullCap": "Calote craniana",
+    "TCA.BloodDrawKit": "Kit de Colheita de Sangue",
+    "TCA.SlideBox": "Caixa de Lâminas de Microscópio",
+    "TCA.BloodStain": "Corante para Sangue",
+    "TCA.BloodSample": "Amostra de Sangue",
+    "TCA.BloodSmear": "Esfregaço de Sangue"
 }

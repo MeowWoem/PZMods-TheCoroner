@@ -34,5 +34,10 @@
     "TCA.HiddenMeat": "Viande hachée",
     "TCA.HiddenMeatInfected": "Viande hachée",
     "TCA.Organ_brain": "Cerveau",
-    "TCA.SkullCap": "Calotte crânienne"
+    "TCA.SkullCap": "Calotte crânienne",
+    "TCA.BloodDrawKit": "Kit de prélèvement sanguin",
+    "TCA.SlideBox": "Boîte de lames de microscope",
+    "TCA.BloodStain": "Colorant sanguin",
+    "TCA.BloodSample": "Échantillon de sang",
+    "TCA.BloodSmear": "Lame de frottis sanguin"
 }

@@ -207,3 +207,11 @@ option TheCoroner.MorgueCorpseInfectedChance
     page = TheCoroner,
     translation = TheCoroner_MorgueCorpseInfectedChance,
 }
+
+option TheCoroner.LivingBloodTest
+{
+    type = boolean,
+    default = true,
+    page = TheCoroner,
+    translation = TheCoroner_LivingBloodTest,
+}

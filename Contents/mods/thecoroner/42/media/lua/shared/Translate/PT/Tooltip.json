@@ -42,5 +42,15 @@
     "Tooltip_TCA_SkullCap": "Topo de um crânio, serrado durante uma autópsia craniana.",
     "Tooltip_TCA_MustShaveHead": "Primeiro é preciso rapar a cabeça.",
     "Tooltip_TCA_MustShaveHeadWAFB": "Primeiro é preciso rapar a cabeça, com uma gilete, uma navalha ou uma tesoura de tosquia (ver «%1»).",
-    "Tooltip_TCA_NeedRazor": "Requer uma gilete, uma navalha ou uma tesoura de tosquia elétrica carregada."
+    "Tooltip_TCA_NeedRazor": "Requer uma gilete, uma navalha ou uma tesoura de tosquia elétrica carregada.",
+    "Tooltip_TCA_BloodTooOld": "O sangue está demasiado degradado para ser colhido.",
+    "Tooltip_TCA_BloodDrained": "Não é possível colher mais sangue deste corpo.",
+    "Tooltip_TCA_NeedBloodKit": "Requer um kit de colheita de sangue.",
+    "Tooltip_TCA_NeedBloodSample": "Requer uma amostra de sangue ou um esfregaço.",
+    "Tooltip_TCA_NeedSlideStain": "Requer uma caixa de lâminas e corante para sangue.",
+    "Tooltip_TCA_BloodDrawKit": "Agulhas e tubos de vácuo para colher sangue.",
+    "Tooltip_TCA_SlideBox": "Serve para preparar esfregaços de sangue no microscópio.",
+    "Tooltip_TCA_BloodStain": "Cora as células do sangue para as distinguir ao microscópio.",
+    "Tooltip_TCA_BloodSample": "Pode ser analisada num microscópio. Degrada-se com o tempo. Nela pode ver-se a infeção zombie e também uma infeção bacteriana causada por uma ferida.",
+    "Tooltip_TCA_BloodSmear": "Pode ser examinado num microscópio as vezes que forem precisas."
 }

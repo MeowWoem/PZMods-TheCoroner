@@ -24,6 +24,7 @@ require "TCA_ExamUI";
 require "TimedActions/TCA_ExamAction";
 require "TimedActions/TCA_SawBatteryAction";
 require "TCA_Compat_ZVVClient";
+require "TCA_BloodClient";
 
 TCA_Client = TCA_Client or {};
 
@@ -460,6 +461,7 @@ function TCA_Client.addExamOptions(context, playerObj, body, debugMode)
     if TCA.Exam.getHarvestCount(body) > 0 then
         TCA_Client.addBodyOption(context, body, getText("ContextMenu_TCA_HarvestMaggots"), playerObj, TCA_Client.onHarvestMaggots, body);
     end
+    TCA_BloodClient.addDrawOption(context, playerObj, body);
     if TCA.BloodType.isAvailable() then
         TCA_Client.addBloodTypeOption(context, playerObj, body);
     end

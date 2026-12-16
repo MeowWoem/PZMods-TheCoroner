@@ -43,5 +43,7 @@
     "Sandbox_TheCoroner_BetaBlockerTremorReduction": "Tranquilizantes: reducción del temblor (%)",
     "Sandbox_TheCoroner_BetaBlockerTremorReduction_tooltip": "Cuánto reducen los tranquilizantes (betabloqueantes vanilla) el temblor de manos durante el minijuego de autopsia.<br>50 = la mitad de temblor, 100 = manos perfectamente firmes, 0 = sin efecto.",
     "Sandbox_TheCoroner_BetaBlockerDuration": "Tranquilizantes: duración (horas de juego)",
-    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Cuánto tiempo estabiliza las manos una dosis de tranquilizantes. Una nueva dosis reinicia el tiempo."
+    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Cuánto tiempo estabiliza las manos una dosis de tranquilizantes. Una nueva dosis reinicia el tiempo.",
+    "Sandbox_TheCoroner_LivingBloodTest": "Muestras de sangre de jugadores vivos",
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Permite a los jugadores buscar la infección zombi en su sangre o en la de un jugador que acepte. Una infección muy reciente puede pasar desapercibida."
 }

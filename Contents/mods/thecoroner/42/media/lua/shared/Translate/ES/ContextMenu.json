@@ -34,5 +34,11 @@
     "ContextMenu_TCA_ZVVParts": "Extraer una parte",
     "ContextMenu_TCA_Debug": "[DEBUG]",
     "ContextMenu_TCA_CranialAutopsy": "Realizar una autopsia craneal",
-    "ContextMenu_TCA_ShaveHead": "Rapar la cabeza"
+    "ContextMenu_TCA_ShaveHead": "Rapar la cabeza",
+    "ContextMenu_TCA_DrawBlood": "Tomar una muestra de sangre",
+    "ContextMenu_TCA_DrawBloodOf": "Extraer sangre a %1",
+    "ContextMenu_TCA_DrawOwnBlood": "Extraerse sangre",
+    "ContextMenu_TCA_BloodAnalysis": "Análisis de sangre",
+    "ContextMenu_TCA_PrepareSmear": "Preparar un portaobjetos: %1",
+    "ContextMenu_TCA_ExamineSmear": "Examinar el portaobjetos: %1"
 }

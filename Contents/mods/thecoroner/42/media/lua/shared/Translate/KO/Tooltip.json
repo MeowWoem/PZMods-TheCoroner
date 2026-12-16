@@ -42,5 +42,15 @@
     "Tooltip_TCA_SkullCap": "두개골 부검 중 톱으로 잘라낸 두개골 윗부분.",
     "Tooltip_TCA_MustShaveHead": "먼저 머리를 밀어야 합니다.",
     "Tooltip_TCA_MustShaveHeadWAFB": "먼저 면도기나 양털 가위로 머리를 밀어야 합니다 ('%1' 참조).",
-    "Tooltip_TCA_NeedRazor": "면도기나 충전된 전기 양털 가위가 필요합니다."
+    "Tooltip_TCA_NeedRazor": "면도기나 충전된 전기 양털 가위가 필요합니다.",
+    "Tooltip_TCA_BloodTooOld": "혈액이 너무 변질되어 채취할 수 없습니다.",
+    "Tooltip_TCA_BloodDrained": "이 시체에서는 더 이상 혈액을 채취할 수 없습니다.",
+    "Tooltip_TCA_NeedBloodKit": "채혈 키트가 필요합니다.",
+    "Tooltip_TCA_NeedBloodSample": "혈액 표본 또는 혈액 도말 슬라이드가 필요합니다.",
+    "Tooltip_TCA_NeedSlideStain": "현미경 슬라이드 상자와 혈액 염색약이 필요합니다.",
+    "Tooltip_TCA_BloodDrawKit": "혈액 채취용 바늘과 진공 튜브입니다.",
+    "Tooltip_TCA_SlideBox": "현미경에서 혈액 도말을 준비할 때 사용합니다.",
+    "Tooltip_TCA_BloodStain": "현미경으로 혈액 세포를 구별할 수 있도록 염색합니다.",
+    "Tooltip_TCA_BloodSample": "현미경으로 분석할 수 있습니다. 시간이 지나면 변질됩니다. 좀비 감염뿐 아니라 상처로 인한 세균 감염도 확인할 수 있습니다.",
+    "Tooltip_TCA_BloodSmear": "현미경으로 필요한 만큼 반복해서 검사할 수 있습니다."
 }

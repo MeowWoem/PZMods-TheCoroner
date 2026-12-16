@@ -1,0 +1,236 @@
+require "TCA_Blood";
+require "TCA_BloodUI";
+require "TCA_ThermometerClient";
+require "TimedActions/TCA_DrawBloodAction";
+require "TimedActions/TCA_BloodAnalysisAction";
+require "ISUI/ISModalDialog";
+
+TCA_BloodClient = TCA_BloodClient or {};
+
+local C = TCA_BloodClient;
+local BL = TCA.Blood;
+
+function C.setTooltip(option, key, inventory, available)
+    option.notAvailable = not available;
+    local tooltip;
+    if inventory then
+        tooltip = ISInventoryPaneContextMenu.addToolTip();
+    else
+        tooltip = ISWorldObjectContextMenu.addToolTip();
+    end
+    tooltip.description = getText(key);
+    option.toolTip = tooltip;
+end
+
+function C.onDrawBody(playerObj, body)
+    if not body or not body:getSquare() then
+        return;
+    end
+    local kit = BL.findConsumable(playerObj, BL.KIT_ITEM);
+    if kit and luautils.walkAdj(playerObj, body:getSquare(), false) then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, kit);
+        ISTimedActionQueue.add(TCA_DrawBloodAction:new(playerObj, body:getX(), body:getY(), body:getZ(), nil));
+    end
+end
+
+function C.addDrawOption(context, playerObj, body)
+    local option = context:addOption(getText("ContextMenu_TCA_DrawBlood"), playerObj, C.onDrawBody, body);
+    ISWorldObjectContextMenu.initWorldItemHighlightOption(option, body);
+    local block = BL.getDrawBlock(body);
+    if block then
+        C.setTooltip(option, block);
+    elseif not BL.findConsumable(playerObj, BL.KIT_ITEM) then
+        C.setTooltip(option, "Tooltip_TCA_NeedBloodKit");
+    elseif TCA.isTooDark(playerObj) then
+        C.setTooltip(option, "Tooltip_TCA_TooDark");
+    end
+end
+
+function C.startLiving(playerObj, target)
+    local kit = BL.findConsumable(playerObj, BL.KIT_ITEM);
+    if not kit or not target or target:isDead() or not target:getCurrentSquare() then
+        return;
+    end
+    if target == playerObj or luautils.walkAdj(playerObj, target:getCurrentSquare(), false) then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, kit);
+        ISTimedActionQueue.add(TCA_DrawBloodAction:new(playerObj, target:getX(), target:getY(), target:getZ(), target));
+    end
+end
+
+function C.onDrawOther(playerObj, target)
+    if not isClient() then
+        C.startLiving(playerObj, target);
+        return;
+    end
+    local args = {};
+    args.target = target:getOnlineID();
+    sendClientCommand(playerObj, "TCA", "bloodRequest", args);
+end
+
+function C.onAnalyse(playerObj, square, item)
+    if luautils.walkAdj(playerObj, square, false) then
+        ISInventoryPaneContextMenu.transferIfNeeded(playerObj, item);
+        if item:getFullType() == BL.SAMPLE_ITEM then
+            ISInventoryPaneContextMenu.transferIfNeeded(playerObj, BL.findConsumable(playerObj, BL.SLIDES_ITEM));
+            ISInventoryPaneContextMenu.transferIfNeeded(playerObj, BL.findConsumable(playerObj, BL.STAIN_ITEM));
+        end
+        ISTimedActionQueue.add(TCA_BloodAnalysisAction:new(playerObj, square, item));
+    end
+end
+
+function C.addItemOptions(menu, playerObj, square, fullType, key, dark)
+    local items = playerObj:getInventory():getAllTypeRecurse(fullType);
+    for i = 0, items:size() - 1 do
+        local item = items:get(i);
+        local code = tostring(item:getModData()["TCA_B_code"] or "?");
+        local option = menu:addOption(getText(key, code), playerObj, C.onAnalyse, square, item);
+        if dark then
+            C.setTooltip(option, "Tooltip_TCA_TooDark");
+        elseif fullType == BL.SAMPLE_ITEM and not BL.canPrepare(playerObj) then
+            C.setTooltip(option, "Tooltip_TCA_NeedSlideStain");
+        end
+    end
+end
+
+function C.addAnalysisMenu(context, playerObj, square)
+    local option = context:addOption(getText("ContextMenu_TCA_BloodAnalysis"));
+    local inv = playerObj:getInventory();
+    if inv:getAllTypeRecurse(BL.SAMPLE_ITEM):size() + inv:getAllTypeRecurse(BL.SMEAR_ITEM):size() == 0 then
+        C.setTooltip(option, "Tooltip_TCA_NeedBloodSample");
+        return;
+    end
+    local menu = ISContextMenu:getNew(context);
+    context:addSubMenu(option, menu);
+    local dark = TCA.isTooDark(playerObj);
+    C.addItemOptions(menu, playerObj, square, BL.SAMPLE_ITEM, "ContextMenu_TCA_PrepareSmear", dark);
+    C.addItemOptions(menu, playerObj, square, BL.SMEAR_ITEM, "ContextMenu_TCA_ExamineSmear", dark);
+end
+
+function C.findMicroscopeSquare(worldobjects)
+    for i = 1, #worldobjects do
+        local square = worldobjects[i]:getSquare();
+        if BL.findMicroscope(square) then
+            return square;
+        end
+    end
+    return nil;
+end
+
+function C.onFillWorldObjectContextMenu(player, context, worldobjects, test)
+    local playerObj = getSpecificPlayer(player);
+    if test or not playerObj or playerObj:isDead() or playerObj:getVehicle() then
+        return;
+    end
+    local square = C.findMicroscopeSquare(worldobjects);
+    if square then
+        C.addAnalysisMenu(context, playerObj, square);
+    end
+    local fetch = ISWorldObjectContextMenu.fetchVars;
+    local target = fetch and fetch.clickedPlayer;
+    if not target or target == playerObj or target:isDead() or target:isAnimal() or not TCA.Sandbox.isLivingBloodTestAllowed() then
+        return;
+    end
+    if BL.findConsumable(playerObj, BL.KIT_ITEM) then
+        context:addOption(getText("ContextMenu_TCA_DrawBloodOf", target:getDisguisedDisplayName()), playerObj, C.onDrawOther, target);
+    end
+end
+
+function C.onFillInventoryMenu(player, context, items)
+    local playerObj = getSpecificPlayer(player);
+    local actual = ISInventoryPane.getActualItems(items);
+    if not playerObj or #actual ~= 1 or actual[1]:getFullType() ~= BL.KIT_ITEM or not TCA.Sandbox.isLivingBloodTestAllowed() then
+        return;
+    end
+    if not playerObj:getInventory():containsRecursive(actual[1]) then
+        return;
+    end
+    local option = context:addOption(getText("ContextMenu_TCA_DrawOwnBlood"), playerObj, C.startLiving, playerObj);
+    if TCA.isTooDark(playerObj) then
+        C.setTooltip(option, "Tooltip_TCA_TooDark", true);
+    end
+end
+
+function C.onAnswerRequest(target, button)
+    local args = {};
+    args.requester = button.parent.requesterId;
+    args.ok = button.internal == "YES";
+    sendClientCommand(getPlayer(), "TCA", "bloodAnswer", args);
+end
+
+function C.receiveRequest(args)
+    local requester = getPlayerByOnlineID(args.requester);
+    if not requester then
+        return;
+    end
+    local text = getText("IGUI_TCA_BloodRequest", requester:getDisguisedDisplayName());
+    local modal = ISModalDialog:new(getCore():getScreenWidth() / 2 - 175, getCore():getScreenHeight() / 2 - 75, 350, 150, text, true, nil, C.onAnswerRequest);
+    modal:initialise();
+    modal:addToUIManager();
+    modal.requesterId = args.requester;
+    modal.moveWithMouse = true;
+    modal:bringToTop();
+end
+
+function C.receiveAnswer(args)
+    local target = getPlayerByOnlineID(args.target);
+    if not target then
+        return;
+    end
+    if args.ok then
+        C.startLiving(getPlayer(), target);
+    else
+        HaloTextHelper.addBadText(getPlayer(), getText("IGUI_TCA_TempRefused", target:getDisguisedDisplayName()));
+    end
+end
+
+function C.onServerCommand(module, command, args)
+    if module ~= "TCA" or not args then
+        return;
+    end
+    if command == "bloodRequest" then
+        C.receiveRequest(args);
+    elseif command == "bloodAnswer" then
+        C.receiveAnswer(args);
+    elseif command == "bloodSmear" and TCA_BloodUI.instance then
+        TCA_BloodUI.instance:onSmearReady(tonumber(args.id) or -1);
+    end
+end
+
+function C.requestStart(playerObj, sampleId)
+    if not isClient() then
+        return BL.startSmear(playerObj, sampleId);
+    end
+    local args = {};
+    args.id = sampleId;
+    sendClientCommand(playerObj, "TCA", "bloodStart", args);
+    return true;
+end
+
+function C.requestFinish(playerObj, cols, stain)
+    if not isClient() then
+        local item = BL.finishSmear(playerObj, cols, stain);
+        return item and item:getID() or -1;
+    end
+    local args = {};
+    args.cols = cols;
+    args.stain = stain;
+    sendClientCommand(playerObj, "TCA", "bloodFinish", args);
+    return nil;
+end
+
+function C.requestConclude(playerObj, smearId, verdict, coverage, marks)
+    if not isClient() then
+        BL.conclude(playerObj, smearId, verdict, coverage, marks);
+        return;
+    end
+    local args = {};
+    args.id = smearId;
+    args.verdict = verdict;
+    args.coverage = coverage;
+    args.marks = marks;
+    sendClientCommand(playerObj, "TCA", "bloodConclude", args);
+end
+
+Events.OnFillWorldObjectContextMenu.Add(C.onFillWorldObjectContextMenu);
+Events.OnFillInventoryObjectContextMenu.Add(C.onFillInventoryMenu);
+Events.OnServerCommand.Add(C.onServerCommand);

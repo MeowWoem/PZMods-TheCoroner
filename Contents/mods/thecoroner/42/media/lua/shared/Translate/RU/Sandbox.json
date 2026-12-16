@@ -43,5 +43,7 @@
     "Sandbox_TheCoroner_BetaBlockerTremorReduction": "Бета-блокаторы: снижение дрожи (%)",
     "Sandbox_TheCoroner_BetaBlockerTremorReduction_tooltip": "Насколько бета-блокаторы (таблетки из основной игры) уменьшают дрожь рук в мини-игре вскрытия.<br>50 = вдвое меньше дрожи, 100 = идеально твёрдая рука, 0 = без эффекта.",
     "Sandbox_TheCoroner_BetaBlockerDuration": "Бета-блокаторы: длительность (игровые часы)",
-    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Сколько времени одна доза бета-блокаторов успокаивает руки. Новая доза запускает отсчёт заново."
+    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "Сколько времени одна доза бета-блокаторов успокаивает руки. Новая доза запускает отсчёт заново.",
+    "Sandbox_TheCoroner_LivingBloodTest": "Забор крови у живых игроков",
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Позволяет игрокам проверять на зомби-инфекцию свою кровь или кровь согласившегося игрока. Совсем недавнее заражение можно не заметить."
 }

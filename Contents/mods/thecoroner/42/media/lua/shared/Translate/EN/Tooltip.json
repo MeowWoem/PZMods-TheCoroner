@@ -42,5 +42,15 @@
     "Tooltip_TCA_SkullCap": "Top of a skull, sawn off during a cranial autopsy.",
     "Tooltip_TCA_MustShaveHead": "The head must be shaved first.",
     "Tooltip_TCA_MustShaveHeadWAFB": "The head must be shaved first, with a razor or shears (see \"%1\").",
-    "Tooltip_TCA_NeedRazor": "Requires a razor or charged electric shears."
+    "Tooltip_TCA_NeedRazor": "Requires a razor or charged electric shears.",
+    "Tooltip_TCA_BloodTooOld": "The blood is too degraded to be drawn.",
+    "Tooltip_TCA_BloodDrained": "No more blood can be drawn from this body.",
+    "Tooltip_TCA_NeedBloodKit": "Requires a blood collection kit.",
+    "Tooltip_TCA_NeedBloodSample": "Requires a blood sample or a blood smear slide.",
+    "Tooltip_TCA_NeedSlideStain": "Requires a box of microscope slides and blood stain.",
+    "Tooltip_TCA_BloodDrawKit": "Needles and vacuum tubes, to draw blood.",
+    "Tooltip_TCA_SlideBox": "Used to prepare blood smears at a microscope.",
+    "Tooltip_TCA_BloodStain": "Colors blood cells so they can be told apart under a microscope.",
+    "Tooltip_TCA_BloodSample": "Can be analyzed at a microscope. Degrades over time. The zombie infection can be seen in it, and so can a bacterial infection from a wound.",
+    "Tooltip_TCA_BloodSmear": "Can be examined at a microscope as many times as needed."
 }

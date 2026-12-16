@@ -34,5 +34,11 @@
     "ContextMenu_TCA_ZVVParts": "Recolher uma parte",
     "ContextMenu_TCA_Debug": "[DEBUG]",
     "ContextMenu_TCA_CranialAutopsy": "Fazer uma autópsia craniana",
-    "ContextMenu_TCA_ShaveHead": "Rapar a cabeça"
+    "ContextMenu_TCA_ShaveHead": "Rapar a cabeça",
+    "ContextMenu_TCA_DrawBlood": "Colher uma amostra de sangue",
+    "ContextMenu_TCA_DrawBloodOf": "Colher sangue de %1",
+    "ContextMenu_TCA_DrawOwnBlood": "Colher o próprio sangue",
+    "ContextMenu_TCA_BloodAnalysis": "Análise de sangue",
+    "ContextMenu_TCA_PrepareSmear": "Preparar uma lâmina: %1",
+    "ContextMenu_TCA_ExamineSmear": "Examinar a lâmina: %1"
 }

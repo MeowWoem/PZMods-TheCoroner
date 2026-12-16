@@ -34,5 +34,10 @@
     "TCA.HiddenMeat": "Carne picada",
     "TCA.HiddenMeatInfected": "Carne picada",
     "TCA.Organ_brain": "Cerebro",
-    "TCA.SkullCap": "Bóveda craneal"
+    "TCA.SkullCap": "Bóveda craneal",
+    "TCA.BloodDrawKit": "Kit de extracción de sangre",
+    "TCA.SlideBox": "Caja de portaobjetos",
+    "TCA.BloodStain": "Colorante para sangre",
+    "TCA.BloodSample": "Muestra de sangre",
+    "TCA.BloodSmear": "Frotis de sangre"
 }

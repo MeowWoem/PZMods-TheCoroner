@@ -32,6 +32,62 @@ module TCA
         Tags = base:hasmetal,
     }
 
+    item BloodDrawKit
+    {
+        DisplayName = Blood Collection Kit,
+        DisplayCategory = FirstAid,
+        ItemType = base:drainable,
+        Weight = 0.2,
+        Icon = TCA_BloodDrawKit,
+        Tooltip = Tooltip_TCA_BloodDrawKit,
+        UseDelta = 0.1,
+        UseWhileEquipped = false,
+    }
+
+    item SlideBox
+    {
+        DisplayName = Box of Microscope Slides,
+        DisplayCategory = FirstAid,
+        ItemType = base:drainable,
+        Weight = 0.2,
+        Icon = TCA_SlideBox,
+        Tooltip = Tooltip_TCA_SlideBox,
+        UseDelta = 0.05,
+        UseWhileEquipped = false,
+    }
+
+    item BloodStain
+    {
+        DisplayName = Blood Stain,
+        DisplayCategory = FirstAid,
+        ItemType = base:drainable,
+        Weight = 0.3,
+        Icon = TCA_BloodStain,
+        Tooltip = Tooltip_TCA_BloodStain,
+        UseDelta = 0.05,
+        UseWhileEquipped = false,
+    }
+
+    item BloodSample
+    {
+        DisplayName = Blood Sample,
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.02,
+        Icon = TCA_BloodSample,
+        Tooltip = Tooltip_TCA_BloodSample,
+    }
+
+    item BloodSmear
+    {
+        DisplayName = Blood Smear Slide,
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.01,
+        Icon = TCA_BloodSmear,
+        Tooltip = Tooltip_TCA_BloodSmear,
+    }
+
     item HiddenMeat
     {
         DisplayName = Ground Beef,

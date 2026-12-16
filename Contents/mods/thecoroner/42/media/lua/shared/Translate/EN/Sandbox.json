@@ -43,5 +43,7 @@
     "Sandbox_TheCoroner_BetaBlockerTremorReduction": "Beta blockers: tremor reduction (%)",
     "Sandbox_TheCoroner_BetaBlockerTremorReduction_tooltip": "How much beta blockers (vanilla pills) reduce hand tremor during the autopsy minigame.<br>50 = half as much tremor, 100 = perfectly steady hands, 0 = no effect.",
     "Sandbox_TheCoroner_BetaBlockerDuration": "Beta blockers: duration (in-game hours)",
-    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "How long one dose of beta blockers steadies the hands. Taking another dose restarts the timer."
+    "Sandbox_TheCoroner_BetaBlockerDuration_tooltip": "How long one dose of beta blockers steadies the hands. Taking another dose restarts the timer.",
+    "Sandbox_TheCoroner_LivingBloodTest": "Blood samples from living players",
+    "Sandbox_TheCoroner_LivingBloodTest_tooltip": "Allows players to test their own blood, or that of a consenting player, for the zombie infection. A very recent infection may go unnoticed."
 }

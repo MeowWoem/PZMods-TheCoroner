@@ -2,6 +2,7 @@ require "TCA_Wounds";
 require "TCA_Shared";
 require "TCA_Autopsy";
 require "TCA_Cranial";
+require "TCA_Blood";
 require "TCA_Exam";
 require "TCA_Cannibalism";
 require "TimedActions/TCA_AutopsyResultAction";

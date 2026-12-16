@@ -34,5 +34,11 @@
     "ContextMenu_TCA_ZVVParts": "Взять часть тела",
     "ContextMenu_TCA_Debug": "[ОТЛАДКА]",
     "ContextMenu_TCA_CranialAutopsy": "Провести вскрытие черепа",
-    "ContextMenu_TCA_ShaveHead": "Побрить голову"
+    "ContextMenu_TCA_ShaveHead": "Побрить голову",
+    "ContextMenu_TCA_DrawBlood": "Взять пробу крови",
+    "ContextMenu_TCA_DrawBloodOf": "Взять кровь у %1",
+    "ContextMenu_TCA_DrawOwnBlood": "Взять кровь у себя",
+    "ContextMenu_TCA_BloodAnalysis": "Анализ крови",
+    "ContextMenu_TCA_PrepareSmear": "Подготовить стекло: %1",
+    "ContextMenu_TCA_ExamineSmear": "Изучить стекло: %1"
 }

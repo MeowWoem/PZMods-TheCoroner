@@ -42,5 +42,15 @@
     "Tooltip_TCA_SkullCap": "Sommet d'un crâne, scié lors d'une autopsie crânienne.",
     "Tooltip_TCA_MustShaveHead": "La tête doit d'abord être rasée.",
     "Tooltip_TCA_MustShaveHeadWAFB": "La tête doit d'abord être rasée, au rasoir ou à la tondeuse (voir « %1 »).",
-    "Tooltip_TCA_NeedRazor": "Nécessite un rasoir ou une tondeuse électrique chargée."
+    "Tooltip_TCA_NeedRazor": "Nécessite un rasoir ou une tondeuse électrique chargée.",
+    "Tooltip_TCA_BloodTooOld": "Le sang est trop dégradé pour être prélevé.",
+    "Tooltip_TCA_BloodDrained": "Plus aucun prélèvement possible sur ce corps.",
+    "Tooltip_TCA_NeedBloodKit": "Nécessite un kit de prélèvement sanguin.",
+    "Tooltip_TCA_NeedBloodSample": "Nécessite un échantillon de sang ou une lame de frottis.",
+    "Tooltip_TCA_NeedSlideStain": "Nécessite une boîte de lames de microscope et du colorant sanguin.",
+    "Tooltip_TCA_BloodDrawKit": "Aiguilles et tubes sous vide, pour prélever du sang.",
+    "Tooltip_TCA_SlideBox": "Sert à préparer des frottis sanguins au microscope.",
+    "Tooltip_TCA_BloodStain": "Colore les cellules du sang pour les distinguer au microscope.",
+    "Tooltip_TCA_BloodSample": "S'analyse à un microscope. Se dégrade avec le temps. On peut y voir l'infection zombie, mais aussi une infection bactérienne venue d'une plaie.",
+    "Tooltip_TCA_BloodSmear": "S'examine à un microscope, autant de fois que nécessaire."
 }

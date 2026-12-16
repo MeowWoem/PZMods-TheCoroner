@@ -1,6 +1,7 @@
 require "ISUI/ISToolTipInv";
 require "TCA_BetaBlocker";
 require "TCA_Cranial";
+require "TCA_Blood";
 
 TCA = TCA or {};
 TCA.ItemTooltip = TCA.ItemTooltip or {};
@@ -163,6 +164,31 @@ function T.getBetaLines(character)
     return lines;
 end
 
+function T.isBloodItem(item)
+    local fullType = item:getFullType();
+    return fullType == TCA.Blood.SAMPLE_ITEM or fullType == TCA.Blood.SMEAR_ITEM;
+end
+
+function T.getBloodLines(item)
+    local lines = {};
+    local md = item:getModData();
+    if not md["TCA_B_code"] then
+        return lines;
+    end
+    table.insert(lines, { text = getText("IGUI_TCA_BloodSample", md["TCA_B_code"]), color = T.TEXT });
+    table.insert(lines, { text = getText("IGUI_TCA_BloodOrigin", md["TCA_B_origin"] or getText("IGUI_TCA_BloodOriginCorpse")), color = T.TEXT });
+    if item:getFullType() == TCA.Blood.SAMPLE_ITEM then
+        table.insert(lines, { text = getText("IGUI_TCA_BloodDoses", math.floor(tonumber(md["TCA_B_doses"]) or 0)), color = T.TEXT });
+        if TCA.Blood.getSampleLysis(item) >= 0.6 then
+            table.insert(lines, { text = getText("IGUI_TCA_BloodDegraded"), color = T.BAD });
+        end
+    elseif md["TCA_B_verdict"] then
+        table.insert(lines, { text = getText("IGUI_TCA_BloodVerdict", TCA_BloodUI.getVerdictText(md["TCA_B_verdict"]), md["TCA_B_by"] or "?"), color = T.GOOD });
+        table.insert(lines, { text = getText("IGUI_TCA_BloodCoverage", math.floor(tonumber(md["TCA_B_coverage"]) or 0) .. " %"), color = T.TEXT });
+    end
+    return lines;
+end
+
 function T.getCharacterFor(tooltip)
     local character = nil;
     if tooltip and tooltip.getCharacter then
@@ -183,6 +209,9 @@ function T.getItemLines(item, tooltip)
     end
     if TCA.BetaBlocker.isBetaItem(item) then
         return T.getBetaLines(T.getCharacterFor(tooltip));
+    end
+    if T.isBloodItem(item) then
+        return T.getBloodLines(item);
     end
     if T.isHumanDish(item) then
         return T.getDishLines(item, T.getCharacterFor(tooltip));
@@ -225,7 +254,7 @@ function T.providerEnabled(item)
     if not T.isInventoryItem(item) then
         return false;
     end
-    return item:getFullType() == T.BULLET_ITEM or TCA.BetaBlocker.isBetaItem(item) or T.isBodyItem(item) or T.isHumanDish(item);
+    return item:getFullType() == T.BULLET_ITEM or TCA.BetaBlocker.isBetaItem(item) or T.isBloodItem(item) or T.isBodyItem(item) or T.isHumanDish(item);
 end
 
 function T.providerCallback(ctx)
