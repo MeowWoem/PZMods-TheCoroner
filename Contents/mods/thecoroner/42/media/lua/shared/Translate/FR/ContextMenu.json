@@ -44,5 +44,6 @@
     "ContextMenu_TCA_CleanLens": "Nettoyer l'objectif (saleté : %1)",
     "ContextMenu_TCA_NoSample": "Aucun échantillon de sang",
     "ContextMenu_TCA_ViewCard": "Regarder la carte",
-    "ContextMenu_TCA_ResumeCard": "Reprendre le test"
+    "ContextMenu_TCA_ResumeCard": "Reprendre le test",
+    "ContextMenu_TCA_ReadNotice": "Lire la notice"
 }

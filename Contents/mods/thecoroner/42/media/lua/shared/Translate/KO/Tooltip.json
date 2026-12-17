@@ -57,5 +57,6 @@
     "Tooltip_TCA_NeedGroupKit": "혈액형 판정 카드 키트가 필요합니다.",
     "Tooltip_TCA_BloodGroupKit": "혈액 표본의 혈액형을 알아내는 카드, 시약, 막대입니다.",
     "Tooltip_TCA_BloodGroupCard": "마른 혈액형 카드입니다. 언제든지 다시 판독할 수 있습니다.",
-    "Tooltip_TCA_DrawOwnBlood": "먼저 앉으면 어지러움 위험이 줄어듭니다. 24시간 안에 튜브 3개를 넘게 채혈하면 쇠약해집니다."
+    "Tooltip_TCA_DrawOwnBlood": "먼저 앉으면 어지러움 위험이 줄어듭니다. 24시간 안에 튜브 3개를 넘게 채혈하면 쇠약해집니다.",
+    "Tooltip_TCA_CannotRead": "글을 읽을 수 없습니다."
 }

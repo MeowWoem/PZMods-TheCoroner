@@ -57,5 +57,6 @@
     "Tooltip_TCA_NeedGroupKit": "Requires a blood grouping kit.",
     "Tooltip_TCA_BloodGroupKit": "Cards, reagents and sticks, to find the blood group of a blood sample.",
     "Tooltip_TCA_BloodGroupCard": "Dried blood grouping card. It can be read again at any time.",
-    "Tooltip_TCA_DrawOwnBlood": "Sit down first to lower the risk of feeling unwell. More than 3 tubes in 24 hours leaves you weak."
+    "Tooltip_TCA_DrawOwnBlood": "Sit down first to lower the risk of feeling unwell. More than 3 tubes in 24 hours leaves you weak.",
+    "Tooltip_TCA_CannotRead": "You cannot read."
 }

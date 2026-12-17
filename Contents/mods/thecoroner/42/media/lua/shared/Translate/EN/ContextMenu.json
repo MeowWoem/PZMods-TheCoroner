@@ -44,5 +44,6 @@
     "ContextMenu_TCA_CleanLens": "Clean the lens (dirt: %1)",
     "ContextMenu_TCA_NoSample": "No blood sample",
     "ContextMenu_TCA_ViewCard": "View the card",
-    "ContextMenu_TCA_ResumeCard": "Resume the test"
+    "ContextMenu_TCA_ResumeCard": "Resume the test",
+    "ContextMenu_TCA_ReadNotice": "Read the instructions"
 }

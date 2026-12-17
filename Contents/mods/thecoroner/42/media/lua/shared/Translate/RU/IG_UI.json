@@ -591,5 +591,17 @@
     "IGUI_TCA_BloodXpMax": "нет (навык «Медицина» на максимуме)",
     "IGUI_TCA_MalaiseSick": "Вам плохо после забора крови",
     "IGUI_TCA_MalaiseWeak": "Взято слишком много крови: вы ослабли",
-    "IGUI_TCA_MalaiseFaint": "Вы теряете сознание..."
+    "IGUI_TCA_MalaiseFaint": "Вы теряете сознание...",
+    "IGUI_TCA_NoticeTitle": "Набор для группы крови - Инструкция",
+    "IGUI_TCA_NoticeBlood": "Кровь",
+    "IGUI_TCA_NoticeReagents": "Реагенты",
+    "IGUI_TCA_NoticeMix": "Размешивание",
+    "IGUI_TCA_NoticeRead": "Чтение",
+    "IGUI_TCA_NoticeResult": "Результат",
+    "IGUI_TCA_NoticeClumped": "Комочки: реакция",
+    "IGUI_TCA_NoticeSmooth": "Гладко: нет реакции",
+    "IGUI_TCA_NoticeRock": "Плавно покачивайте карту: реакция пойдёт быстрее.",
+    "IGUI_TCA_NoticeOld": "Старая кровь может сворачиваться сама, даже в контроле.",
+    "IGUI_TCA_CardUnknown": "Вы не знаете этот тест. Прочтите инструкцию из набора или достигните уровня %1 навыка «Медицина».",
+    "IGUI_TCA_CardDryingBlind": "Кровь высыхает"
 }

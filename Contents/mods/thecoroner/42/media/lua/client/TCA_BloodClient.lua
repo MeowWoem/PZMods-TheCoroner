@@ -183,6 +183,15 @@ function C.addGroupOption(context, playerObj, item)
     end
 end
 
+function C.addNoticeOption(context, playerObj)
+    local option = context:addOption(getText("ContextMenu_TCA_ReadNotice"), playerObj, TCA_BloodNoticeUI.open);
+    if not TCA.BloodCard.canReadNotice(playerObj) then
+        C.setTooltip(option, "Tooltip_TCA_CannotRead", true);
+    elseif TCA.isTooDark(playerObj) then
+        C.setTooltip(option, "Tooltip_TCA_TooDark", true);
+    end
+end
+
 function C.onFillInventoryMenu(player, context, items)
     local playerObj = getSpecificPlayer(player);
     local actual = ISInventoryPane.getActualItems(items);
@@ -192,6 +201,10 @@ function C.onFillInventoryMenu(player, context, items)
     local fullType = actual[1]:getFullType();
     if fullType == BL.SAMPLE_ITEM or fullType == TCA.BloodCard.CARD_ITEM then
         C.addGroupOption(context, playerObj, actual[1]);
+        return;
+    end
+    if fullType == TCA.BloodCard.KIT_ITEM then
+        C.addNoticeOption(context, playerObj);
         return;
     end
     if fullType ~= BL.KIT_ITEM or not TCA.Sandbox.isLivingBloodTestAllowed() then

@@ -1,5 +1,6 @@
 require "ISUI/ISPanel";
 require "TCA_BloodCard";
+require "TCA_BloodNoticeUI";
 require "TCA_UIDrag";
 require "TCA_UIScale";
 
@@ -56,10 +57,16 @@ TCA_BloodCardUI.TEXTURES = {
 };
 
 TCA_BloodCardUI.STEP_TEXTS = {
-    blood = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2", "IGUI_TCA_CardHintBlood3" },
-    reagent = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2", "IGUI_TCA_CardHintReagent3" },
-    mix = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2", "IGUI_TCA_CardHintMix3" },
+    blood = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2" },
+    reagent = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2" },
+    mix = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2" },
     read = { "IGUI_TCA_CardRule1", "IGUI_TCA_CardRule2", "IGUI_TCA_CardRule3", "IGUI_TCA_CardRule4" },
+};
+
+TCA_BloodCardUI.CONTROL_TEXTS = {
+    blood = "IGUI_TCA_CardHintBlood3",
+    reagent = "IGUI_TCA_CardHintReagent3",
+    mix = "IGUI_TCA_CardHintMix3",
 };
 
 TCA_BloodCardUI.INSTRUCTIONS = {
@@ -317,6 +324,9 @@ function TCA_BloodCardUI:createChildren()
         self:addChild(button);
         table.insert(self.rhButtons, button);
     end
+    self.noticeButton = TCA_UIScale.button(self, self.panelX, rowY - self.buttonH - gap * 2, self.panelW, self.buttonH, getText("ContextMenu_TCA_ReadNotice"), self, TCA_BloodCardUI.onNotice);
+    self.noticeButton:setEnable(K.canReadNotice(self.character));
+    self:addChild(self.noticeButton);
     gap = 8 * k;
     w = (self.width - 40 * k - gap * 3) / 4;
     self.mainButton = TCA_UIScale.button(self, self.viewX, self.buttonY, w * 2 + gap, self.buttonH, "", self, TCA_BloodCardUI.onMain);
@@ -399,6 +409,11 @@ end
 
 function TCA_BloodCardUI:onClose()
     self.finished = true;
+end
+
+function TCA_BloodCardUI:onNotice()
+    self.held = nil;
+    TCA_BloodNoticeUI.open(self.character);
 end
 
 function TCA_BloodCardUI:onAbo(button)
@@ -675,7 +690,8 @@ function TCA_BloodCardUI:prerender()
     local now = getTimestampMs();
     self.dt = clamp(now - self.lastTime, 0, 200);
     self.lastTime = now;
-    self.paused = isGamePaused();
+    self.paused = isGamePaused() or TCA_BloodNoticeUI.instance ~= nil;
+    self.knows = K.knowsTest(self.character);
     self:updateWaiting();
     if self.stage == "blood" then
         self:updateBlood();
@@ -837,7 +853,9 @@ function TCA_BloodCardUI:drawClock()
     local y = self.viewY + 22 * k;
     self:drawTextCentre(getText("IGUI_TCA_CardTime", math.floor(self.seconds) .. " s"), cx, y, 1, 1, 1, 1, self.fontMedium);
     y = y + self.mediumH + 6 * k;
-    self:drawTextCentre(getText("IGUI_TCA_CardGuide", K.READ_MIN .. " s", K.READ_MAX .. " s"), cx, y, 0.75, 0.75, 0.75, 1, self.fontSmall);
+    if self.knows then
+        self:drawTextCentre(getText("IGUI_TCA_CardGuide", K.READ_MIN .. " s", K.READ_MAX .. " s"), cx, y, 0.75, 0.75, 0.75, 1, self.fontSmall);
+    end
     y = y + self.smallH + 10 * k;
     if self:hasGauge() then
         local total = K.READ_MAX + K.DRY_SPAN;
@@ -874,7 +892,7 @@ function TCA_BloodCardUI:getMessage()
         if self.paused then
             return "IGUI_TCA_CardPaused", PLAIN;
         elseif self.seconds > K.READ_MAX then
-            return "IGUI_TCA_CardDrying", BAD;
+            return self.knows and "IGUI_TCA_CardDrying" or "IGUI_TCA_CardDryingBlind", BAD;
         elseif self.rocking < 0.4 then
             return "IGUI_TCA_CardRockMore", PLAIN;
         end
@@ -893,7 +911,7 @@ function TCA_BloodCardUI:drawMessage()
 end
 
 function TCA_BloodCardUI:isToolShown()
-    if not self:getIsVisible() then
+    if not self:getIsVisible() or TCA_BloodNoticeUI.instance then
         return false;
     end
     local ready = self.stage == "blood" or (self.stage == "reagent" and self.held ~= nil) or (self.stage == "mix" and self.hasStick == true);
@@ -967,7 +985,7 @@ end
 Events.OnTick.Add(TCA_BloodCardUI.onTickHideCursor);
 Events.OnTickEvenPaused.Add(TCA_BloodCardUI.onTickHideCursor);
 
-function TCA_BloodCardUI:splitWords(text)
+function TCA_BloodCardUI.splitWords(text)
     local words = {};
     for word in string.gmatch(text, "%S+") do
         table.insert(words, word);
@@ -983,7 +1001,7 @@ function TCA_BloodCardUI:getWrapped(text, width)
     local tm = getTextManager();
     local lines = {};
     local line = "";
-    local words = self:splitWords(text);
+    local words = TCA_BloodCardUI.splitWords(text);
     for i = 1, #words do
         local longer = words[i];
         if line ~= "" then
@@ -1017,24 +1035,31 @@ function TCA_BloodCardUI:drawPanel()
     if self.stage == "view" then
         y = self:drawWrapped(getText("IGUI_TCA_CardReading", TCA_BloodCardUI.getReadingText(self.reading), self.by or "?"), y, 1);
         y = self:drawWrapped(getText("IGUI_TCA_CardConcluded", math.floor(self.seconds) .. " s"), y, 0.8);
-        if self.seconds > K.READ_MAX then
+        if self.seconds > K.READ_MAX and self.knows then
             y = self:drawWrapped(getText("IGUI_TCA_CardDried"), y, 0.95);
         end
         self:drawRules(y);
         return;
     end
-    if self.stage == "mix" and self.hasStick then
+    if self.stage == "mix" and self.hasStick and self.knows then
         y = self:drawWrapped(self:getStickText(), y, 1);
     end
     if self.stage == "done" then
         self:drawRules(y);
     else
         local texts = TCA_BloodCardUI.STEP_TEXTS[self.stage];
-        for i = 1, #texts do
-            y = self:drawWrapped(getText(texts[i]), y, 0.78);
+        if self.knows then
+            for i = 1, #texts do
+                y = self:drawWrapped(getText(texts[i]), y, 0.78);
+            end
+        else
+            y = self:drawUnknown(y);
+        end
+        if TCA_BloodCardUI.CONTROL_TEXTS[self.stage] then
+            y = self:drawWrapped(getText(TCA_BloodCardUI.CONTROL_TEXTS[self.stage]), y, 0.6);
         end
     end
-    if self.lysis >= K.AUTO_LYSIS then
+    if self.lysis >= K.AUTO_LYSIS and self.knows then
         y = self:drawWrapped(getText("IGUI_TCA_CardOldBlood"), y, 0.95);
     end
     if TCA_Client.isDebug() then
@@ -1042,7 +1067,15 @@ function TCA_BloodCardUI:drawPanel()
     end
 end
 
+function TCA_BloodCardUI:drawUnknown(y)
+    return self:drawWrapped(getText("IGUI_TCA_CardUnknown", K.KNOW_LEVEL), y, 0.95);
+end
+
 function TCA_BloodCardUI:drawRules(y)
+    if not self.knows then
+        self:drawUnknown(y);
+        return;
+    end
     local texts = TCA_BloodCardUI.STEP_TEXTS.read;
     for i = 1, #texts do
         y = self:drawWrapped(getText(texts[i]), y, 0.65);
@@ -1131,6 +1164,9 @@ function TCA_BloodCardUI:drawReport()
 end
 
 function TCA_BloodCardUI:closeSilently()
+    if TCA_BloodNoticeUI.instance then
+        TCA_BloodNoticeUI.instance:closeSilently();
+    end
     self:saveProgress();
     self:setCapture(false);
     self:setVisible(false);

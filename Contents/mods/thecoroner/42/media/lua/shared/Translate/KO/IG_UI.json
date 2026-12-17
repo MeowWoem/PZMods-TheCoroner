@@ -591,5 +591,17 @@
     "IGUI_TCA_BloodXpMax": "없음 (의료 최대 레벨)",
     "IGUI_TCA_MalaiseSick": "채혈 후 몸이 좋지 않습니다",
     "IGUI_TCA_MalaiseWeak": "혈액을 너무 많이 채취해 기운이 없습니다",
-    "IGUI_TCA_MalaiseFaint": "의식을 잃습니다..."
+    "IGUI_TCA_MalaiseFaint": "의식을 잃습니다...",
+    "IGUI_TCA_NoticeTitle": "혈액형 판정 키트 - 사용 설명서",
+    "IGUI_TCA_NoticeBlood": "혈액",
+    "IGUI_TCA_NoticeReagents": "시약",
+    "IGUI_TCA_NoticeMix": "섞기",
+    "IGUI_TCA_NoticeRead": "판독",
+    "IGUI_TCA_NoticeResult": "결과",
+    "IGUI_TCA_NoticeClumped": "덩어리: 반응 있음",
+    "IGUI_TCA_NoticeSmooth": "매끈함: 반응 없음",
+    "IGUI_TCA_NoticeRock": "카드를 부드럽게 기울이면 반응이 빨라집니다.",
+    "IGUI_TCA_NoticeOld": "오래된 혈액은 대조 칸에서도 저절로 덩어리질 수 있습니다.",
+    "IGUI_TCA_CardUnknown": "이 검사를 모릅니다. 키트의 설명서를 읽거나 의료 레벨 %1에 도달하세요.",
+    "IGUI_TCA_CardDryingBlind": "혈액이 마르는 중"
 }

@@ -44,5 +44,6 @@
     "ContextMenu_TCA_CleanLens": "Протереть объектив (грязь: %1)",
     "ContextMenu_TCA_NoSample": "Нет пробы крови",
     "ContextMenu_TCA_ViewCard": "Посмотреть карту",
-    "ContextMenu_TCA_ResumeCard": "Продолжить тест"
+    "ContextMenu_TCA_ResumeCard": "Продолжить тест",
+    "ContextMenu_TCA_ReadNotice": "Прочитать инструкцию"
 }

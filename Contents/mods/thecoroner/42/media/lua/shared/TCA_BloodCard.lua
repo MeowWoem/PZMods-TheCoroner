@@ -44,9 +44,30 @@ K.XP = 15;
 K.STAGES = { blood = true, reagent = true, mix = true, read = true };
 K.ABO = { A = true, B = true, AB = true, O = true };
 K.KEY_STATE = "TCA_B_state";
+K.KEY_NOTICE = "TCA_BloodNotice";
+K.KNOW_LEVEL = 4;
 
 local function clamp(v, lo, hi)
     return math.max(lo, math.min(hi, v));
+end
+
+function K.knowsTest(character)
+    return character:getPerkLevel(Perks.Doctor) >= K.KNOW_LEVEL or character:getModData()[K.KEY_NOTICE] == true;
+end
+
+function K.canReadNotice(character)
+    return not character:hasTrait(CharacterTrait.ILLITERATE);
+end
+
+function K.learnNotice(character)
+    local md = character:getModData();
+    if md[K.KEY_NOTICE] == true then
+        return;
+    end
+    md[K.KEY_NOTICE] = true;
+    if isClient() then
+        character:transmitModData();
+    end
 end
 
 function K.newWells()

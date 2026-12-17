@@ -57,5 +57,6 @@
     "Tooltip_TCA_NeedGroupKit": "Requer um kit de cartões de grupo sanguíneo.",
     "Tooltip_TCA_BloodGroupKit": "Cartões, reagentes e palitos para descobrir o grupo sanguíneo de uma amostra de sangue.",
     "Tooltip_TCA_BloodGroupCard": "Cartão de grupo sanguíneo seco. Pode ser lido de novo a qualquer momento.",
-    "Tooltip_TCA_DrawOwnBlood": "Senta-te primeiro para reduzir o risco de mal-estar. Mais de 3 tubos em 24 horas enfraquecem."
+    "Tooltip_TCA_DrawOwnBlood": "Senta-te primeiro para reduzir o risco de mal-estar. Mais de 3 tubos em 24 horas enfraquecem.",
+    "Tooltip_TCA_CannotRead": "Não sabes ler."
 }

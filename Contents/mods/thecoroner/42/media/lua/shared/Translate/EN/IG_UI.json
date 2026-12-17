@@ -591,5 +591,17 @@
     "IGUI_TCA_BloodXpMax": "none (First Aid is at its maximum)",
     "IGUI_TCA_MalaiseSick": "You feel unwell after the blood draw",
     "IGUI_TCA_MalaiseWeak": "Too much blood drawn: you feel weak",
-    "IGUI_TCA_MalaiseFaint": "You pass out..."
+    "IGUI_TCA_MalaiseFaint": "You pass out...",
+    "IGUI_TCA_NoticeTitle": "Blood grouping kit - Instructions for use",
+    "IGUI_TCA_NoticeBlood": "Blood",
+    "IGUI_TCA_NoticeReagents": "Reagents",
+    "IGUI_TCA_NoticeMix": "Stirring",
+    "IGUI_TCA_NoticeRead": "Reading",
+    "IGUI_TCA_NoticeResult": "Result",
+    "IGUI_TCA_NoticeClumped": "Clumps: reaction",
+    "IGUI_TCA_NoticeSmooth": "Smooth: no reaction",
+    "IGUI_TCA_NoticeRock": "Rock the card gently: the reaction goes faster.",
+    "IGUI_TCA_NoticeOld": "Old blood can clump on its own, even in the control.",
+    "IGUI_TCA_CardUnknown": "You do not know this test. Read the instructions in the kit, or reach First Aid level %1.",
+    "IGUI_TCA_CardDryingBlind": "The blood is drying"
 }
