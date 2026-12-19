@@ -12,10 +12,10 @@ TCA_BloodNoticeUI.WELL_R = 17;
 TCA_BloodNoticeUI.CLUMPS = 12;
 
 TCA_BloodNoticeUI.STEPS = {
-    { title = "IGUI_TCA_NoticeBlood", lines = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2" } },
-    { title = "IGUI_TCA_NoticeReagents", lines = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2" } },
-    { title = "IGUI_TCA_NoticeMix", lines = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2" } },
-    { title = "IGUI_TCA_NoticeRead", lines = { "IGUI_TCA_NoticeRock", "IGUI_TCA_CardGuide", "IGUI_TCA_CardRule3", "IGUI_TCA_NoticeOld" } },
+    { title = "IGUI_TCA_KitNoticeBlood", lines = { "IGUI_TCA_CardHintBlood1", "IGUI_TCA_CardHintBlood2" } },
+    { title = "IGUI_TCA_KitNoticeReagents", lines = { "IGUI_TCA_CardHintReagent1", "IGUI_TCA_CardHintReagent2" } },
+    { title = "IGUI_TCA_KitNoticeMix", lines = { "IGUI_TCA_CardHintMix1", "IGUI_TCA_CardHintMix2" } },
+    { title = "IGUI_TCA_KitNoticeRead", lines = { "IGUI_TCA_KitNoticeRock", "IGUI_TCA_CardGuide", "IGUI_TCA_CardRule3", "IGUI_TCA_KitNoticeOld" } },
 };
 
 TCA_BloodNoticeUI.RESULTS = {
@@ -114,11 +114,11 @@ function TCA_BloodNoticeUI:drawResults()
     local y = self.viewY;
     local row = TCA_BloodNoticeUI.WELL_R * 2.32 * k + 7 * k;
     self:drawRect(x - 12 * k, y, 1, self.buttonY - y - 12 * k, 1, 0.7, 0.69, 0.63);
-    self:drawInk(getText("IGUI_TCA_NoticeResult"), x, y, self.fontMedium);
+    self:drawInk(getText("IGUI_TCA_KitNoticeResult"), x, y, self.fontMedium);
     y = y + self.mediumH + 8 * k;
     for i, clumped in ipairs({ true, false }) do
         self:drawWell(x + 20 * k, y + row / 2, clumped);
-        self:drawInk(getText(clumped and "IGUI_TCA_NoticeClumped" or "IGUI_TCA_NoticeSmooth"), x + 48 * k, y + (row - self.smallH) / 2, self.fontSmall);
+        self:drawInk(getText(clumped and "IGUI_TCA_KitNoticeClumped" or "IGUI_TCA_KitNoticeSmooth"), x + 48 * k, y + (row - self.smallH) / 2, self.fontSmall);
         y = y + row;
     end
     y = y + 8 * k;
@@ -143,7 +143,7 @@ end
 function TCA_BloodNoticeUI:prerender()
     TCA_UIDrag.update(self);
     ISPanel.prerender(self);
-    self:drawTextCentre(getText("IGUI_TCA_NoticeTitle"), self.width / 2, self.titleY, 0.1, 0.11, 0.16, 1, self.fontMedium);
+    self:drawTextCentre(getText("IGUI_TCA_KitNoticeTitle"), self.width / 2, self.titleY, 0.1, 0.11, 0.16, 1, self.fontMedium);
     self:drawRect(self.margin, self.viewY - 7 * self.k, self.width - self.margin * 2, 1, 1, 0.45, 0.45, 0.45);
 end
 
