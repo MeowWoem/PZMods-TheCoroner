@@ -52,6 +52,7 @@ function TCA_DrawBloodAction:update()
 end
 
 function TCA_DrawBloodAction:start()
+    self.sound = self.character:playSound("TCA_BloodDraw");
     if self:isSelf() then
         self:setActionAnim(CharacterActionAnims.Bandage);
         self:setAnimVariable("BandageType", "LeftArm");
@@ -63,11 +64,20 @@ function TCA_DrawBloodAction:start()
     end
 end
 
+function TCA_DrawBloodAction:endSound()
+    if self.sound and self.character:getEmitter():isPlaying(self.sound) then
+        self.character:stopOrTriggerSound(self.sound);
+    end
+    self.sound = nil;
+end
+
 function TCA_DrawBloodAction:stop()
+    self:endSound();
     ISBaseTimedAction.stop(self);
 end
 
 function TCA_DrawBloodAction:perform()
+    self:endSound();
     ISBaseTimedAction.perform(self);
 end
 

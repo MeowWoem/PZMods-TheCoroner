@@ -1,5 +1,6 @@
 require "ISUI/ISPanel";
 require "TCA_Blood";
+require "TCA_BloodSound";
 require "TCA_UIDrag";
 require "TCA_UIScale";
 
@@ -57,6 +58,7 @@ TCA_BloodUI.PIPETTE_TIP_Y = 0.96875;
 TCA_BloodUI.PIPETTE_LIFT = 18;
 TCA_BloodUI.DROP_SIZE = 11;
 TCA_BloodUI.DROP_MS = 320;
+TCA_BloodUI.SMEAR_SOUND_MS = 1500;
 
 TCA_BloodUI.PACE_SMOOTH_MS = 120;
 TCA_BloodUI.PACE_START_MS = 180;
@@ -87,6 +89,7 @@ TCA_BloodUI.TEXTURES = {
 };
 
 local BL = TCA.Blood;
+local BS = TCA.BloodSound;
 
 local GREEN = { r = 0.16, g = 0.5, b = 0.22 };
 local RED = { r = 0.5, g = 0.14, b = 0.12 };
@@ -123,6 +126,7 @@ function TCA_BloodUI:initialise()
     self.finished = false;
     self.lastTime = getTimestampMs();
     self.openTime = self.lastTime;
+    self.snd = BS.new(self.character);
     self.xpTexts = {};
     self.dt = 0;
     self.focus = BL.readFocus(self.square);
@@ -266,6 +270,7 @@ function TCA_BloodUI:conclude(verdict)
         return;
     end
     self.verdict = verdict;
+    BS.play(self.snd, BS.WRITE);
     if verdict == "inconclusive" then
         self.infectionStage = 0;
         self.bactStage = 0;
@@ -586,6 +591,7 @@ function TCA_BloodUI:onMouseUp(x, y)
 end
 
 function TCA_BloodUI:toggleMark(cell, kind)
+    BS.play(self.snd, BS.MARK);
     if self.marks[cell] == kind then
         self.marks[cell] = nil;
     else
@@ -684,12 +690,26 @@ function TCA_BloodUI:getInstructionKey()
     return nil;
 end
 
+function TCA_BloodUI:updateSound(before)
+    local travel = self.progress - before;
+    local speed = 0;
+    if self.dt > 0 then
+        speed = clamp(travel * TCA_BloodUI.SMEAR_SOUND_MS / self.dt, 0, 1);
+    end
+    BS.loop(self.snd, BS.SMEAR, travel > 0.0001, 0.45 + 0.55 * speed, self.dt);
+    BS.dripping(self.snd, self.staining and not isGamePaused(), self.openTime, TCA_BloodUI.DROP_MS);
+    if self.stage == "scope" then
+        BS.focus(self.snd, self.focusTarget);
+    end
+end
+
 function TCA_BloodUI:prerender()
     TCA_UIDrag.update(self);
     ISPanel.prerender(self);
     local now = getTimestampMs();
     self.dt = clamp(now - self.lastTime, 0, 200);
     self.lastTime = now;
+    local before = self.progress;
     if self.stage == "smear" then
         self:updateSmear();
     elseif self.stage == "stain" then
@@ -699,6 +719,7 @@ function TCA_BloodUI:prerender()
     elseif self.stage == "scope" then
         self:updateScope();
     end
+    self:updateSound(before);
     self:drawTextCentre(getText("IGUI_TCA_BloodTitle"), self.width / 2, self.titleY, 1, 1, 1, 1, self.fontMedium);
     local key = self:getInstructionKey();
     if key then
@@ -1300,6 +1321,7 @@ function TCA_BloodUI:drawReport()
 end
 
 function TCA_BloodUI:closeSilently()
+    BS.close(self.snd);
     local dirt = self.dirt;
     if self.data then
         dirt = dirt + BL.DIRT_PER_USE;

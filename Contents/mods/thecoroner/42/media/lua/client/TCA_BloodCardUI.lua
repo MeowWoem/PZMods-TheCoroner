@@ -1,5 +1,6 @@
 require "ISUI/ISPanel";
 require "TCA_BloodCard";
+require "TCA_BloodSound";
 require "TCA_BloodNoticeUI";
 require "TCA_UIDrag";
 require "TCA_UIScale";
@@ -23,6 +24,7 @@ TCA_BloodCardUI.ROCK_RANGE = 16;
 TCA_BloodCardUI.ROCK_SPEED = 0.12;
 TCA_BloodCardUI.ROCK_SMOOTH_MS = 350;
 TCA_BloodCardUI.DROP_MS = 320;
+TCA_BloodCardUI.STIR_SOUND_MS = 120;
 TCA_BloodCardUI.BOTTLE_W = 54;
 TCA_BloodCardUI.BOTTLE_H = 108;
 TCA_BloodCardUI.HELD_LIFT = 20;
@@ -79,6 +81,7 @@ TCA_BloodCardUI.INSTRUCTIONS = {
 TCA_BloodCardUI.NEXT_STAGE = { blood = "reagent", reagent = "mix", mix = "read" };
 
 local BL = TCA.Blood;
+local BS = TCA.BloodSound;
 local K = TCA.BloodCard;
 
 local GOOD = { r = 0.35, g = 0.95, b = 0.45 };
@@ -135,6 +138,7 @@ function TCA_BloodCardUI:initialise()
     self.finished = false;
     self.lastTime = getTimestampMs();
     self.openTime = self.lastTime;
+    self.snd = BS.new(self.character);
     self.dt = 0;
     self.rockX = 0;
     self.rockY = 0;
@@ -398,6 +402,7 @@ function TCA_BloodCardUI:canContinue()
 end
 
 function TCA_BloodCardUI:setStage(stage)
+    self:dropBottle();
     self.stage = stage;
     self.pouring = nil;
     self.stirring = nil;
@@ -448,6 +453,7 @@ function TCA_BloodCardUI:conclude(reading)
         return;
     end
     self.reading = reading;
+    BS.play(self.snd, BS.WRITE);
     self.frozen = self:getAllClumps();
     self.faults = K.encodeFaults(self.wells);
     self.early = K.isTooEarly(self.react, self.frozen);
@@ -561,13 +567,21 @@ function TCA_BloodCardUI:pressBlood(x, y)
     self:setCapture(true);
 end
 
+function TCA_BloodCardUI:dropBottle()
+    if self.held then
+        self.held = nil;
+        BS.play(self.snd, BS.BOTTLE_PUT);
+    end
+end
+
 function TCA_BloodCardUI:pressReagent(x, y)
     local bottle = self:findBottleAt(x, y);
     if bottle then
         if self.held == bottle then
-            self.held = nil;
+            self:dropBottle();
         else
             self.held = bottle;
+            BS.play(self.snd, BS.BOTTLE_TAKE);
         end
         return;
     end
@@ -576,6 +590,7 @@ function TCA_BloodCardUI:pressReagent(x, y)
         K.addReagent(self.wells[index], self.held);
         self.dropWell = index;
         self.dropTime = getTimestampMs();
+        BS.dropLater(self.snd, TCA_BloodCardUI.DROP_MS);
         self:updateMainButton();
     end
 end
@@ -617,7 +632,7 @@ end
 
 function TCA_BloodCardUI:onRightMouseUp(x, y)
     if self.stage == "reagent" then
-        self.held = nil;
+        self:dropBottle();
     elseif self.stage == "mix" and not self.stirring then
         self.hasStick = false;
         self.stick = K.newStick();
@@ -651,6 +666,7 @@ function TCA_BloodCardUI:updateMix()
     end
     local well = self.wells[self.stirring];
     local travel = math.min(self.wellR, math.sqrt(dx * dx + dy * dy));
+    self.stirTravel = travel;
     well.mixed = math.min(1, well.mixed + travel / (self.wellR * TCA_BloodCardUI.STIR_TURNS));
     K.dipStick(self.stick, well);
     self:updateMainButton();
@@ -679,6 +695,17 @@ function TCA_BloodCardUI:updateRead()
     end
 end
 
+function TCA_BloodCardUI:updateSound()
+    local speed = 0;
+    if self.dt > 0 then
+        speed = clamp(self.stirTravel / self.wellR * TCA_BloodCardUI.STIR_SOUND_MS / self.dt, 0, 1);
+    end
+    BS.loop(self.snd, BS.STIR, self.stirTravel > 0, 0.4 + 0.6 * speed, self.dt);
+    local pouring = self.stage == "blood" and self.pouring ~= nil and not self.paused and self:isToolShown();
+    BS.dripping(self.snd, pouring, self.openTime, TCA_BloodCardUI.DROP_MS);
+    BS.updateDelayed(self.snd);
+end
+
 function TCA_BloodCardUI:hasGauge()
     return self.level >= TCA_BloodCardUI.GAUGE_LEVEL;
 end
@@ -695,6 +722,7 @@ function TCA_BloodCardUI:prerender()
     self.paused = isGamePaused();
     self.knows = K.knowsTest(self.character);
     self:updateWaiting();
+    self.stirTravel = 0;
     if self.stage == "blood" then
         self:updateBlood();
     elseif self.stage == "mix" then
@@ -702,6 +730,7 @@ function TCA_BloodCardUI:prerender()
     elseif self.stage == "read" and not self.paused then
         self:updateRead();
     end
+    self:updateSound();
     self:drawTextCentre(getText("IGUI_TCA_CardTitle", self.code), self.width / 2, self.titleY, 1, 1, 1, 1, self.fontMedium);
     local key = TCA_BloodCardUI.INSTRUCTIONS[self.stage];
     if key then
@@ -1166,6 +1195,7 @@ function TCA_BloodCardUI:drawReport()
 end
 
 function TCA_BloodCardUI:closeSilently()
+    BS.close(self.snd);
     if TCA_BloodNoticeUI.instance then
         TCA_BloodNoticeUI.instance:onClose();
     end

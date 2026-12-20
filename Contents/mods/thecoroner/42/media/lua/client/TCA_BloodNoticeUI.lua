@@ -1,5 +1,6 @@
 require "ISUI/ISPanel";
 require "TCA_BloodCard";
+require "TCA_BloodSound";
 require "TCA_UIDrag";
 require "TCA_UIScale";
 
@@ -220,6 +221,7 @@ function TCA_BloodNoticeUI.open(character)
     ui:addToUIManager();
     ui:bringToTop();
     TCA_BloodNoticeUI.instance = ui;
+    TCA.Sound.play(character, TCA.BloodSound.PAGE);
     return ui;
 end
 

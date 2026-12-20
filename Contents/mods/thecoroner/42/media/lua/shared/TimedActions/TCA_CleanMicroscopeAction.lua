@@ -21,15 +21,25 @@ function TCA_CleanMicroscopeAction:update()
 end
 
 function TCA_CleanMicroscopeAction:start()
+    self.sound = self.character:playSound("TCA_LensWipe");
     self:setActionAnim("Loot");
     self:setAnimVariable("LootPosition", "Mid");
 end
 
+function TCA_CleanMicroscopeAction:endSound()
+    if self.sound and self.character:getEmitter():isPlaying(self.sound) then
+        self.character:stopOrTriggerSound(self.sound);
+    end
+    self.sound = nil;
+end
+
 function TCA_CleanMicroscopeAction:stop()
+    self:endSound();
     ISBaseTimedAction.stop(self);
 end
 
 function TCA_CleanMicroscopeAction:perform()
+    self:endSound();
     ISBaseTimedAction.perform(self);
 end
 

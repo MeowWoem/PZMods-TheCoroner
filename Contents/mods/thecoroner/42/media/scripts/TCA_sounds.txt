@@ -278,4 +278,149 @@ module TCA
             volume = 0.8,
         }
     }
+
+    sound TCA_BloodDrop
+    {
+        category = Item,
+        is3D = false,
+        clip
+        {
+            file = media/sound/tca/blood_drop_01.ogg,
+            volume = 0.35,
+        }
+        clip
+        {
+            file = media/sound/tca/blood_drop_02.ogg,
+            volume = 0.35,
+        }
+        clip
+        {
+            file = media/sound/tca/blood_drop_03.ogg,
+            volume = 0.35,
+        }
+    }
+
+    sound TCA_FocusClick
+    {
+        category = Item,
+        is3D = false,
+        clip
+        {
+            file = media/sound/tca/focus_click_01.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_02.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_03.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_04.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_05.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_06.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_07.ogg,
+            volume = 0.3,
+        }
+        clip
+        {
+            file = media/sound/tca/focus_click_08.ogg,
+            volume = 0.3,
+        }
+    }
+
+    sound TCA_BottleTake
+    {
+        category = Item,
+        is3D = false,
+        clip
+        {
+            file = media/sound/tca/bottle_take_01.ogg,
+            volume = 0.45,
+        }
+        clip
+        {
+            file = media/sound/tca/bottle_take_02.ogg,
+            volume = 0.45,
+        }
+    }
+
+    sound TCA_BottlePut
+    {
+        category = Item,
+        is3D = false,
+        clip
+        {
+            file = media/sound/tca/bottle_put_01.ogg,
+            volume = 0.45,
+        }
+        clip
+        {
+            file = media/sound/tca/bottle_put_02.ogg,
+            volume = 0.45,
+        }
+    }
+
+    sound TCA_SmearLoop
+    {
+        category = Item,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/tca/smear_loop.ogg,
+            volume = 0.6,
+        }
+    }
+
+    sound TCA_StirLoop
+    {
+        category = Item,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/tca/stir_loop.ogg,
+            volume = 0.8,
+        }
+    }
+
+    sound TCA_BloodDraw
+    {
+        category = Item,
+        clip
+        {
+            file = media/sound/tca/blood_draw_01.ogg,
+            volume = 0.7,
+            distanceMax = 12,
+        }
+    }
+
+    sound TCA_LensWipe
+    {
+        category = Item,
+        clip
+        {
+            file = media/sound/tca/lens_wipe_01.ogg,
+            volume = 0.35,
+            distanceMax = 12,
+        }
+    }
 }
