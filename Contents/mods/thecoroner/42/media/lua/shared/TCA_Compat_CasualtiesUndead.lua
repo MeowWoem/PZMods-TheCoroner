@@ -286,6 +286,21 @@ function X.hasAnyCondition(conditions, ids)
     return false;
 end
 
+function X.sepsisLevel(character)
+    local conditions = X.getTable(character:getModData(), "CU_Cond") or {};
+    if conditions.septic_shock ~= nil then
+        return 1;
+    end
+    if conditions.sepsis == nil then
+        return 0;
+    end
+    local severity = 0;
+    if type(conditions.sepsis) == "table" then
+        severity = math.max(0, math.min(1, tonumber(conditions.sepsis.sev) or 0));
+    end
+    return 0.35 + 0.4 * severity;
+end
+
 function X.deathCause(character)
     local md = character:getModData();
     if X.isRecentOverdose(md) then
@@ -451,6 +466,7 @@ TCA.Wounds.registerProvider({
     lethal = X.LETHAL_WOUNDS,
     snapshot = X.snapshot,
     deathCause = X.deathCause,
+    sepsisLevel = X.sepsisLevel,
     invent = X.invent,
     organPathology = X.organPathology,
     keepWornItem = X.keepWornItem,

@@ -25,5 +25,11 @@
     "TCA_Forensics2": "Coroner’s notes: timeline of death",
     "TCA_Forensics3": "Coroner’s notes: cold and special cases",
     "TCA_MakeDigitalThermometer": "Make Digital Thermometer",
+    "TCA_ForgeHypodermicNeedle": "Forge Blood Collection Needle",
+    "TCA_MakeBloodDrawKit": "Make Blood Collection Kit",
+    "TCA_MakeSlides_Molten": "Make Microscope Slides from Molten Glass",
+    "TCA_MakeSlides_Panel": "Cut Microscope Slides from a Glass Pane",
+    "TCA_MakeBloodStain_Ink": "Make Blood Stain from Ink",
+    "TCA_MakeBloodStain_Berries": "Make Blood Stain from Berries",
     "TCA_MakeOscillatingSaw": "Convert Electric Shears into an Oscillating Saw"
 }

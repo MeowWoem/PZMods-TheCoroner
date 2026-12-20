@@ -412,7 +412,6 @@ function TCA_BloodCardUI:onClose()
 end
 
 function TCA_BloodCardUI:onNotice()
-    self.held = nil;
     TCA_BloodNoticeUI.open(self.character);
 end
 
@@ -690,7 +689,10 @@ function TCA_BloodCardUI:prerender()
     local now = getTimestampMs();
     self.dt = clamp(now - self.lastTime, 0, 200);
     self.lastTime = now;
-    self.paused = isGamePaused() or TCA_BloodNoticeUI.instance ~= nil;
+    if TCA_BloodNoticeUI.instance then
+        TCA_BloodNoticeUI.instance:bringToTop();
+    end
+    self.paused = isGamePaused();
     self.knows = K.knowsTest(self.character);
     self:updateWaiting();
     if self.stage == "blood" then
@@ -911,7 +913,7 @@ function TCA_BloodCardUI:drawMessage()
 end
 
 function TCA_BloodCardUI:isToolShown()
-    if not self:getIsVisible() or TCA_BloodNoticeUI.instance then
+    if not self:getIsVisible() or TCA_BloodNoticeUI.isUnderMouse() then
         return false;
     end
     local ready = self.stage == "blood" or (self.stage == "reagent" and self.held ~= nil) or (self.stage == "mix" and self.hasStick == true);
@@ -1165,7 +1167,7 @@ end
 
 function TCA_BloodCardUI:closeSilently()
     if TCA_BloodNoticeUI.instance then
-        TCA_BloodNoticeUI.instance:closeSilently();
+        TCA_BloodNoticeUI.instance:onClose();
     end
     self:saveProgress();
     self:setCapture(false);

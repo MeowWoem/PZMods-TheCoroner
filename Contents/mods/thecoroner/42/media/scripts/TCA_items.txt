@@ -45,6 +45,17 @@ module TCA
         UseWhileEquipped = false,
     }
 
+    item HypodermicNeedle
+    {
+        DisplayName = Blood Collection Needle,
+        DisplayCategory = FirstAid,
+        ItemType = base:normal,
+        Weight = 0.01,
+        Icon = TCA_HypodermicNeedle,
+        Tooltip = Tooltip_TCA_HypodermicNeedle,
+        WorldStaticModel = Base.Needle_Forged,
+    }
+
     item SlideBox
     {
         DisplayName = Box of Microscope Slides,

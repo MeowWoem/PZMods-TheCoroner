@@ -49,6 +49,7 @@
     "Tooltip_TCA_NeedBloodSample": "Requiere una muestra de sangre o un frotis.",
     "Tooltip_TCA_NeedSlideStain": "Requiere una caja de portaobjetos y colorante para sangre.",
     "Tooltip_TCA_BloodDrawKit": "Agujas y tubos de vacío para extraer sangre.",
+    "Tooltip_TCA_HypodermicNeedle": "Aguja hueca de acero, lo bastante fina para encontrar una vena. Sirve para fabricar un kit de extracción de sangre.",
     "Tooltip_TCA_SlideBox": "Sirve para preparar frotis de sangre en un microscopio.",
     "Tooltip_TCA_BloodStain": "Tiñe las células de la sangre para distinguirlas al microscopio.",
     "Tooltip_TCA_BloodSample": "Se puede analizar en un microscopio. Se degrada con el tiempo. En ella se puede ver la infección zombi y también una infección bacteriana causada por una herida. Clic derecho para hallar el grupo sanguíneo con un kit de tarjetas.",

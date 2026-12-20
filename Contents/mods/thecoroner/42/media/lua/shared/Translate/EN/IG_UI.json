@@ -603,5 +603,10 @@
     "IGUI_TCA_KitNoticeRock": "Rock the card gently: the reaction goes faster.",
     "IGUI_TCA_KitNoticeOld": "Old blood can clump on its own, even in the control.",
     "IGUI_TCA_CardUnknown": "You do not know this test. Read the instructions in the kit, or reach First Aid level %1.",
-    "IGUI_TCA_CardDryingBlind": "The blood is drying"
+    "IGUI_TCA_CardDryingBlind": "The blood is drying",
+    "IGUI_TCA_BloodLocal": "Bacterial infection (wound)",
+    "IGUI_TCA_BloodSepsis": "Septicemia",
+    "IGUI_TCA_BloodBothSepsis": "Zombie + septicemia",
+    "IGUI_TCA_BloodCell_toxic": "Toxic neutrophil",
+    "IGUI_TCA_BloodSepsisGuide": "Bacteria alone: infected wound. Bacteria and toxic neutrophils: septicemia."
 }

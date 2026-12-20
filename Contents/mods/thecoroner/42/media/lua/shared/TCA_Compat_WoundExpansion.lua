@@ -9,6 +9,8 @@ local X = TCA.Compat.WoundExpansion;
 X.MOD_ID = "WoundExpansion";
 X.ROOT_KEY = "WoundExp";
 X.FROSTBITE = "Frostbite";
+X.SEPTIC_FEVER = "SepticFever";
+X.SEPTIC_FULL_MINUTES = 1440;
 
 X.WOUND_KINDS = {
     Abrasion = "abrasion",
@@ -186,6 +188,22 @@ function X.snapshot(player, list)
     end
 end
 
+function X.sepsisLevel(character)
+    local root = X.getRoot(character);
+    if not root then
+        return 0;
+    end
+    local level = 0;
+    for _, entry in pairs(root.parts) do
+        local fever = type(entry) == "table" and type(entry.conditions) == "table" and entry.conditions[X.SEPTIC_FEVER];
+        if fever then
+            local untreated = type(fever) == "table" and tonumber(fever.untreated) or 0;
+            level = math.max(level, 0.35 + 0.65 * math.min(1, untreated / X.SEPTIC_FULL_MINUTES));
+        end
+    end
+    return level;
+end
+
 function X.deathCause(character)
     local root = X.getRoot(character);
     if not root then
@@ -361,6 +379,7 @@ TCA.Wounds.registerProvider({
     lethal = X.LETHAL_WOUNDS,
     snapshot = X.snapshot,
     deathCause = X.deathCause,
+    sepsisLevel = X.sepsisLevel,
     invent = X.invent,
     keepWornItem = X.keepWornItem,
 });

@@ -36,6 +36,7 @@
     "TCA.Organ_brain": "Brain",
     "TCA.SkullCap": "Skull cap",
     "TCA.BloodDrawKit": "Blood Collection Kit",
+    "TCA.HypodermicNeedle": "Blood Collection Needle",
     "TCA.SlideBox": "Box of Microscope Slides",
     "TCA.BloodStain": "Blood Stain",
     "TCA.BloodSample": "Blood Sample",

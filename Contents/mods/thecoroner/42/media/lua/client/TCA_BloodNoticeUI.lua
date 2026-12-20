@@ -181,6 +181,16 @@ function TCA_BloodNoticeUI:onMouseWheel(del)
     return true;
 end
 
+function TCA_BloodNoticeUI.isUnderMouse()
+    local ui = TCA_BloodNoticeUI.instance;
+    if not ui then
+        return false;
+    end
+    local x = ui:getMouseX();
+    local y = ui:getMouseY();
+    return x >= 0 and y >= 0 and x < ui.width and y < ui.height;
+end
+
 function TCA_BloodNoticeUI:onClose()
     K.learnNotice(self.character);
     self:closeSilently();

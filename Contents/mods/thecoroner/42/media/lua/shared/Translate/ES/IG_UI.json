@@ -603,5 +603,10 @@
     "IGUI_TCA_KitNoticeRock": "Inclina la tarjeta con suavidad: la reacción va más rápido.",
     "IGUI_TCA_KitNoticeOld": "La sangre vieja puede formar grumos sola, incluso en el control.",
     "IGUI_TCA_CardUnknown": "No conoces esta prueba. Lee las instrucciones del kit o alcanza el nivel %1 de Primeros auxilios.",
-    "IGUI_TCA_CardDryingBlind": "La sangre se seca"
+    "IGUI_TCA_CardDryingBlind": "La sangre se seca",
+    "IGUI_TCA_BloodLocal": "Infección bacteriana (herida)",
+    "IGUI_TCA_BloodSepsis": "Septicemia",
+    "IGUI_TCA_BloodBothSepsis": "Infección zombi + septicemia",
+    "IGUI_TCA_BloodCell_toxic": "Neutrófilo tóxico",
+    "IGUI_TCA_BloodSepsisGuide": "Solo bacterias: herida infectada. Bacterias y neutrófilos tóxicos: septicemia."
 }

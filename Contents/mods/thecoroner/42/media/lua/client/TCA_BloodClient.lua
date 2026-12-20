@@ -317,9 +317,9 @@ function C.requestFinish(playerObj, cols, stain)
     return nil;
 end
 
-function C.requestConclude(playerObj, smearId, verdict, coverage, marks, healthy, stage)
+function C.requestConclude(playerObj, smearId, verdict, coverage, marks, healthy, stage, bactStage)
     if not isClient() then
-        BL.conclude(playerObj, smearId, verdict, coverage, marks, healthy, stage);
+        BL.conclude(playerObj, smearId, verdict, coverage, marks, healthy, stage, bactStage);
         return;
     end
     local args = {};
@@ -329,6 +329,7 @@ function C.requestConclude(playerObj, smearId, verdict, coverage, marks, healthy
     args.marks = marks;
     args.healthy = healthy;
     args.stage = stage;
+    args.bactStage = bactStage;
     sendClientCommand(playerObj, "TCA", "bloodConclude", args);
 end
 

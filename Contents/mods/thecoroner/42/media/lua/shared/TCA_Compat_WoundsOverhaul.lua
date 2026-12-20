@@ -18,6 +18,8 @@ X.PART_ORDER = { "Torso_Upper", "Torso_Lower", "Groin" };
 
 X.SEPSIS_SIGNS = 30;
 X.SEPSIS_LETHAL = 55;
+X.SEPSIS_FIRST = 5;
+X.SEPSIS_FULL = 80;
 X.BLOOD_SIGNS = 50;
 X.BLOOD_LETHAL = 75;
 X.ACUTE_SIGNS = 55;
@@ -184,6 +186,15 @@ function X.shareBloodGroup(player, group)
     Wounds.transmit(player, "blood group shared by The Coroner");
 end
 
+function X.sepsisLevel(character)
+    local root = X.getRoot(character);
+    local sepsis = root and X.getCondition(root, "sepsis");
+    if not sepsis or X.number(sepsis.level) < X.SEPSIS_FIRST then
+        return 0;
+    end
+    return math.min(1, X.number(sepsis.level) / X.SEPSIS_FULL);
+end
+
 function X.deathCause(character)
     local root = X.getRoot(character);
     if not root then
@@ -328,6 +339,7 @@ TCA.Wounds.registerProvider({
     lethal = X.LETHAL_WOUNDS,
     snapshot = X.snapshot,
     deathCause = X.deathCause,
+    sepsisLevel = X.sepsisLevel,
     organPathology = X.organPathology,
     removedBullets = X.removedBullets,
     bulletTaken = X.bulletTaken,

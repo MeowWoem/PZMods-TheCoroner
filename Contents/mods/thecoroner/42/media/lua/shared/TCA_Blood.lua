@@ -39,6 +39,12 @@ BL.HEALTHY_DECAY_HOURS = 19;
 BL.HEALTHY_MIN = 0.08;
 BL.HEALTHY_KEPT = 3;
 BL.KEY_BACTERIA = "TCA_BloodBacteria";
+BL.KEY_SEPSIS = "TCA_BloodSepsis";
+BL.BODY_SEPSIS = 0.8;
+BL.TOXIC_BASE = 0.25;
+BL.TOXIC_GROWTH = 0.6;
+BL.TOXIC_KEPT = 2;
+BL.SEPSIS_PLATELETS = 0.7;
 BL.KEY_DRAWN = "TCA_BloodDrawn";
 
 BL.MAX_TUBES = 3;
@@ -58,6 +64,7 @@ BL.VARIANTS = {
     redodd = { 2, 4, 2, 1, 1, 2, 4 },
     inclusion = { 1, 1 },
     neutrophil = { 3, 3, 2, 2 },
+    toxic = { 2, 3, 3 },
     lymphocyte = { 1, 1 },
     atypical = { 1, 1, 1 },
     monocyte = { 1, 1 },
@@ -88,7 +95,7 @@ BL.BACTERIA_MAX = 36;
 BL.BACTERIA_EXP = 0.6;
 BL.BACTERIA_WHITE = 3;
 BL.WOUND_LEVEL_MAX = 10;
-BL.WOUND_KINDS = { sepsis = 1, necrotic = 0.6, woundInfection = 0.5 };
+BL.WOUND_KINDS = { necrotic = 0.6, woundInfection = 0.5 };
 BL.ABNORMAL_EXP = 1.3;
 BL.COL_THIN = 0;
 BL.COL_GOOD = 1;
@@ -255,12 +262,53 @@ function BL.getWoundsBacteria(target)
     return level;
 end
 
+function BL.getKindsBacteria(character)
+    local W = TCA.Wounds;
+    local list = {};
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].snapshot) == "function" then
+            active[i].snapshot(character, list);
+        end
+    end
+    local level = 0;
+    for i = 1, #list do
+        local wound = W.decodeWound(list[i]);
+        if wound then
+            level = math.max(level, BL.WOUND_KINDS[wound.kind] or 0);
+        end
+    end
+    return level;
+end
+
+function BL.getSepsisLevel(character)
+    local level = 0;
+    local active = TCA.Wounds.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].sepsisLevel) == "function" then
+            level = math.max(level, tonumber(active[i].sepsisLevel(character)) or 0);
+        end
+    end
+    return clamp(level, 0, 1);
+end
+
+function BL.getBodySepsis(body)
+    local stored = tonumber(body:getModData()[BL.KEY_SEPSIS]);
+    if stored then
+        return clamp(stored, 0, 1);
+    end
+    if TCA.Wounds.hasWoundKind(TCA.Wounds.getWounds(body), "sepsis", nil) or TCA.Wounds.getTrueCause(body) == "sepsis" then
+        return BL.BODY_SEPSIS;
+    end
+    return 0;
+end
+
 function BL.getBacteriaLevel(character)
     local bodyDamage = character:getBodyDamage();
     if not bodyDamage then
         return 0;
     end
-    local level = 0;
+    local level = BL.getKindsBacteria(character);
     local parts = bodyDamage:getBodyParts();
     for i = 0, parts:size() - 1 do
         local part = parts:get(i);
@@ -284,6 +332,7 @@ function BL.onCharacterDeath(character)
     character:getModData()[BL.KEY_DURATION] = character:getBodyDamage():getInfectionMortalityDuration();
     character:getModData()[BL.KEY_COLD] = BL.getColdLevel(character);
     character:getModData()[BL.KEY_BACTERIA] = BL.getBacteriaLevel(character);
+    character:getModData()[BL.KEY_SEPSIS] = BL.getSepsisLevel(character);
     TCA.BloodType.setTrue(character, TCA.BloodType.getPlayerGroup(character));
 end
 
@@ -378,7 +427,8 @@ function BL.createSample(character, data)
     md["TCA_B_origin"] = data.origin;
     md["TCA_B_level"] = data.level;
     md["TCA_B_healthyLeft"] = data.healthyLeft;
-    md["TCA_B_bacteria"] = data.bacteria;
+    md["TCA_B_bacteria"] = math.max(data.bacteria, data.sepsis);
+    md["TCA_B_sepsis"] = data.sepsis;
     md["TCA_B_cold"] = data.cold;
     md["TCA_B_lysis"] = data.lysis;
     md["TCA_B_subject"] = data.subject;
@@ -398,6 +448,7 @@ function BL.drawFromBody(character, body)
     local data = {};
     data.level, data.healthyLeft = BL.getBodyInfection(body);
     data.bacteria = BL.getBodyBacteria(body);
+    data.sepsis = BL.getBodySepsis(body);
     data.cold = tonumber(body:getModData()[BL.KEY_COLD]) or 0;
     data.lysis = clamp(BL.getBodyBloodHours(body) / BL.BODY_MAX_HOURS, 0, 1);
     data.subject = BL.getBodySubject(body);
@@ -417,6 +468,7 @@ function BL.drawFromLiving(character, target, seated)
     data.origin = TCA.Thermometer.getName(target);
     data.level = BL.getInfectionLevel(target);
     data.bacteria = BL.getBacteriaLevel(target);
+    data.sepsis = BL.getSepsisLevel(target);
     data.cold = BL.getColdLevel(target);
     data.lysis = 0;
     data.subject = BL.getLivingSubject(target);
@@ -495,6 +547,7 @@ function BL.startSmear(character, sampleId)
     pending.healthyLeft = tonumber(md["TCA_B_healthyLeft"]) or 1;
     pending.cold = tonumber(md["TCA_B_cold"]) or 0;
     pending.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
+    pending.sepsis = tonumber(md["TCA_B_sepsis"]) or 0;
     pending.lysis = BL.getSampleLysis(sample);
     pending.subject = BL.getSubject(md);
     BL.pending[BL.getOwnerKey(character)] = pending;
@@ -604,6 +657,7 @@ function BL.finishSmear(character, cols, stain)
     md["TCA_B_seed"] = 1 + ZombRand(1000000);
     md["TCA_B_bactCount"] = BL.rollBacteria(pending.bacteria);
     md["TCA_B_bacteria"] = pending.bacteria;
+    md["TCA_B_sepsis"] = pending.sepsis;
     md["TCA_B_cold"] = pending.cold;
     md["TCA_B_healthyLeft"] = pending.healthyLeft;
     md["TCA_B_count"] = BL.rollAbnormal(pending.level, pending.lysis);
@@ -622,7 +676,7 @@ function BL.isVerdict(verdict)
     return false;
 end
 
-function BL.conclude(character, smearId, verdict, coverage, marks, healthy, stage)
+function BL.conclude(character, smearId, verdict, coverage, marks, healthy, stage, bactStage)
     local smear = character:getInventory():getItemWithID(smearId);
     if not smear or smear:getFullType() ~= BL.SMEAR_ITEM or not BL.isVerdict(verdict) then
         return false;
@@ -633,6 +687,7 @@ function BL.conclude(character, smearId, verdict, coverage, marks, healthy, stag
     md["TCA_B_marks"] = clamp(math.floor(tonumber(marks) or 0), 0, 999);
     md["TCA_B_healthy"] = clamp(math.floor(tonumber(healthy) or 0), 0, 999);
     md["TCA_B_stage"] = clamp(math.floor(tonumber(stage) or 0), 0, 3);
+    md["TCA_B_bactStage"] = clamp(math.floor(tonumber(bactStage) or 0), 0, 2);
     md["TCA_B_by"] = TCA.Thermometer.getName(character);
     BL.reward(character, BL.getSubject(md), "scope", BL.XP_VERDICT, md["TCA_B_coverage"] / 100);
     if isServer() then
@@ -665,6 +720,7 @@ function BL.readSmear(item)
     data.healthyLeft = tonumber(md["TCA_B_healthyLeft"]) or 1;
     data.cold = tonumber(md["TCA_B_cold"]) or 0;
     data.bacteria = tonumber(md["TCA_B_bacteria"]) or 0;
+    data.sepsis = tonumber(md["TCA_B_sepsis"]) or 0;
     data.bactCount = tonumber(md["TCA_B_bactCount"]) or 0;
     data.cols = md["TCA_B_cols"];
     if not BL.isValidCols(data.cols) then
@@ -698,6 +754,9 @@ function BL.placeSurvivors(data)
     for i = 1, BL.HEALTHY_KEPT do
         local cell = {};
         cell.kind = BL.pickWhite(data, random);
+        if data.sepsis > 0 and i <= BL.TOXIC_KEPT then
+            cell.kind = "toxic";
+        end
         local tx = columns[1 + math.floor(random() * #columns)];
         cell.x = (tx + 0.1 + 0.8 * random()) * BL.TILE;
         cell.y = 8 + random() * (BL.WORLD_H - 16);
@@ -778,6 +837,14 @@ function BL.pickVariant(data, cell, random)
 end
 
 function BL.pickWhite(data, random)
+    local kind = BL.pickWhiteType(data, random);
+    if kind == "neutrophil" and data.sepsis > 0 and random() < BL.TOXIC_BASE + BL.TOXIC_GROWTH * data.sepsis then
+        return "toxic";
+    end
+    return kind;
+end
+
+function BL.pickWhiteType(data, random)
     local total = 0;
     for i = 1, #BL.WHITE_TYPES do
         total = total + BL.WHITE_TYPES[i].weight;
@@ -864,7 +931,7 @@ function BL.addSpecials(data, tile, random, key, originX, originY)
     end
     BL.addCells(tile.special, random, "atypical", BL.roundRandom(random, (BL.ATYPICAL + BL.ATYPICAL_COLD * (data.cold or 0)) * healthy), originX, originY);
     local over = math.max(0, data.stain - BL.STAIN_MAX);
-    BL.addCells(tile.special, random, "platelet", BL.roundRandom(random, 4.5 * whole), originX, originY);
+    BL.addCells(tile.special, random, "platelet", BL.roundRandom(random, 4.5 * whole * (1 - BL.SEPSIS_PLATELETS * data.sepsis)), originX, originY);
     BL.addCells(tile.special, random, "inclusion", BL.roundRandom(random, 0.5), originX, originY);
     BL.addCells(tile.special, random, "smudge", BL.roundRandom(random, 0.12 + 0.9 * data.lysis), originX, originY);
     BL.addCells(tile.special, random, "debris", BL.roundRandom(random, 0.2), originX, originY);
@@ -985,7 +1052,7 @@ function BL.onClientCommand(module, command, player, args)
         out.id = item and item:getID() or -1;
         sendServerCommand(player, "TCA", "bloodSmear", out);
     elseif command == "bloodConclude" then
-        BL.conclude(player, tonumber(args.id) or -1, args.verdict, args.coverage, args.marks, args.healthy, args.stage);
+        BL.conclude(player, tonumber(args.id) or -1, args.verdict, args.coverage, args.marks, args.healthy, args.stage, args.bactStage);
     elseif command == "bloodRequest" then
         local target = getPlayerByOnlineID(args.target);
         if target and target ~= player and not target:isDead() and TCA.Sandbox.isLivingBloodTestAllowed() then

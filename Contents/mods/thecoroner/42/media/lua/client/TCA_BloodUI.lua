@@ -16,6 +16,7 @@ TCA_BloodUI.CELL_SIZES = {
     redodd = 15,
     inclusion = 15,
     neutrophil = 24,
+    toxic = 25,
     lymphocyte = 18,
     atypical = 21,
     monocyte = 28,
@@ -32,7 +33,7 @@ TCA_BloodUI.CELL_MAX = 30;
 TCA_BloodUI.DIRT_MAX = 24;
 TCA_BloodUI.DIRT_WARN = 0.3;
 TCA_BloodUI.CLICK_MIN = 6;
-TCA_BloodUI.LEGEND = { { "red", "red" }, { "white", "neutrophil" }, { "platelet", "platelet" }, { "abnormal", "abnormal" }, { "bacteria", "bacteria" }, { "deposit", "deposit" } };
+TCA_BloodUI.LEGEND = { { "red", "red" }, { "white", "neutrophil" }, { "platelet", "platelet" }, { "abnormal", "abnormal" }, { "bacteria", "bacteria" }, { "toxic", "toxic" }, { "deposit", "deposit" } };
 TCA_BloodUI.CLICK_MOVE = 5;
 
 TCA_BloodUI.FOCUS_STEP = 2;
@@ -62,6 +63,10 @@ TCA_BloodUI.PACE_START_MS = 180;
 TCA_BloodUI.PACE_FASTEST_MS = 25;
 TCA_BloodUI.PACE_SLOWEST_MS = 1600;
 TCA_BloodUI.REPLY_TIMEOUT_MS = 8000;
+
+TCA_BloodUI.LEGEND_SIZE = 24;
+TCA_BloodUI.LEGEND_LEARNED = { abnormal = true, toxic = true };
+TCA_BloodUI.SEPSIS_KEYS = { bacterial = "IGUI_TCA_BloodSepsis", both = "IGUI_TCA_BloodBothSepsis" };
 
 TCA_BloodUI.VERDICT_KEYS = {
     positive = "IGUI_TCA_BloodPositive",
@@ -175,6 +180,7 @@ function TCA_BloodUI:createChildren()
     local toggleY = self.viewY + self.viewS - self.buttonH * 2 - 5 * k;
     self.found = { positive = false, bacterial = false };
     self.infectionStage = 0;
+    self.bactStage = 0;
     self.toggles = {};
     for i, kind in ipairs({ "positive", "bacterial" }) do
         local toggle = TCA_UIScale.button(self, self.panelX, toggleY + (i - 1) * (self.buttonH + 5 * k), self.panelW, self.buttonH, "", self, TCA_BloodUI.onToggle);
@@ -215,10 +221,10 @@ function TCA_BloodUI:refreshButtons()
             mark = "[X] ";
             toggle.backgroundColor = { r = 0.1, g = 0.35, b = 0.15, a = 1 };
         end
-        toggle:setTitle(mark .. TCA_BloodUI.getVerdictText(toggle.kind, self.infectionStage));
+        toggle:setTitle(mark .. TCA_BloodUI.getVerdictText(toggle.kind, self.infectionStage, self.bactStage));
         toggle:setVisible(scope);
     end
-    self.concludeButton:setTitle(getText("IGUI_TCA_BloodConclude", TCA_BloodUI.getVerdictText(self:getChosenVerdict(), self.infectionStage)));
+    self.concludeButton:setTitle(getText("IGUI_TCA_BloodConclude", TCA_BloodUI.getVerdictText(self:getChosenVerdict(), self.infectionStage, self.bactStage)));
     self.concludeButton:setVisible(scope);
     self.inconclusiveButton:setVisible(scope);
     if self.stage == "done" then
@@ -241,7 +247,8 @@ function TCA_BloodUI:onToggle(button)
         self.infectionStage = (self.infectionStage + 1) % 4;
         self.found.positive = self.infectionStage > 0;
     else
-        self.found.bacterial = not self.found.bacterial;
+        self.bactStage = (self.bactStage + 1) % 3;
+        self.found.bacterial = self.bactStage > 0;
     end
     self:refreshButtons();
 end
@@ -261,8 +268,9 @@ function TCA_BloodUI:conclude(verdict)
     self.verdict = verdict;
     if verdict == "inconclusive" then
         self.infectionStage = 0;
+        self.bactStage = 0;
     end
-    TCA_BloodClient.requestConclude(self.character, self.smearId, self.verdict, self:getCoverage(), self:countMarks("infected"), self:countMarks("healthy"), self.infectionStage);
+    TCA_BloodClient.requestConclude(self.character, self.smearId, self.verdict, self:getCoverage(), self:countMarks("infected"), self:countMarks("healthy"), self.infectionStage, self.bactStage);
     self:setStage("done");
 end
 
@@ -1074,13 +1082,14 @@ function TCA_BloodUI:drawScopePanel()
     local k = self.k;
     local y = self.viewY;
     y = self:drawPanelText(getText("IGUI_TCA_BloodSample", self.data.code), y, 1);
-    local size = 27 * k;
+    local size = TCA_BloodUI.LEGEND_SIZE * k;
+    self.unknownRows = {};
     for i = 1, #TCA_BloodUI.LEGEND do
         local label = TCA_BloodUI.LEGEND[i][1];
         local kind = TCA_BloodUI.LEGEND[i][2];
         self:drawRect(self.panelX, y, size, size, 1, 0.93, 0.9, 0.84);
-        if kind == "abnormal" and not self.knowsInfected then
-            self.unknownY = y;
+        if TCA_BloodUI.LEGEND_LEARNED[kind] and not self.knowsInfected then
+            table.insert(self.unknownRows, y);
             self:drawRect(self.panelX, y, size, size, 1, 0.2, 0.2, 0.22);
             self:drawTextCentre("?", self.panelX + size / 2, y + (size - self.mediumH) / 2, 1, 0.8, 0.35, 1, self.fontMedium);
         else
@@ -1096,7 +1105,7 @@ function TCA_BloodUI:drawScopePanel()
         y = self:drawPanelText(getText("IGUI_TCA_BloodReadable", math.floor(self.readable * 100 / (BL.COLS * BL.ROWS)) .. " %"), y, 0.7);
     end
     if TCA_Client.isDebug() then
-        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)) .. " healthy=" .. tostring(math.floor(self.data.healthyLeft * 100)), self.viewY + self.viewS + 6 * k, 0.6);
+        self:drawPanelText("DEBUG virus=" .. tostring(math.floor(self.data.count)) .. " bact=" .. tostring(math.floor(self.data.bactCount)) .. " sepsis=" .. tostring(math.floor(self.data.sepsis * 100)) .. " healthy=" .. tostring(math.floor(self.data.healthyLeft * 100)), self.viewY + self.viewS + 6 * k, 0.6);
     end
 end
 
@@ -1190,16 +1199,26 @@ function TCA_BloodUI:drawWarnings()
     end
     local low = math.floor(BL.STAGE_LIMITS[1] * 100) .. " %";
     local high = math.floor(BL.STAGE_LIMITS[2] * 100) .. " %";
-    self:drawTextCentre(getText("IGUI_TCA_BloodStageGuide", low, high), x, y + self.smallH + 2 * self.k, 0.65, 0.65, 0.65, 1, self.fontSmall);
+    local guide = getText("IGUI_TCA_BloodStageGuide", low, high);
+    if self.found.bacterial and not self.found.positive and self.knowsInfected then
+        guide = getText("IGUI_TCA_BloodSepsisGuide");
+    end
+    self:drawTextCentre(guide, self.width / 2, y + self.smallH + 2 * self.k, 0.65, 0.65, 0.65, 1, self.fontSmall);
 end
 
 function TCA_BloodUI:drawLegendHelp()
-    if self.knowsInfected or not self.unknownY then
+    if self.knowsInfected or not self.unknownRows then
         return;
     end
     local mx = self:getMouseX();
     local my = self:getMouseY();
-    if mx < self.panelX or mx > self.panelX + self.panelW or my < self.unknownY or my > self.unknownY + 27 * self.k then
+    local hovered = false;
+    for i = 1, #self.unknownRows do
+        if my >= self.unknownRows[i] and my <= self.unknownRows[i] + TCA_BloodUI.LEGEND_SIZE * self.k then
+            hovered = true;
+        end
+    end
+    if not hovered or mx < self.panelX or mx > self.panelX + self.panelW then
         return;
     end
     local book = getItemNameFromFullType(TCA.Knowledge.TIERS[1].book);
@@ -1229,8 +1248,13 @@ function TCA_BloodUI:drawIdentify()
     self:drawText(text, x + 6 * self.k, y + 3 * self.k, 1, 1, 1, 1, self.fontSmall);
 end
 
-function TCA_BloodUI.getVerdictText(verdict, stage)
+function TCA_BloodUI.getVerdictText(verdict, stage, bactStage)
     local key = TCA_BloodUI.VERDICT_KEYS[verdict];
+    if bactStage == 2 and TCA_BloodUI.SEPSIS_KEYS[verdict] then
+        key = TCA_BloodUI.SEPSIS_KEYS[verdict];
+    elseif bactStage == 1 and verdict == "bacterial" then
+        key = "IGUI_TCA_BloodLocal";
+    end
     if not key then
         return "?";
     end
@@ -1254,7 +1278,7 @@ function TCA_BloodUI:drawReport()
         end
     end
     local title = getText("IGUI_TCA_BloodReport", self.data.code);
-    local verdict = TCA_BloodUI.getVerdictText(self.verdict, self.infectionStage);
+    local verdict = TCA_BloodUI.getVerdictText(self.verdict, self.infectionStage, self.bactStage);
     local w = math.max(tm:MeasureStringX(self.fontMedium, title), tm:MeasureStringX(self.fontMedium, verdict));
     for i = 1, #lines do
         w = math.max(w, tm:MeasureStringX(self.fontSmall, lines[i]));

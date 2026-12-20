@@ -603,5 +603,10 @@
     "IGUI_TCA_KitNoticeRock": "Плавно покачивайте карту: реакция пойдёт быстрее.",
     "IGUI_TCA_KitNoticeOld": "Старая кровь может сворачиваться сама, даже в контроле.",
     "IGUI_TCA_CardUnknown": "Вы не знаете этот тест. Прочтите инструкцию из набора или достигните уровня %1 навыка «Медицина».",
-    "IGUI_TCA_CardDryingBlind": "Кровь высыхает"
+    "IGUI_TCA_CardDryingBlind": "Кровь высыхает",
+    "IGUI_TCA_BloodLocal": "Бакт. инфекция (рана)",
+    "IGUI_TCA_BloodSepsis": "Сепсис",
+    "IGUI_TCA_BloodBothSepsis": "Зомби + сепсис",
+    "IGUI_TCA_BloodCell_toxic": "Токсичный нейтрофил",
+    "IGUI_TCA_BloodSepsisGuide": "Только бактерии: заражённая рана. Бактерии и токсичные нейтрофилы: сепсис."
 }

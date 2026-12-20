@@ -36,6 +36,7 @@
     "TCA.Organ_brain": "Cerveau",
     "TCA.SkullCap": "Calotte crânienne",
     "TCA.BloodDrawKit": "Kit de prélèvement sanguin",
+    "TCA.HypodermicNeedle": "Aiguille de prélèvement",
     "TCA.SlideBox": "Boîte de lames de microscope",
     "TCA.BloodStain": "Colorant sanguin",
     "TCA.BloodSample": "Échantillon de sang",

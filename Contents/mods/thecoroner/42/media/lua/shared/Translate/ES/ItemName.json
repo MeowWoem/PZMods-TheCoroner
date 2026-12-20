@@ -36,6 +36,7 @@
     "TCA.Organ_brain": "Cerebro",
     "TCA.SkullCap": "Bóveda craneal",
     "TCA.BloodDrawKit": "Kit de extracción de sangre",
+    "TCA.HypodermicNeedle": "Aguja de extracción",
     "TCA.SlideBox": "Caja de portaobjetos",
     "TCA.BloodStain": "Colorante para sangre",
     "TCA.BloodSample": "Muestra de sangre",

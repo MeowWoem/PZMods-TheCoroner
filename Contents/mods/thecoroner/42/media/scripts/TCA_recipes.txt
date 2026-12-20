@@ -543,4 +543,129 @@ module TCA
             item 1 TCA.Specimen_Bladder,
         }
     }
+
+    craftRecipe TCA_ForgeHypodermicNeedle
+    {
+        timedAction = HammerMetalStanding,
+        time = 300,
+        SkillRequired = Blacksmith:7,
+        Tags = Forge,
+        category = Tools,
+        xpAward = Blacksmith:45,
+        inputs
+        {
+            item 1 tags[base:charcoal],
+            item 1 [Base.SteelPiece],
+            item 1 tags[base:ballpeenhammer] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:metalworkingpliers] mode:keep flags[MayDegradeLight],
+            item 1 [Base.SmallPunchSet] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:smallfiles] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 TCA.HypodermicNeedle,
+        }
+    }
+
+    craftRecipe TCA_MakeBloodDrawKit
+    {
+        timedAction = Craft_Glassmaking,
+        time = 200,
+        SkillRequired = Glassmaking:4,
+        Tags = AnySurfaceCraft;Glassmaking,
+        category = Medical,
+        xpAward = Glassmaking:60,
+        inputs
+        {
+            item 1 [TCA.HypodermicNeedle],
+            item 1 [Base.LeatherStrips] mode:destroy,
+            item 2 [Base.CeramicCrucibleWithGlass],
+            item 1 [Base.GlassBlowingPipe] mode:keep,
+            item 1 tags[base:pliers] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 TCA.BloodDrawKit,
+        }
+    }
+
+    craftRecipe TCA_MakeSlides_Molten
+    {
+        timedAction = Craft_Glassmaking,
+        time = 120,
+        SkillRequired = Glassmaking:2,
+        Tags = AnySurfaceCraft;Glassmaking,
+        category = Medical,
+        xpAward = Glassmaking:45,
+        inputs
+        {
+            item 1 [Base.CeramicCrucibleWithGlass],
+            item 1 [Base.GlassBlowingPipe] mode:keep,
+            item 1 tags[base:pliers] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 TCA.SlideBox,
+        }
+    }
+
+    craftRecipe TCA_MakeSlides_Panel
+    {
+        timedAction = Making,
+        time = 150,
+        Tags = AnySurfaceCraft,
+        category = Medical,
+        xpAward = Glassmaking:10,
+        inputs
+        {
+            item 1 [Base.GlassPanel],
+            item 1 tags[base:file;base:smallfiles] mode:keep flags[MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 TCA.SlideBox,
+        }
+    }
+
+    craftRecipe TCA_MakeBloodStain_Ink
+    {
+        timedAction = Making,
+        time = 150,
+        SkillRequired = Doctor:2,
+        Tags = AnySurfaceCraft,
+        category = Medical,
+        xpAward = Doctor:5,
+        inputs
+        {
+            item 2 [Base.Pen;Base.BluePen;Base.RedPen;Base.PenMultiColor] mode:destroy,
+            item 1 tags[base:glassbottle;base:glassbottlesmall;base:jar] mode:destroy flags[IsEmpty;ItemCount],
+            item 1 [*],
+            -fluid 0.2 [RubbingAlcohol;Vodka;Gin;Rum;Whiskey;Scotch;Tequila;Brandy],
+        }
+        outputs
+        {
+            item 1 TCA.BloodStain,
+        }
+    }
+
+    craftRecipe TCA_MakeBloodStain_Berries
+    {
+        timedAction = Making,
+        time = 150,
+        SkillRequired = Doctor:2,
+        Tags = AnySurfaceCraft,
+        category = Medical,
+        xpAward = Doctor:5,
+        inputs
+        {
+            item 10 [Base.BerryBlack;Base.BerryBlue;Base.BerryGeneric1;Base.BerryGeneric2;Base.BerryGeneric3;Base.BerryGeneric4;Base.BerryGeneric5;Base.BeautyBerry;Base.HollyBerry;Base.WinterBerry;Base.Violets] mode:destroy flags[ItemCount;AllowRottenItem],
+            item 1 tags[base:glassbottle;base:glassbottlesmall;base:jar] mode:destroy flags[IsEmpty;ItemCount],
+            item 1 [*],
+            -fluid 0.3 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 TCA.BloodStain,
+        }
+    }
 }

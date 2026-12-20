@@ -603,5 +603,10 @@
     "IGUI_TCA_KitNoticeRock": "Incline doucement la carte : la réaction va plus vite.",
     "IGUI_TCA_KitNoticeOld": "Un sang trop vieux peut former des grumeaux tout seul, même dans le témoin.",
     "IGUI_TCA_CardUnknown": "Tu ne connais pas ce test. Lis la notice du kit, ou atteins Premiers secours niveau %1.",
-    "IGUI_TCA_CardDryingBlind": "Le sang sèche"
+    "IGUI_TCA_CardDryingBlind": "Le sang sèche",
+    "IGUI_TCA_BloodLocal": "Infection bactérienne (plaie)",
+    "IGUI_TCA_BloodSepsis": "Septicémie",
+    "IGUI_TCA_BloodBothSepsis": "Zombie + septicémie",
+    "IGUI_TCA_BloodCell_toxic": "Neutrophile toxique",
+    "IGUI_TCA_BloodSepsisGuide": "Bactéries seules : plaie infectée. Bactéries et neutrophiles toxiques : septicémie."
 }

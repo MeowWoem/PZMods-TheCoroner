@@ -25,5 +25,11 @@
     "TCA_Forensics2": "Aide-mémoire : chronologie de la mort",
     "TCA_Forensics3": "Aide-mémoire : le froid et les cas particuliers",
     "TCA_MakeDigitalThermometer": "Fabriquer un thermomètre électronique",
+    "TCA_ForgeHypodermicNeedle": "Forger une aiguille de prélèvement",
+    "TCA_MakeBloodDrawKit": "Fabriquer un kit de prélèvement sanguin",
+    "TCA_MakeSlides_Molten": "Fabriquer des lames de microscope en verre fondu",
+    "TCA_MakeSlides_Panel": "Couper des lames de microscope dans un panneau de verre",
+    "TCA_MakeBloodStain_Ink": "Fabriquer du colorant sanguin avec de l’encre",
+    "TCA_MakeBloodStain_Berries": "Fabriquer du colorant sanguin avec des baies",
     "TCA_MakeOscillatingSaw": "Transformer une tondeuse électrique en scie oscillante"
 }

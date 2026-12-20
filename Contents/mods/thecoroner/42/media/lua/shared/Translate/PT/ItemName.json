@@ -36,6 +36,7 @@
     "TCA.Organ_brain": "Cérebro",
     "TCA.SkullCap": "Calote craniana",
     "TCA.BloodDrawKit": "Kit de Colheita de Sangue",
+    "TCA.HypodermicNeedle": "Agulha de Colheita",
     "TCA.SlideBox": "Caixa de Lâminas de Microscópio",
     "TCA.BloodStain": "Corante para Sangue",
     "TCA.BloodSample": "Amostra de Sangue",
