@@ -286,17 +286,17 @@ module TCA
         clip
         {
             file = media/sound/tca/blood_drop_01.ogg,
-            volume = 0.35,
+            volume = 0.2,
         }
         clip
         {
             file = media/sound/tca/blood_drop_02.ogg,
-            volume = 0.35,
+            volume = 0.2,
         }
         clip
         {
             file = media/sound/tca/blood_drop_03.ogg,
-            volume = 0.35,
+            volume = 0.2,
         }
     }
 
@@ -398,7 +398,7 @@ module TCA
         clip
         {
             file = media/sound/tca/stir_loop.ogg,
-            volume = 0.8,
+            volume = 0.4,
         }
     }
 
@@ -408,7 +408,7 @@ module TCA
         clip
         {
             file = media/sound/tca/blood_draw_01.ogg,
-            volume = 0.7,
+            volume = 0.2,
             distanceMax = 12,
         }
     }
