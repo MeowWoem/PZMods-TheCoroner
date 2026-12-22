@@ -11,7 +11,7 @@ Examine bodies, estimate the time of death, find the cause of death, perform a h
 | **Workshop ID** | `3838129476` |
 | **Mod ID** | `thecoroner` |
 | **Game version** | Build 42 |
-| **Current version** | 1.0.10 |
+| **Current version** | 1.1.0 |
 | **Multiplayer** | Yes (hosted and dedicated servers) |
 | **Languages** | English, French, Spanish, Portuguese, Korean, Russian |
 | **Author** | Amenophis |
@@ -27,6 +27,7 @@ Everything is in the **[wiki](https://github.com/MeowWoem/PZMods-TheCoroner/wiki
 ## Gameplay guides
 - [Placing a Corpse on a Table](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Autopsy-Table)
 - [Autopsy Mini-Game](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Autopsy-Mini-Game): Y incision, skin, ribs, chest plate, 11 organs
+- [Cranial Autopsy](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Cranial-Autopsy): scalp, skull, brain, bullets in the head
 - [External Examination & Time of Death](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/External-Examination): temperature, eyes, rigor, lividity, decomposition, insects
 - [Wounds & Cause of Death](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Wounds-and-Cause-of-Death)
 - [Organs as Food](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Organs-and-Food)
@@ -35,14 +36,15 @@ Everything is in the **[wiki](https://github.com/MeowWoem/PZMods-TheCoroner/wiki
 - [Morgue Drawers](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Morgue-Drawers)
 - [First Aid Training (XP)](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/First-Aid-Training)
 - [Forensic Books & Cheat Sheet](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Forensic-Books)
-- [Blood Typing](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Blood-Typing) (with Wounds Overhaul)
+- [Blood Analysis](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Blood-Analysis): blood samples, slides and microscope, to find an infection
+- [Blood Typing](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Blood-Typing): blood group cards, or the Wounds Overhaul kit
 
 ## Reference
 - [Items](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Items)
 - [Crafting Recipes](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Crafting-Recipes)
 - [Loot Locations](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Loot-Locations)
 - [Sandbox Options](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Sandbox-Options)
-- [Mod Options (window size)](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Mod-Options)
+- [Mod Options (window size, corpse preview)](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Mod-Options)
 - [Mod Compatibility](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Mod-Compatibility)
 - [Multiplayer & Servers](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/Multiplayer)
 - [FAQ & Troubleshooting](https://github.com/MeowWoem/PZMods-TheCoroner/wiki/FAQ)

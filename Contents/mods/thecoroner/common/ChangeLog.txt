@@ -129,3 +129,29 @@ Fixed:
 - Multiplayer: the autopsy sounds were heard by every player on the server, at full volume and wherever they were. They are now only heard by the player doing the autopsy
 - A corpse could be duplicated by using the vanilla "Grab Corpse" on a body lying on a table, then "Remove corpse from table" (the copy kept the same organs and time of death XP). "Grab Corpse" is now refused on a body lying on a table, with a message pointing to the Coroner option, and moving a body can no longer leave a copy behind
 [ ------ ]
+
+[ v1.1.0 - 12.22.2026 ]
+Added:
+- Cranial autopsy (Coroner > Perform a cranial autopsy), on a body lying on a table: cut the scalp from ear to ear, fold it back, saw the skull, lift the skull cap, open the membrane and remove the brain. Bullets lodged in the head are now recovered. It is independent from the torso autopsy, can be stopped and resumed at any time, and gives First Aid XP. New items: Brain and Skull Cap
+- The head must be uncovered and shaved first: new "Shave the head" option, with charged electric sheep shears or any razor
+- Wigs And Fake Beards compatibility: its hair collection option replaces "Shave the head", also on a body lying on a table, and a worn wig must come off before a cranial autopsy
+- Blood analysis: draw blood from a corpse, from yourself or from a consenting player with the new Blood Collection Kit, then prepare a slide at a microscope (smear and stain mini-games) and read it: zombie infection and its stage, infected wound or septicemia. The game never tells you if you are right, only what you did wrong
+- Under the microscope: focus with the mouse wheel, red and white blood cells, platelets, and traps (reactive lymphocytes, stain deposits, crushed cells, dirt on the lens). Each microscope keeps its focus and its dirt; clean the lens with alcohol wipes or alcohol cotton balls
+- The infection keeps progressing after death and the healthy white blood cells die off, so an old corpse looks more advanced than it was. Cold slows this down
+- Septicemia from Wounds Overhaul, Casualties Undead and Wound Expansion shows up under the microscope as toxic neutrophils. Modders can add theirs with sepsisLevel in the wound provider API
+- Blood typing without any other mod: the new Blood Grouping Kit turns a blood sample into a hands-on test card (blood, 4 reagents, stirring, reading). Mistakes come from your handling, never from a dice roll. The card is kept and can be looked at again, and an unfinished test can be resumed. Every living character has a fixed blood group, shared with Wounds Overhaul
+- Leaflet in the Blood Grouping Kit: below First Aid 4, the test explanations stay hidden until you have read it. Reading Forensic Medicine I teaches what an infected cell looks like
+- Side effects of blood draws on the living (sandbox option): feeling unwell (nausea, blurred vision, lower endurance), fainting with Fear of Blood, weakness after more than 3 tubes in 24 hours. Never any health loss
+- Every blood analysis supply can be made from scratch, even on a looted map, without any magazine: Blood Collection Needle (forge, Blacksmithing 7), Blood Collection Kit (Glassmaking 4), Microscope Slides (Glassmaking 2, or cut from a glass pane), Blood Stain (from ink and alcohol, or from berries)
+- New loot: blood collection kits, slides, stain and grouping kits in labs, morgues, hospitals, clinics, doctors' offices, universities and schools
+- Sandbox options: blood analysis XP multiplier, blood samples from living players, side effects of blood draws
+- Sounds for the blood mini-games
+- Zombie Virus Vaccine: the cranial autopsy shares the same brain and skull as its body parts
+
+Changed:
+- Build 42.23: morgue corpses and corpse previews follow the new way the game stores corpses
+
+Fixed:
+- An organ nicked during the incision was forgotten if the autopsy window was closed right after
+- The digital thermometer's 3D model used the wrong texture
+[ ------ ]
