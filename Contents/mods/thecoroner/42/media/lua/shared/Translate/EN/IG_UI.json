@@ -329,6 +329,8 @@
     "IGUI_TCA_Wound_burnDeep": "Third-degree burn",
     "IGUI_TCA_Wound_skinGraft": "Skin graft",
     "IGUI_TCA_Wound_sutured": "Sutured wound",
+    "IGUI_TCA_Wound_cauterized": "Cauterized wound",
+    "IGUI_TCA_Wound_noseFracture": "Broken nose",
     "IGUI_TCA_BulletFound": "Bullet found in the organ (%1)",
     "IGUI_TCA_BloodTypeResult": "Blood group: %1",
     "IGUI_TCA_BulletCaliber": "Caliber: %1",

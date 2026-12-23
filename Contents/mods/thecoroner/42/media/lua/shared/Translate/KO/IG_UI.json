@@ -329,6 +329,8 @@
     "IGUI_TCA_Wound_burnDeep": "3도 화상",
     "IGUI_TCA_Wound_skinGraft": "피부 이식",
     "IGUI_TCA_Wound_sutured": "봉합된 상처",
+    "IGUI_TCA_Wound_cauterized": "지진 상처",
+    "IGUI_TCA_Wound_noseFracture": "코뼈 골절",
     "IGUI_TCA_BulletFound": "장기에서 탄두 발견 (%1)",
     "IGUI_TCA_BloodTypeResult": "혈액형: %1",
     "IGUI_TCA_BulletCaliber": "구경: %1",

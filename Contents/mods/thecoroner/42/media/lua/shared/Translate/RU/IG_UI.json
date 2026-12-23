@@ -329,6 +329,8 @@
     "IGUI_TCA_Wound_burnDeep": "Ожог третьей степени",
     "IGUI_TCA_Wound_skinGraft": "Пересаженная кожа",
     "IGUI_TCA_Wound_sutured": "Зашитая рана",
+    "IGUI_TCA_Wound_cauterized": "Прижжённая рана",
+    "IGUI_TCA_Wound_noseFracture": "Сломанный нос",
     "IGUI_TCA_BulletFound": "В органе найдена пуля (%1)",
     "IGUI_TCA_BloodTypeResult": "Группа крови: %1",
     "IGUI_TCA_BulletCaliber": "Калибр: %1",

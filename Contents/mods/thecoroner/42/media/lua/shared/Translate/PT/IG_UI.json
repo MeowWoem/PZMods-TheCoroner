@@ -329,6 +329,8 @@
     "IGUI_TCA_Wound_burnDeep": "Queimadura de terceiro grau",
     "IGUI_TCA_Wound_skinGraft": "Enxerto de pele",
     "IGUI_TCA_Wound_sutured": "Ferida suturada",
+    "IGUI_TCA_Wound_cauterized": "Ferida cauterizada",
+    "IGUI_TCA_Wound_noseFracture": "Nariz quebrado",
     "IGUI_TCA_BulletFound": "Bala encontrada no órgão (%1)",
     "IGUI_TCA_BloodTypeResult": "Grupo sanguíneo: %1",
     "IGUI_TCA_BulletCaliber": "Calibre: %1",
