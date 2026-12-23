@@ -8,6 +8,7 @@ TCA.Compat.Bandits = TCA.Compat.Bandits or {};
 local X = TCA.Compat.Bandits;
 
 X.MOD_ID = "Bandits2";
+X.TEETH = "Base.RollingPin";
 X.KEY_BITES = "TCA_BanditBites";
 X.KEY_LAST_MS = "TCA_BanditLastMs";
 X.KEY_LAST_BITE = "TCA_BanditLastBite";
@@ -111,11 +112,14 @@ function X.infection(target)
     return result;
 end
 
-function X.isBiter(attacker)
+function X.isBiter(attacker, weapon)
+    if not weapon or weapon:getFullType() ~= X.TEETH then
+        return false;
+    end
     if not attacker or not instanceof(attacker, "IsoZombie") or X.isHuman(attacker) then
         return false;
     end
-    return attacker ~= getCell():getFakeZombieForHit();
+    return attacker:getPrimaryHandItem() ~= weapon and attacker ~= getCell():getFakeZombieForHit();
 end
 
 function X.addBite(md)
@@ -140,7 +144,7 @@ function X.onHitZombie(zombie, attacker, bodyPart, weapon)
     end
     local W = TCA.Wounds;
     local md = zombie:getModData();
-    local bitten = X.isBiter(attacker);
+    local bitten = X.isBiter(attacker, weapon);
     if bitten then
         local hits = md[W.KEY_HITS];
         if type(hits) == "table" and #hits > 0 then

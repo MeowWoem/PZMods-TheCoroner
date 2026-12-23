@@ -94,9 +94,27 @@ function F.debugGive(character, fullType, decay, infected)
     return item;
 end
 
+function F.getEatingProvider()
+    local W = TCA.Wounds;
+    if not W then
+        return nil;
+    end
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].handlesEating) == "function" and active[i].handlesEating() then
+            return active[i];
+        end
+    end
+    return nil;
+end
+
 function F.canInfect()
     if not TCA.Sandbox.areOrgansInfectious() then
         return false;
+    end
+    local provider = F.getEatingProvider();
+    if provider then
+        return provider.canInfectEater();
     end
     local lore = SandboxVars and SandboxVars.ZombieLore;
     if not lore then
@@ -110,6 +128,11 @@ end
 
 function F.infect(character)
     if not character or not F.canInfect() then
+        return;
+    end
+    local provider = F.getEatingProvider();
+    if provider then
+        provider.infectEater(character);
         return;
     end
     local bodyDamage = character:getBodyDamage();

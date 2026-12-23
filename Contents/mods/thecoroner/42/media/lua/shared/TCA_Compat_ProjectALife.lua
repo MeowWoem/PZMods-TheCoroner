@@ -187,6 +187,12 @@ function X.getWeapon(attacker)
     return nil;
 end
 
+function X.hasFreshShot(target)
+    local W = TCA.Wounds;
+    local last = W.getLastHit(target);
+    return last ~= nil and last.kind == "firearm" and W.now() - last.time <= W.KILL_WINDOW;
+end
+
 function X.attackCause(target, md)
     local W = TCA.Wounds;
     local attack = md.ProjectALifeLastAttackKind;
@@ -200,9 +206,15 @@ function X.attackCause(target, md)
     if X.WEAPON_ATTACKS[attack] and attacker ~= target then
         local weapon = X.getWeapon(attacker);
         if weapon and (attack == "firearm") == weapon:isRanged() then
-            if attack == "firearm" then
+            if attack == "firearm" and not X.hasFreshShot(target) then
                 W.addHit(target, "?", "firearm", W.getAmmoKey(weapon));
             end
+            return W.getWeaponKind(weapon, target);
+        end
+    end
+    if attack == "zombie" and attacker and instanceof(attacker, "IsoZombie") then
+        local weapon = X.getWeapon(attacker);
+        if weapon then
             return W.getWeaponKind(weapon, target);
         end
     end

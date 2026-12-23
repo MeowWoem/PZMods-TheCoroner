@@ -119,8 +119,12 @@ end
 
 function D.recordHuman(target, deathTime)
     local W = TCA.Wounds;
-    if not W or not W.isHuman(target) then
+    local provider = W and W.getHumanProvider(target);
+    if not provider then
         return false;
+    end
+    if type(provider.deathTime) == "function" then
+        deathTime = provider.deathTime(target, deathTime);
     end
     D.record(target, deathTime, true);
     target:getModData()[TCA.KEY_HUMAN] = true;
@@ -215,6 +219,9 @@ function D.onCharacterDeath(character)
         return;
     end
     if instanceof(character, "IsoZombie") then
+        if D.recordHuman(character, D.now()) then
+            return;
+        end
         D.record(character, D.inventZombieDeath(character, D.now()), false);
         if md[D.KEY_INFECTED] == nil then
             md[D.KEY_INFECTED] = true;

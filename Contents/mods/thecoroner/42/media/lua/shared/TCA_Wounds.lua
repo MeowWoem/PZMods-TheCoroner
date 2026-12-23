@@ -488,8 +488,7 @@ function W.getNaturalCauses()
     return list;
 end
 
-function W.inventCause(list)
-    local cause = W.pickWeighted(W.getNaturalCauses()).cause;
+function W.inventCauseWounds(list, cause)
     if cause == "firearm" then
         local part = "Torso_Upper";
         if ZombRand(4) == 0 then
@@ -508,6 +507,11 @@ function W.inventCause(list)
         table.insert(list, W.encodeWound("LowerLeg_R", "fracture"));
         table.insert(list, W.encodeWound("Head", "laceration"));
     end
+end
+
+function W.inventCause(list)
+    local cause = W.pickWeighted(W.getNaturalCauses()).cause;
+    W.inventCauseWounds(list, cause);
     return cause;
 end
 
@@ -563,7 +567,26 @@ function W.ensureBody(body)
     W.ensureWounds(body);
 end
 
+function W.providersPriorityCause(player)
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].priorityCause) == "function" then
+            local cause = active[i].priorityCause(player);
+            if cause then
+                return cause;
+            end
+        end
+    end
+    return nil;
+end
+
 function W.getDeathCause(character)
+    if instanceof(character, "IsoPlayer") then
+        local priority = W.providersPriorityCause(character);
+        if priority then
+            return priority;
+        end
+    end
     local last = W.getLastHit(character);
     if last and W.now() - last.time <= W.KILL_WINDOW then
         return last.kind;

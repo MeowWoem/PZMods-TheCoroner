@@ -19,12 +19,17 @@ TCA.DEFAULT_SURFACE = 34;
 TCA.MAX_BODY_DISTANCE = 2.5;
 
 TCA.KEY_HUMAN = "TCA_Human";
+TCA.KEY_TURNED = "TCA_Turned";
 
 function TCA.isZombieBody(body)
     if body:getModData()[TCA.KEY_HUMAN] == true then
         return false;
     end
     return body:isZombie();
+end
+
+function TCA.isVirusHost(body)
+    return TCA.isZombieBody(body) or body:getModData()[TCA.KEY_TURNED] == true;
 end
 
 function TCA.isInfected(body)
