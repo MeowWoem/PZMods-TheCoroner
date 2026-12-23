@@ -178,24 +178,6 @@ function X.isCauterized(state, index)
     return type(mark) == "table" and mark.k ~= "stump";
 end
 
-function X.snapshotDressed(part, name, list)
-    if not part:bandaged() then
-        return;
-    end
-    if part:getBiteTime() > 0 then
-        X.add(list, name, "bite");
-    end
-    if part:getScratchTime() > 0 then
-        X.add(list, name, "scratch");
-    end
-    if part:getCutTime() > 0 then
-        X.add(list, name, "laceration");
-    end
-    if part:getDeepWoundTime() > 0 and not X.isStitched(part) then
-        X.add(list, name, "deep");
-    end
-end
-
 function X.hasInternalBleeding(state, index, part)
     if type(state.fx) ~= "table" or type(HMed.F) ~= "table" or type(HMed.F.BUDGET) ~= "table" then
         return false;
@@ -217,7 +199,6 @@ function X.snapshotParts(player, state, list)
         if not X.isCut(player, i) then
             local part = parts:get(i);
             local name = X.partName(i);
-            X.snapshotDressed(part, name, list);
             if X.isCauterized(state, i) then
                 X.add(list, name, "cauterized");
             elseif X.isStitched(part) then

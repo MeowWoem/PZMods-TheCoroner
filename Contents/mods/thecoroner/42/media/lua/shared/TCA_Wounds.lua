@@ -377,17 +377,21 @@ function W.hasWounds(target)
     return type(target:getModData()[W.KEY_WOUNDS]) == "table";
 end
 
+function W.hasPartWound(part, flag, time)
+    return flag or (part:bandaged() and time > 0);
+end
+
 function W.addPartWounds(list, part, name)
-    if part:bitten() then
+    if W.hasPartWound(part, part:bitten(), part:getBiteTime()) then
         table.insert(list, W.encodeWound(name, "bite"));
     end
-    if part:scratched() then
+    if W.hasPartWound(part, part:scratched(), part:getScratchTime()) then
         table.insert(list, W.encodeWound(name, "scratch"));
     end
-    if part:isCut() then
+    if W.hasPartWound(part, part:isCut(), part:getCutTime()) then
         table.insert(list, W.encodeWound(name, "laceration"));
     end
-    if part:isDeepWounded() then
+    if W.hasPartWound(part, part:isDeepWounded(), part:getDeepWoundTime()) then
         table.insert(list, W.encodeWound(name, "deep"));
     end
     if part:haveBullet() then
