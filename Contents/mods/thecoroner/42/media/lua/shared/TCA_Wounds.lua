@@ -200,6 +200,32 @@ function W.providersDeathCause(character)
     return nil;
 end
 
+function W.getHumanProvider(target)
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].isHuman) == "function" and active[i].isHuman(target) == true then
+            return active[i];
+        end
+    end
+    return nil;
+end
+
+function W.isHuman(target)
+    return W.getHumanProvider(target) ~= nil;
+end
+
+function W.recordInfection(target)
+    local provider = W.getHumanProvider(target);
+    local infection = {};
+    if provider and type(provider.infection) == "function" then
+        infection = provider.infection(target);
+    end
+    local md = target:getModData();
+    md["TCA_Infected"] = infection.infected == true;
+    md["TCA_BloodLevel"] = infection.level;
+    md["TCA_BloodDuration"] = infection.duration;
+end
+
 function W.shouldKeepWornItem(item)
     local active = W.getActiveProviders();
     for i = 1, #active do
@@ -358,6 +384,16 @@ function W.decodeWound(str)
     return wound;
 end
 
+function W.hasEncodedKind(list, kind)
+    for i = 1, #list do
+        local wound = W.decodeWound(list[i]);
+        if wound and wound.kind == kind then
+            return true;
+        end
+    end
+    return false;
+end
+
 function W.getWounds(target)
     local stored = target:getModData()[W.KEY_WOUNDS];
     if type(stored) ~= "table" then
@@ -423,6 +459,14 @@ function W.snapshotPlayer(player)
     player:getModData()[W.KEY_WOUNDS] = list;
 end
 
+function W.snapshotHuman(target, provider)
+    local list = {};
+    if type(provider.humanSnapshot) == "function" then
+        provider.humanSnapshot(target, list);
+    end
+    target:getModData()[W.KEY_WOUNDS] = list;
+end
+
 function W.inventBite(list)
     table.insert(list, W.encodeWound(W.pickWeighted(W.BITE_PARTS).part, "bite"));
     local scratches = ZombRand(3);
@@ -472,15 +516,29 @@ function W.everyoneInfected()
     return lore ~= nil and lore.Transmission == W.TRANSMISSION_EVERYONE;
 end
 
+function W.recordHumanDeath(character, provider)
+    W.snapshotHuman(character, provider);
+    local cause = nil;
+    if type(provider.humanDeathCause) == "function" then
+        cause = provider.humanDeathCause(character);
+    end
+    character:getModData()[W.KEY_CAUSE] = cause or "unknown";
+end
+
 function W.ensureWounds(target)
     if not target or W.hasWounds(target) then
+        return;
+    end
+    local provider = W.getHumanProvider(target);
+    if provider then
+        W.recordHumanDeath(target, provider);
         return;
     end
     local list = {};
     local md = target:getModData();
     local infected = md["TCA_Infected"];
     if infected == nil then
-        infected = target:isZombie();
+        infected = TCA.isZombieBody(target);
     end
     local cause = "infection";
     if infected and not W.everyoneInfected() then
@@ -529,6 +587,16 @@ end
 function W.onCharacterDeath(character)
     if isClient() or not character or instanceof(character, "IsoAnimal") then
         return;
+    end
+    if instanceof(character, "IsoZombie") then
+        if character:isReanimatedForGrappleOnly() then
+            return;
+        end
+        local provider = W.getHumanProvider(character);
+        if provider then
+            W.recordHumanDeath(character, provider);
+            return;
+        end
     end
     local md = character:getModData();
     if instanceof(character, "IsoPlayer") and not W.hasWounds(character) then
@@ -1144,7 +1212,7 @@ function W.getTrueCause(body)
     if forced then
         return forced;
     end
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return W.inferCauseFromWounds(body) or "natural";
     end
     local stored = W.normalizeCause(md[W.KEY_CAUSE]);

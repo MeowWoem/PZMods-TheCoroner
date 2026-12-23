@@ -117,9 +117,23 @@ function D.ensure(body)
     end
 end
 
+function D.recordHuman(target, deathTime)
+    local W = TCA.Wounds;
+    if not W or not W.isHuman(target) then
+        return false;
+    end
+    D.record(target, deathTime, true);
+    target:getModData()[TCA.KEY_HUMAN] = true;
+    W.recordInfection(target);
+    return true;
+end
+
 function D.ensureInternal(body)
     local md = body:getModData();
-    if body:isZombie() then
+    if D.recordHuman(body, body:getDeathTime()) then
+        return;
+    end
+    if TCA.isZombieBody(body) then
         D.record(body, D.inventZombieDeath(body, body:getDeathTime()), false);
         if md[D.KEY_INFECTED] == nil then
             md[D.KEY_INFECTED] = true;
@@ -190,10 +204,16 @@ function D.onCharacterDeath(character)
         return;
     end
     D.queueBodySync(character);
+    local md = character:getModData();
+    if instanceof(character, "IsoZombie") and not character:isReanimatedForGrappleOnly() then
+        md[TCA.KEY_HUMAN] = nil;
+        if D.recordHuman(character, D.now()) then
+            return;
+        end
+    end
     if D.has(character) then
         return;
     end
-    local md = character:getModData();
     if instanceof(character, "IsoZombie") then
         D.record(character, D.inventZombieDeath(character, D.now()), false);
         if md[D.KEY_INFECTED] == nil then
@@ -202,6 +222,7 @@ function D.onCharacterDeath(character)
         return;
     end
     D.record(character, D.now(), true);
+    md[TCA.KEY_HUMAN] = true;
     if md[D.KEY_INFECTED] == nil then
         local bodyDamage = character:getBodyDamage();
         md[D.KEY_INFECTED] = bodyDamage ~= nil and bodyDamage:IsInfected();

@@ -18,12 +18,21 @@ TCA.DEFAULT_SURFACE = 34;
 
 TCA.MAX_BODY_DISTANCE = 2.5;
 
+TCA.KEY_HUMAN = "TCA_Human";
+
+function TCA.isZombieBody(body)
+    if body:getModData()[TCA.KEY_HUMAN] == true then
+        return false;
+    end
+    return body:isZombie();
+end
+
 function TCA.isInfected(body)
     local infected = body:getModData()["TCA_Infected"];
     if infected ~= nil then
         return infected == true;
     end
-    return body:isZombie();
+    return TCA.isZombieBody(body);
 end
 
 function TCA.getMoveableKey(obj)

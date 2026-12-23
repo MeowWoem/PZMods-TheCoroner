@@ -108,7 +108,7 @@ function C.addAutopsyOption(menu, playerObj, body)
     local option = TCA_Client.addBodyOption(menu, body, getText("ContextMenu_TCA_ZVVBlood"), playerObj, C.onAutopsy, body);
     C.setIcon(option, "Base.Scalpel");
     local notFresh = not Z.isFresh(body);
-    local notZombie = not body:isZombie();
+    local notZombie = not TCA.isZombieBody(body);
     local done = Z.isAutopsied(body);
     if LabRecipes_CreateCorpseAutopsyTooltip then
         LabRecipes_CreateCorpseAutopsyTooltip(option, playerObj:getInventory(), notFresh, notZombie, done);

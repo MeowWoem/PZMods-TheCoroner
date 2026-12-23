@@ -340,7 +340,7 @@ function BL.getBodyLevel(body)
     if not TCA.isInfected(body) then
         return 0;
     end
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return 1;
     end
     local md = body:getModData();
@@ -377,7 +377,7 @@ function BL.getBodyInfection(body)
 end
 
 function BL.getBodyBloodHours(body)
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return math.max(0, TCA.Rot.getVanillaAge(body));
     end
     return TCA.Cold.getEffectiveHours(body, TCA.Cold.DECAY_FACTOR);
