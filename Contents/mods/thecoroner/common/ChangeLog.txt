@@ -155,3 +155,8 @@ Fixed:
 - An organ nicked during the incision was forgotten if the autopsy window was closed right after
 - The digital thermometer's 3D model used the wrong texture
 [ ------ ]
+
+[ v1.1.1 - 12.24.2026 ]
+Fixed:
+- Corpses on stairs or slopes were treated as lying on a table and couldn't be grabbed
+[ ------ ]
