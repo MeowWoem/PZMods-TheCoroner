@@ -305,6 +305,9 @@ local function isBodyOnFloor(body)
     if not bsq then
         return false;
     end
+    if bsq:HasStairs() or bsq:hasSlopedSurface() then
+        return true;
+    end
     return body:getZ() - bsq:getZ() < 0.05;
 end
 
