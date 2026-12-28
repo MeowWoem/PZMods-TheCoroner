@@ -818,6 +818,8 @@ function TCA_Client.addCranialOption(context, playerObj, tableObj, body)
     local clothing = C.getBlockingClothing(body);
     if stage == "done" then
         addTooltip(option, getText("Tooltip_TCA_AlreadyCranial"));
+    elseif TCA.Wounds.isHeadMissing(body) then
+        addTooltip(option, getText("Tooltip_TCA_HeadMissing"));
     elseif C.isBrainTakenElsewhere(body) then
         addTooltip(option, getText("Tooltip_TCA_BrainAlreadyTaken"));
     elseif clothing then

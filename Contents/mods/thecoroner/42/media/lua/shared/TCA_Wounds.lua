@@ -210,6 +210,16 @@ function W.shouldKeepWornItem(item)
     return false;
 end
 
+function W.isHeadMissing(body)
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].headMissing) == "function" and active[i].headMissing(body) == true then
+            return true;
+        end
+    end
+    return false;
+end
+
 function W.providersInvent(list, cause)
     local active = W.getActiveProviders();
     for i = 1, #active do

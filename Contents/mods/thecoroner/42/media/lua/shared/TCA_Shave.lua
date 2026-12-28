@@ -23,6 +23,9 @@ function S.hasHair(body)
     if not model or model == "" or string.lower(model) == string.lower(S.BALD) then
         return false;
     end
+    if TCA.Wounds.isHeadMissing(body) then
+        return false;
+    end
     return not body:isSkeleton();
 end
 

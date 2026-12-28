@@ -309,6 +309,9 @@ function C.isBrainTakenElsewhere(body)
     if C.getStep(body) >= C.STEP_DONE then
         return false;
     end
+    if TCA.Wounds.isHeadMissing(body) then
+        return true;
+    end
     local Z = getActiveZVV();
     return Z ~= nil and Z.isPartTaken(body, "brain") == true;
 end

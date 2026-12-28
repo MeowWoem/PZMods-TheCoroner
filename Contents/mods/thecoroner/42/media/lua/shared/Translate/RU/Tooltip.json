@@ -37,6 +37,7 @@
     "Tooltip_TCA_ZVVPartTaken": "Уже взято с этого тела.",
     "Tooltip_TCA_AlreadyCranial": "Череп этого трупа уже вскрыт и пуст.",
     "Tooltip_TCA_BrainAlreadyTaken": "Мозг этого трупа уже извлечён.",
+    "Tooltip_TCA_HeadMissing": "У этого трупа нет головы.",
     "Tooltip_TCA_MustUncoverHead": "Сначала освободите голову (ещё надето: %1).",
     "Tooltip_TCA_NeedSkullSaw": "Нужна костная или любая другая пила.",
     "Tooltip_TCA_SkullCap": "Верхняя часть черепа, спиленная при вскрытии.",
