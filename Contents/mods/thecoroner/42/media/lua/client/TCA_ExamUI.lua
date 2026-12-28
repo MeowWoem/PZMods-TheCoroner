@@ -586,7 +586,13 @@ end
 
 function TCA_ExamUI:placeEyesZone()
     local zone = TCA_ExamUI.ZONES.eyes;
-    if self.anatomy.eyeL and self.anatomy.eyeR then
+    if not self.anatomy.head then
+        local neck = TCA_ExamUI.ZONES.w_Neck;
+        self.noMarker.eyes = "IGUI_TCA_ExamNoHead";
+        self.noMarker.jaw = "IGUI_TCA_ExamNoHead";
+        self.zonePos.insects = { x = neck.x, y = neck.y };
+        self.zoneHints.insects = "IGUI_TCA_ExamHint_insectsNeck";
+    elseif self.anatomy.eyeL and self.anatomy.eyeR then
         self.noMarker.eyes = "IGUI_TCA_ExamEyesNone";
     elseif self.anatomy.eyeL then
         self.zonePos.eyes = { x = -zone.x, y = zone.y };

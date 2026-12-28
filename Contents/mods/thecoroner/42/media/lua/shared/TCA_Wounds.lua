@@ -220,6 +220,50 @@ function W.isHeadMissing(body)
     return false;
 end
 
+function W.getSevered(target)
+    local list = {};
+    local active = W.getActiveProviders();
+    for i = 1, #active do
+        if type(active[i].severedParts) == "function" then
+            local severed = active[i].severedParts(target);
+            for j = 1, #severed do
+                table.insert(list, severed[j]);
+            end
+        end
+    end
+    return list;
+end
+
+function W.getSeveredStump(severed, part)
+    for i = 1, #severed do
+        if W.listContains(severed[i].parts, part) then
+            return severed[i].stump;
+        end
+    end
+    return nil;
+end
+
+function W.applySevered(list, severed)
+    if #severed == 0 then
+        return list;
+    end
+    for i = 1, #list do
+        local stump = W.getSeveredStump(severed, list[i].part);
+        if stump then
+            list[i].part = stump;
+            list[i].moved = true;
+        end
+    end
+    for i = 1, #severed do
+        local entry = severed[i];
+        for j = 1, #entry.parts do
+            table.insert(list, { part = entry.parts[j], kind = entry.kind, post = entry.post });
+        end
+        table.insert(list, { part = entry.stump, kind = entry.stumpKind, post = entry.post });
+    end
+    return list;
+end
+
 function W.providersInvent(list, cause)
     local active = W.getActiveProviders();
     for i = 1, #active do
@@ -371,7 +415,7 @@ end
 function W.getWounds(target)
     local stored = target:getModData()[W.KEY_WOUNDS];
     if type(stored) ~= "table" then
-        return {};
+        stored = {};
     end
     local list = {};
     for i = 1, #stored do
@@ -380,7 +424,7 @@ function W.getWounds(target)
             table.insert(list, wound);
         end
     end
-    return list;
+    return W.applySevered(list, W.getSevered(target));
 end
 
 function W.hasWounds(target)
@@ -662,6 +706,7 @@ function W.getAnatomy(body)
     local anatomy = {};
     anatomy.missing = {};
     anatomy.levels = {};
+    anatomy.head = not W.isHeadMissing(body);
     anatomy.eyeL = false;
     anatomy.eyeR = false;
     local wounds = W.getWounds(body);
@@ -699,13 +744,14 @@ function W.getRegionGroups(body, regionId)
     local wounds = W.getWounds(body);
     for i = 1, #wounds do
         if parts[wounds[i].part] then
-            table.insert(entries, { kind = wounds[i].kind, post = false });
+            table.insert(entries, { kind = wounds[i].kind, post = wounds[i].post == true });
         end
     end
+    local severed = W.getSevered(body);
     local hits = W.getHits(body);
     for i = 1, #hits do
         local hit = hits[i];
-        local inRegion = parts[hit.part] == true;
+        local inRegion = parts[hit.part] == true and W.getSeveredStump(severed, hit.part) == nil;
         if hit.part == "?" and W.UNKNOWN_PART_KINDS[hit.kind] == regionId then
             inRegion = true;
         end
@@ -811,7 +857,7 @@ function W.collectBulletSources(body)
     end
     local wounds = W.getWounds(body);
     for i = 1, #wounds do
-        if wounds[i].kind == "bullet" and W.BULLET_ORGANS[wounds[i].part] then
+        if wounds[i].kind == "bullet" and not wounds[i].moved and W.BULLET_ORGANS[wounds[i].part] then
             table.insert(sources, { part = wounds[i].part, ammo = lastAmmo });
         end
     end
