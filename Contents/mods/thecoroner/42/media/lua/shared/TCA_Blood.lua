@@ -340,7 +340,7 @@ function BL.getBodyLevel(body)
     if not TCA.isInfected(body) then
         return 0;
     end
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return 1;
     end
     local md = body:getModData();
@@ -377,7 +377,7 @@ function BL.getBodyInfection(body)
 end
 
 function BL.getBodyBloodHours(body)
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return math.max(0, TCA.Rot.getVanillaAge(body));
     end
     return TCA.Cold.getEffectiveHours(body, TCA.Cold.DECAY_FACTOR);
@@ -515,6 +515,14 @@ end
 
 function BL.canPrepare(character)
     return BL.findConsumable(character, BL.SLIDES_ITEM) ~= nil and BL.findConsumable(character, BL.STAIN_ITEM) ~= nil;
+end
+
+function BL.isUsableItem(item)
+    local md = item:getModData();
+    if item:getFullType() == BL.SMEAR_ITEM then
+        return md["TCA_B_seed"] ~= nil;
+    end
+    return (tonumber(md["TCA_B_doses"]) or 0) >= 1;
 end
 
 function BL.useDose(character, sample)

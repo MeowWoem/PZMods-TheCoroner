@@ -18,12 +18,21 @@ TCA.DEFAULT_SURFACE = 34;
 
 TCA.MAX_BODY_DISTANCE = 2.5;
 
+TCA.KEY_HUMAN = "TCA_Human";
+
+function TCA.isZombieBody(body)
+    if body:getModData()[TCA.KEY_HUMAN] == true then
+        return false;
+    end
+    return body:isZombie();
+end
+
 function TCA.isInfected(body)
     local infected = body:getModData()["TCA_Infected"];
     if infected ~= nil then
         return infected == true;
     end
-    return body:isZombie();
+    return TCA.isZombieBody(body);
 end
 
 function TCA.getMoveableKey(obj)
@@ -476,7 +485,11 @@ function TCA.relocateBody(body, square, x, y, z, dirX, dirY, onTable)
     if body:getStaticMovingObjectIndex() >= 0 then
         return false;
     end
+    TCA.addPlacedBody(newBody, square, x, y, z, dirX, dirY, onTable);
+    return true;
+end
 
+function TCA.addPlacedBody(newBody, square, x, y, z, dirX, dirY, onTable)
     newBody:setX(x);
     newBody:setY(y);
     newBody:setZ(z);
@@ -508,8 +521,44 @@ function TCA.relocateBody(body, square, x, y, z, dirX, dirY, onTable)
 
     if isServer() then
         sendCorpse(newBody);
+        if onTable and TCA.TableThrow then
+            TCA.TableThrow.queueSync(x, y, z);
+        end
     end
+end
+
+function TCA.placeItemBodyOnTable(item, tableObj, character)
+    local p = TCA.computePlacement(tableObj, character);
+    if not p then
+        return false;
+    end
+    local newBody = item:loadCorpseFromByteData(nil);
+    if not newBody then
+        return false;
+    end
+    TCA.DeathTime.ensure(newBody);
+    TCA.addPlacedBody(newBody, p.square, p.x, p.y, p.z, p.dirX, p.dirY, true);
     return true;
+end
+
+function TCA.addGrabBody(item, sq, character)
+    local dx = character:getX() - sq:getX();
+    local dy = character:getY() - sq:getY();
+    if not isServer() then
+        return sq:tryAddCorpseToWorld(item, dx, dy, false);
+    end
+    local newBody = item:loadCorpseFromByteData(nil);
+    if not newBody then
+        return nil;
+    end
+    newBody:setX(character:getX());
+    newBody:setY(character:getY());
+    newBody:setZ(sq:getApparentZ(dx, dy));
+    newBody:setSquare(sq);
+    newBody:setCurrent(sq);
+    newBody:setDoRender(false);
+    sq:addCorpse(newBody, false);
+    return newBody;
 end
 
 function TCA.placeBodyOnTable(body, tableObj, character)
@@ -544,14 +593,17 @@ function TCA.grabBodyFromTable(body, character)
     if not item then
         return false;
     end
+    local oldX = body:getX();
+    local oldY = body:getY();
+    local oldZ = body:getZ();
     local oldSquare = body:getSquare();
     if oldSquare then
-        oldSquare:removeCorpse(body, false);
+        oldSquare:removeCorpse(body, isServer());
     end
     if body:getStaticMovingObjectIndex() >= 0 then
         return false;
     end
-    local newBody = sq:tryAddCorpseToWorld(item, character:getX() - sq:getX(), character:getY() - sq:getY(), false);
+    local newBody = TCA.addGrabBody(item, sq, character);
     if not newBody then
         return false;
     end
@@ -564,6 +616,14 @@ function TCA.grabBodyFromTable(body, character)
     character:pickUpCorpse(newBody, "PickUpCorpseItem");
     if not character:isGrappling() then
         newBody:setDoRender(true);
+        if isServer() then
+            sq:removeCorpse(newBody, false);
+            sq:addCorpse(newBody, false);
+            sendCorpse(newBody);
+        end
+    end
+    if isServer() and TCA.TableThrow then
+        TCA.TableThrow.queueSync(oldX, oldY, oldZ);
     end
     return true;
 end

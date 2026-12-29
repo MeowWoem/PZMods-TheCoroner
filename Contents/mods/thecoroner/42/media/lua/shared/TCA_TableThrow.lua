@@ -10,6 +10,10 @@ T.CONTAINER_CAPACITY = 50;
 T.LOCAL_TIMEOUT_MS = 15000;
 T.serverPending = T.serverPending or {};
 T.localPending = T.localPending or {};
+T.SYNC_DELAYS_MS = { 2500, 7000 };
+T.RESEND_DELAYS_MS = { 1500 };
+T.SYNC_DIST = 0.3;
+T.syncQueue = T.syncQueue or {};
 
 function T.newContainer(tableObj)
     local container = ItemContainer.new(T.CONTAINER_TYPE, tableObj:getSquare(), tableObj);
@@ -47,6 +51,9 @@ end
 
 function T.placeItemOnTable(character, item, container, tableObj)
     container:Remove(item);
+    if isServer() and not TCA.tableHasBody(tableObj) and not TCA.getTableClutter(tableObj) and TCA.placeItemBodyOnTable(item, tableObj, character) then
+        return true;
+    end
     local sq = tableObj:getSquare();
     local body = sq:tryAddCorpseToWorld(item, 0.5, 0.5);
     if not body then
@@ -69,6 +76,10 @@ function T.registerServer(character, grappled, tableObj)
 end
 
 function T.onClientCommand(module, command, player, args)
+    if module == "TCA" and command == "tableBodyMissing" and args then
+        T.onBodyMissing(args);
+        return;
+    end
     if module ~= "deadBody" or command ~= "addBody" or not player then
         return;
     end
@@ -84,6 +95,123 @@ function T.onClientCommand(module, command, player, args)
         return;
     end
     T.placeItemOnTable(player, item, container, entry.tableObject);
+end
+
+function T.queueSync(x, y, z, delays)
+    if not isServer() then
+        return;
+    end
+    local entry = {};
+    entry.x = x;
+    entry.y = y;
+    entry.z = z;
+    entry.delays = delays or T.SYNC_DELAYS_MS;
+    entry.final = delays ~= nil;
+    entry.start = getTimestampMs();
+    entry.step = 1;
+    table.insert(T.syncQueue, entry);
+end
+
+function T.findTableBodies(x, y, z)
+    local found = {};
+    local sq = getCell():getGridSquare(math.floor(x), math.floor(y), math.floor(z + 0.01));
+    if not sq then
+        return found, nil;
+    end
+    local bodies = sq:getDeadBodys();
+    for i = 0, bodies:size() - 1 do
+        local body = bodies:get(i);
+        if not body:isAnimal() and not TCA.isBodyOnFloor(body) and math.abs(body:getX() - x) <= T.SYNC_DIST and math.abs(body:getY() - y) <= T.SYNC_DIST then
+            table.insert(found, body);
+        end
+    end
+    return found, sq;
+end
+
+function T.onServerSyncTick()
+    if #T.syncQueue == 0 then
+        return;
+    end
+    local now = getTimestampMs();
+    local queue = T.syncQueue;
+    T.syncQueue = {};
+    for i = 1, #queue do
+        local entry = queue[i];
+        if now - entry.start >= entry.delays[entry.step] then
+            local bodies, sq = T.findTableBodies(entry.x, entry.y, entry.z);
+            if sq then
+                local args = {};
+                args.x = entry.x;
+                args.y = entry.y;
+                args.z = entry.z;
+                args.present = #bodies > 0;
+                args.final = entry.final;
+                sendServerCommand("TCA", "tableBody", args);
+            end
+            entry.step = entry.step + 1;
+        end
+        if entry.step <= #entry.delays then
+            table.insert(T.syncQueue, entry);
+        end
+    end
+end
+
+function T.isResendQueued(x, y, z)
+    for i = 1, #T.syncQueue do
+        local entry = T.syncQueue[i];
+        if entry.final and entry.x == x and entry.y == y and entry.z == z then
+            return true;
+        end
+    end
+    return false;
+end
+
+function T.onBodyMissing(args)
+    local x = tonumber(args.x);
+    local y = tonumber(args.y);
+    local z = tonumber(args.z);
+    if not x or not y or not z or T.isResendQueued(x, y, z) then
+        return;
+    end
+    local bodies = T.findTableBodies(x, y, z);
+    if #bodies == 0 then
+        return;
+    end
+    sendCorpse(bodies[#bodies]);
+    T.queueSync(x, y, z, T.RESEND_DELAYS_MS);
+end
+
+function T.onServerCommand(module, command, args)
+    if module ~= "TCA" or command ~= "tableBody" or not args then
+        return;
+    end
+    local bodies, sq = T.findTableBodies(args.x, args.y, args.z);
+    if not sq then
+        return;
+    end
+    local keep = 0;
+    if args.present then
+        keep = 1;
+    end
+    for i = 1, #bodies - keep do
+        sq:removeCorpse(bodies[i], true);
+    end
+    if keep == 0 then
+        return;
+    end
+    local body = bodies[#bodies];
+    if body then
+        body:removeFromWorld();
+        body:addToWorld();
+        body:invalidateCorpse();
+        body:setInvalidateNextRender(true);
+    elseif not args.final then
+        local missing = {};
+        missing.x = args.x;
+        missing.y = args.y;
+        missing.z = args.z;
+        sendClientCommand(getPlayer(), "TCA", "tableBodyMissing", missing);
+    end
 end
 
 function T.watchLocal(character, tableObj, container)
@@ -114,4 +242,6 @@ function T.onTick()
 end
 
 Events.OnClientCommand.Add(T.onClientCommand);
+Events.OnServerCommand.Add(T.onServerCommand);
+Events.OnTick.Add(T.onServerSyncTick);
 Events.OnTick.Add(T.onTick);

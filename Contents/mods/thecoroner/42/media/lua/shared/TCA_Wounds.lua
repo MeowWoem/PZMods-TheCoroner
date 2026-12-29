@@ -431,17 +431,21 @@ function W.hasWounds(target)
     return type(target:getModData()[W.KEY_WOUNDS]) == "table";
 end
 
+function W.hasPartWound(part, flag, time)
+    return flag or (part:bandaged() and time > 0);
+end
+
 function W.addPartWounds(list, part, name)
-    if part:bitten() then
+    if W.hasPartWound(part, part:bitten(), part:getBiteTime()) then
         table.insert(list, W.encodeWound(name, "bite"));
     end
-    if part:scratched() then
+    if W.hasPartWound(part, part:scratched(), part:getScratchTime()) then
         table.insert(list, W.encodeWound(name, "scratch"));
     end
-    if part:isCut() then
+    if W.hasPartWound(part, part:isCut(), part:getCutTime()) then
         table.insert(list, W.encodeWound(name, "laceration"));
     end
-    if part:isDeepWounded() then
+    if W.hasPartWound(part, part:isDeepWounded(), part:getDeepWoundTime()) then
         table.insert(list, W.encodeWound(name, "deep"));
     end
     if part:haveBullet() then
@@ -530,7 +534,7 @@ function W.ensureWounds(target)
     local md = target:getModData();
     local infected = md["TCA_Infected"];
     if infected == nil then
-        infected = target:isZombie();
+        infected = TCA.isZombieBody(target);
     end
     local cause = "infection";
     if infected and not W.everyoneInfected() then
@@ -579,6 +583,11 @@ end
 function W.onCharacterDeath(character)
     if isClient() or not character or instanceof(character, "IsoAnimal") then
         return;
+    end
+    if instanceof(character, "IsoZombie") then
+        if character:isReanimatedForGrappleOnly() then
+            return;
+        end
     end
     local md = character:getModData();
     if instanceof(character, "IsoPlayer") and not W.hasWounds(character) then
@@ -1196,7 +1205,7 @@ function W.getTrueCause(body)
     if forced then
         return forced;
     end
-    if body:isZombie() then
+    if TCA.isZombieBody(body) then
         return W.inferCauseFromWounds(body) or "natural";
     end
     local stored = W.normalizeCause(md[W.KEY_CAUSE]);
