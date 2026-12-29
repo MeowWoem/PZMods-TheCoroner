@@ -92,6 +92,8 @@ function C.addItemOptions(menu, playerObj, square, fullType, key, dark)
         local option = menu:addOption(getText(key, code), playerObj, C.onAnalyse, square, item);
         if dark then
             C.setTooltip(option, "Tooltip_TCA_TooDark");
+        elseif not BL.isUsableItem(item) then
+            C.setTooltip(option, "Tooltip_TCA_BloodItemEmpty");
         elseif fullType == BL.SAMPLE_ITEM and not BL.canPrepare(playerObj) then
             C.setTooltip(option, "Tooltip_TCA_NeedSlideStain");
         end

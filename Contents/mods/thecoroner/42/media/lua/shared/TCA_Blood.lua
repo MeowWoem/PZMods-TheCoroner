@@ -517,6 +517,14 @@ function BL.canPrepare(character)
     return BL.findConsumable(character, BL.SLIDES_ITEM) ~= nil and BL.findConsumable(character, BL.STAIN_ITEM) ~= nil;
 end
 
+function BL.isUsableItem(item)
+    local md = item:getModData();
+    if item:getFullType() == BL.SMEAR_ITEM then
+        return md["TCA_B_seed"] ~= nil;
+    end
+    return (tonumber(md["TCA_B_doses"]) or 0) >= 1;
+end
+
 function BL.useDose(character, sample)
     local md = sample:getModData();
     local doses = math.floor(tonumber(md["TCA_B_doses"]) or 0);

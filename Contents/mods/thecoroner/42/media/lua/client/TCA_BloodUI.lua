@@ -136,7 +136,11 @@ function TCA_BloodUI:initialise()
     self.knowsInfected = BL.knowsInfectedCell(self.character);
     self:resetSmear();
     if self.isSmear then
-        self:openSmear(self.itemId);
+        if not self:openSmear(self.itemId) then
+            self.stage = "waiting";
+            self.waitId = -1;
+            self.failKey = "Tooltip_TCA_BloodItemEmpty";
+        end
     else
         self.stage = "smear";
     end
@@ -419,7 +423,7 @@ function TCA_BloodUI:updateWaiting()
         return;
     end
     if self.waitId == -1 or getTimestampMs() - self.stageTime > TCA_BloodUI.REPLY_TIMEOUT_MS then
-        HaloTextHelper.addBadText(self.character, getText("IGUI_TCA_BloodSmearFailed"));
+        HaloTextHelper.addBadText(self.character, getText(self.failKey or "IGUI_TCA_BloodSmearFailed"));
         self.finished = true;
     end
 end
@@ -1079,7 +1083,7 @@ end
 function TCA_BloodUI:getColsText()
     local text = "";
     for i = 1, BL.COLS do
-        text = text .. tostring(math.floor(self.cols[i]));
+        text = text .. tostring(math.floor(self.cols[i] or BL.COL_THIN));
     end
     return text;
 end
