@@ -11,7 +11,7 @@ Examine bodies, estimate the time of death, find the cause of death, perform a h
 | **Workshop ID** | `3838129476` |
 | **Mod ID** | `thecoroner` |
 | **Game version** | Build 42 |
-| **Current version** | 1.1.0 |
+| **Current version** | 1.1.2 |
 | **Multiplayer** | Yes (hosted and dedicated servers) |
 | **Languages** | English, French, Spanish, Portuguese, Korean, Russian |
 | **Author** | Amenophis |

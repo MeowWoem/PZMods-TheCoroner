@@ -160,3 +160,20 @@ Fixed:
 Fixed:
 - Corpses on stairs or slopes were treated as lying on a table and couldn't be grabbed
 [ ------ ]
+
+[ v1.1.2 - 12.29.2026 ]
+Added:
+- Hardship: Mortality compatibility: on a dead player, its bruises, sprains, broken noses, concussions, cauterized or infected wounds, tourniquets, blood loss, septicemia and overdoses can be found during the external examination. Blood loss, septicemia and overdose can be concluded as causes of death, damaged lungs and brains keep their lesions when harvested, and septicemia shows up under the microscope
+- Project A-Life and Bandits compatibility: their NPCs are now examined as humans and not as zombies, with their real time of death, wounds, infection and cause of death. Bandits and A-Life residents leave the bodies you are working on alone
+- Project Crossed compatibility: a Crossed is examined as an infected human, with what really killed it. Its victims found around the map have a violent cause of death, and eating an infected organ follows the infection rules of that mod
+- Super Gore compatibility: its invisible dismemberment clothing no longer blocks the autopsy. Severed limbs and heads show up in the external examination, and the examination markers move to the remaining body parts. A headless corpse can't have a cranial autopsy
+
+Changed:
+- The tooltip of the Box of Microscope Slides now explains that slides are used automatically at a microscope and can't be taken out
+
+Fixed:
+- Dragging a dead player's body could make the mod treat it as a zombie and lose the real cause of death. Bodies already dragged before this update keep the wrong cause
+- Wounds under a bandage were missing from the external examination of a dead player
+- Error spam when examining a blood slide that was spawned in and has no blood on it. The option is now greyed out for empty slides and samples
+- Multiplayer: a corpse placed on a table or taken off it could disappear or be duplicated for some players
+[ ------ ]
